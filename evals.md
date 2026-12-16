@@ -9,6 +9,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 2 | — | 0 | 0 | 0.00 | Texts written and validated locally with Python |
 | 3 | — | 0 | 0 | 0.00 | Agents defined; registration check made no model reply |
 | 4 | Haiku x3 | 6 (+6,514 cache-write, +2,764 cache-read) | 3,041 | n/a | From real transcripts; price not verified, so cost not computed. Same-session translation by main session: usage not separately available |
+| 5 | — | 0 | 0 | 0.00 | Deterministic Python only; no model calls |
 
 ## Per-step analysis
 | Step | Status | Findings / insights |
@@ -16,8 +17,8 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 1 Project setup and local embedding model | done | Embedding model verified: 384 dimensions. |
 | 2 Create four English evaluation texts | done | All four texts pass validation (60–100 words; t4 has 2 names, 7 numbers, 1 date, 4 negations). Synthetic data only. |
 | 3 Create three translation sub-agents, Version A | done | 3 Haiku agents (Read only), one-line prompts; registration verified from a fresh session. |
-| 4 First translation loop and context leakage experiment | done | Blind vs same-session outputs nearly identical (9/12 items equal); same-session marginally closer. Numbers and hedge preserved; "suggests" became "shows" in blind. Differences small, n=1. |
-| 5 Controlled character and word noise injection | pending | — |
+| 4 First translation loop and context leakage experiment | done | Blind vs same-session outputs nearly identical (9/12 items equal); same-session marginally closer. Numbers and hedge preserved; "suggests" became "shows" in blind (potential semantic shift). Differences descriptively small; significance not tested (n=1); no causal claim. |
+| 5 Controlled character and word noise injection | done | noise.py (102 lines, stdlib). Seed 42 reproducible, seed 7 differs, level 0 identity, punctuation preserved. t4: char 83/414 letters (20%), word 18/88 words (20%). |
 | 6 Semantic similarity and Levenshtein evaluation | pending | — |
 | 7 Independent LLM judge with a structured rubric | pending | — |
 | 8 Automated execution of 20 translation loops, Version A | pending | — |
@@ -36,3 +37,4 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | screenshots/step04-agent-invocations.png | 3 real sub-agent calls (from transcripts) | results/evidence/step04-agent-invocations.txt |
 | screenshots/step04-translation-loop-1/2.jpg | Five versions (saved results) | runs/t1-loop.md |
 | screenshots/step04-context-comparison.jpg | Comparison table (saved results) | results/step4_comparison.md |
+| screenshots/step05-*.png | Noise demos (char, word) and validation | results/evidence/step05-*.txt |

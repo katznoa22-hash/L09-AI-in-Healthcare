@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–4 complete, Steps 5–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–5 complete, Steps 6–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -45,6 +45,8 @@ versions/A, B/    prompt versions
 runs/             raw run logs
 results/          metrics, tables, graphs
 screenshots/      instructor checkpoints
+noise.py          controlled noise injection (Step 5)
+tools/            validation and screenshot utilities
 PRD.md  README.md  evals.md  CLAUDE.md
 ```
 
@@ -60,7 +62,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 2 — Create four English evaluation texts
 - [x] Step 3 — Create three translation sub-agents, Version A
 - [x] Step 4 — First translation loop and context leakage experiment 📸
-- [ ] Step 5 — Controlled character and word noise injection
+- [x] Step 5 — Controlled character and word noise injection
 - [ ] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [ ] Step 7 — Independent LLM judge with a structured rubric
 - [ ] Step 8 — Automated execution of 20 translation loops, Version A
@@ -137,16 +139,16 @@ flowchart LR
 All five versions are saved in [runs/t1-loop.md](runs/t1-loop.md) (outputs verbatim). Raw token usage: [results/step4_agent_runs.json](results/step4_agent_runs.json).
 
 ### Evidence
-**Actual execution records** — the three sub-agent calls as recorded by Claude Code (model, isolation, tokens). Captured from the transcripts of the real calls, not from a live UI:
+**Authentic execution records — the three actual agent invocations** (`translator-fr`, `translator-he`, `translator-en`, each called once). Read from the Claude Code transcripts of the real calls (model, isolation, tokens); this is a screenshot of a script reading those logs, not of a live agent UI:
 
 ![Three sub-agent invocations](screenshots/step04-agent-invocations.png)
 
-**Saved experiment results** — the five text versions (rendered from `runs/t1-loop.md` in a browser page so Hebrew displays correctly):
+**Screenshots of saved experiment results (not execution logs)** — the five text versions (rendered from `runs/t1-loop.md` in a browser page so Hebrew displays correctly):
 
 ![Five versions, part 1](screenshots/step04-translation-loop-1.jpg)
 ![Five versions, part 2](screenshots/step04-translation-loop-2.jpg)
 
-**Saved experiment results** — comparison table (source: [results/step4_comparison.md](results/step4_comparison.md)):
+**Screenshot of saved experiment results (not an execution log)** — comparison table (source: [results/step4_comparison.md](results/step4_comparison.md)):
 
 ![Context comparison](screenshots/step04-context-comparison.jpg)
 
@@ -154,29 +156,69 @@ All five versions are saved in [runs/t1-loop.md](runs/t1-loop.md) (outputs verba
 | Original | Blind Translation | Same Session | Type of Difference | Impact on Meaning |
 |---|---|---|---|---|
 | Background: | Context: | Background: | Wording (heading) | Minor; label changed in blind only |
-| timely image interpretation | rapid interpretation of the images | rapid interpretation of the images | Wording (timely → rapid), originates at the French hop | Low–moderate; speed instead of timeliness; shared by both |
+| timely image interpretation | rapid interpretation of the images | rapid interpretation of the images | Wording (timely → rapid), originates at the French hop | Potential semantic shift (impact uncertain): speed vs. timeliness; shared by both |
 | 1,240 fundus photographs; five board-certified ophthalmologists | identical | identical | None | None; numbers and terms preserved |
 | 94.1% sensitivity and 89.7% specificity | sensitivity of 94.1% and a specificity of 89.7% | same as blind | Word order only | None; all values preserved |
 | physicians reached 90.3% and 92.5%, respectively (p = 0.03) | physicians achieved 90.3% and 92.5%, respectively (p = 0.03) | same as blind | Verb change | None; statistics intact |
-| Performance declined markedly in images of poor quality | Performance drops markedly on poor-quality images | Performance declines markedly in poor-quality images | Tense (past → present) | Low; reads as a general claim, not a past finding |
-| intervals overlapped for mild disease | overlap in mild cases of the disease | overlap in the mild form of the disease | Wording + tense | Low; blind 'cases' shifts from disease severity to patients |
+| Performance declined markedly in images of poor quality | Performance drops markedly on poor-quality images | Performance declines markedly in poor-quality images | Tense (past → present) | Possible shift: may read as a general claim rather than a past finding |
+| intervals overlapped for mild disease | overlap in mild cases of the disease | overlap in the mild form of the disease | Wording + tense | Possible shift: 'cases' may refer to patients rather than disease severity (blind) |
 | ambiguous cases | unclear cases | unclear cases | Synonym | Minor |
-| suggests that | shows that | indicates that | Strength of conclusion | Moderate in blind ('shows' is stronger than 'suggests'); smaller in same-session |
-| physician oversight | medical supervision | medical supervision | Terminology | Low; slightly broader/stronger term in both |
+| suggests that | shows that | indicates that | Strength of conclusion | Potential semantic shift (impact uncertain): 'shows' may state the conclusion more strongly than 'suggests'; 'indicates' is closer |
+| physician oversight | medical supervision | medical supervision | Terminology | Potential semantic shift (impact uncertain): 'supervision' may be broader than 'oversight'; both outputs |
 | essential before clinical deployment | essential before any clinical deployment | same as blind | Added word 'any' | Minor emphasis |
 | may reduce missed diagnoses | identical | identical | None | None; hedge ('may') and 'missed' preserved |
 
 ### Findings
 - **All numbers, percentages, the p-value and the hedge "may reduce" survived in both outputs.** No negation was involved in this text.
 - **The two outputs are nearly identical** (9 of 12 compared items are the same). The differences are: heading ("Context" blind vs "Background"), "shows" (blind) vs "indicates" (same session) for the original "suggests", and "mild cases" vs "mild form".
-- **Closer to the original: the same-session version, but only marginally.** Evidence: it kept the heading "Background" and used a weaker verb ("indicates") than the blind "shows", which strengthens the conclusion. Both lost "timely" (→ "rapid") and softened "oversight" to "supervision".
+- **Descriptively closer to the original: the same-session version, but only marginally (no causal claim).** Evidence: it kept the heading "Background" and used a weaker verb ("indicates") than the blind "shows", which may state the conclusion more strongly. Both lost "timely" (→ "rapid") and changed "oversight" to "supervision"; these are potential semantic shifts whose impact is uncertain.
 - **Most drift came from the earlier hops** (French "rapide", Hebrew "מהיר", "השגחה"), which both versions inherited. The same-session version could not repair them because it translated from the Hebrew text.
 
 ### Context leakage and isolation
 Context leakage means the evaluated component can see information it should not (here, the original text), so its output looks better or closer to the source for reasons unrelated to its real translation ability. Evaluating agents in isolated contexts ensures the score reflects what the agent itself preserved, and that errors accumulating across hops are measured rather than silently corrected.
 
 ### Limitations
-One text, one run per condition, no formal metrics yet (Step 6). The comparison is also confounded: the blind chain used Haiku with the Version A prompt, while the same-session translation came from a different model with no such prompt, and it was deliberately made faithful to the Hebrew, which probably understates leakage. Differences here are small and not statistically meaningful.
+One text, one run per condition, no formal metrics yet (Step 6). The comparison is also confounded: the blind chain used Haiku with the Version A prompt, while the same-session translation came from a different model with no such prompt, and it was deliberately made faithful to the Hebrew, which probably understates leakage. The observed differences were descriptively small. Statistical significance was not tested in this single-example experiment, and no causal claim is made about what produced the differences.
+
+## 🔊 Step 5 — Controlled Noise Injection
+**Purpose.** Measure how robust the translation loop is to corrupted input by adding *controlled, reproducible* noise to a clean text. In the main experiment, noise is injected **only into the original text, before the first translator**; the later hops and the references used for scoring stay clean.
+
+[noise.py](noise.py) (102 lines, Python standard library only, UTF-8):
+- **Character noise** `char_noise(text, level, seed)`: for the chosen ASCII letters, one random operation: replace with an adjacent QWERTY key, delete, or swap with the next letter. Case is kept; punctuation, digits and whitespace are never modified. A swap is used only when the next letter is not itself selected, so no position is modified twice.
+- **Word noise** `word_noise(text, level, seed)`: the chosen words (runs of letters/digits) are replaced by random unrelated English words (banana, spaceship, violin, …); punctuation and whitespace stay identical.
+- **Noise rate.** With N eligible units (letters or words), `n = int(level * N + 0.5)` distinct units are drawn with `random.Random(seed).sample`. For `t4.txt`: 414 letters → 83 (20%) / 166 (40%); 88 words → 18 (20%) / 35 (40%). Level 0 returns the text unchanged; levels outside 0–1 raise an error.
+- **Reproducibility.** An independent `random.Random(seed)` is used (default seed **42**), so the same input, level and seed always give the same output, and seed 7 gives a different one.
+
+```powershell
+uv run noise.py texts/t4.txt --type char --level 0.2 --seed 42
+uv run noise.py texts/t4.txt --type word --level 0.4 --seed 42
+```
+The original dataset files are never modified (verified by SHA-256).
+
+### Examples from `t4.txt` (seed 42, truncated)
+**Original**
+> Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of …
+
+**Character 20%**
+> Patkent: Daniep Fon, age 58. Elauation date: 12 aJnuayr 2026, peffoemsd  Dr. Maeia Alvraez. Bloof pressurw mausred 142/91 mmHg, and fasinh glucode wwx 126 g/Ld. he lectrkcardiograk ahowrd on signz o acute ische…
+
+**Character 40%**
+> qtjwht: Daniep ogn, age 58. Egsulaton det: 12 Knuayr 2026, pefkdmd hh Dd. Mqdoa Alvsrez. Blor peessutw dzure 142/91 mmH, nd fasitny glucozd we 126 jg/eL. Yne slectrdadiogrqn agpwd o signw od ayte ischeia. Tye 2…
+
+**Word 20%**
+> Patient: Daniel Cohen, banana harbor. Evaluation date: 12 January 2026, performed pineapple Dr. Pillow Jungle. Blood pressure pillow 142/91 mmHg, and fasting glucose was 126 mg/harbor. Trumpet telescope showed…
+
+**Word 40%**
+> Sandwich: Daniel Cohen, umbrella violin. Evaluation date: 12 January compass, umbrella penguin Dr. Castle Penguin. Blood pressure guitar 142/91 mmHg, lantern fasting glucose was blanket mg/spaceship. Diamond ka…
+
+### Validation
+[tools/validate_noise.py](tools/validate_noise.py) passed all checks: seed 42 repeated gives identical output; seed 7 differs; level 0 preserves the text; punctuation (and whitespace for word noise) preserved; invalid levels rejected; all four CLI conditions run and match the API; `t1`–`t4` unchanged; `noise.py` ≤ 150 lines; standard library only. Raw output: [results/evidence](results/evidence/step05-noise-validation.txt).
+
+![Character noise demo](screenshots/step05-char-noise-demo.png)
+![Word noise demo](screenshots/step05-word-noise-demo.png)
+![Noise validation](screenshots/step05-noise-validation.png)
+
+These are genuine screenshots of real command executions. No translation agents, judge or paid model calls were used in this step.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

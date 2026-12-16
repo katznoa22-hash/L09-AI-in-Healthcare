@@ -1,0 +1,32 @@
+PASS char 20%: seed 42 repeated -> identical output
+PASS char 20%: seed 7 -> different output
+PASS char 20%: text actually changed
+PASS char: level 0 returns the original exactly
+PASS char 40%: seed 42 repeated -> identical output
+PASS char 40%: seed 7 -> different output
+PASS char 40%: text actually changed
+PASS char: level 0 returns the original exactly
+PASS word 20%: seed 42 repeated -> identical output
+PASS word 20%: seed 7 -> different output
+PASS word 20%: text actually changed
+PASS word: level 0 returns the original exactly
+PASS word 40%: seed 42 repeated -> identical output
+PASS word 40%: seed 7 -> different output
+PASS word 40%: text actually changed
+PASS word: level 0 returns the original exactly
+PASS word noise preserves every punctuation mark (and order)
+PASS char noise preserves every punctuation mark (and order)
+PASS word noise preserves whitespace exactly
+PASS char noise introduces no extra whitespace
+PASS level -0.1 rejected (must be 0..1)
+PASS level 1.5 rejected (must be 0..1)
+PASS selected units: char 20% -> 83 of 414 letters; word 20% -> 18 of 88 words
+PASS CLI `--type char --level 0.2 --seed 42` runs and matches API
+PASS CLI `--type char --level 0.4 --seed 42` runs and matches API
+PASS CLI `--type word --level 0.2 --seed 42` runs and matches API
+PASS CLI `--type word --level 0.4 --seed 42` runs and matches API
+PASS original texts/t1-t4 unchanged (SHA-256)
+PASS noise.py has 102 lines (<= 150)
+PASS standard library only: ['argparse', 'random', 're', 'sys']
+
+ALL VALID

@@ -44,6 +44,11 @@ verify instructor repo access before submission. Do not start a step until told.
   s10 (both matrices, acc/prec/rec) · s11 (A vs B, permutation, p, effect size) · plus agents registered, 20 loops done, token/cost.
   Graph PNGs are saved in `results/`; capture them in a viewer window or via the console output.
 
+## Computer safety (permanent)
+Never terminate existing user applications, personal windows, shared processes or unrelated browser tabs. Never force-close
+applications by process name. Only close isolated processes created for this project after verifying ownership.
+Never capture unrelated personal content. Preserve all existing user files and unsaved work.
+
 ## Repo layout
 `.claude/agents/` agent definitions · `texts/` source texts · `versions/A|B/` prompts ·
 `evals.md` analysis/cost log · `runs/` raw run logs · `results/` metrics, graphs, tables · `screenshots/` instructor checkpoints.
