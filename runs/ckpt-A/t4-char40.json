@@ -1,0 +1,151 @@
+{
+ "id": "t4-char40",
+ "cond": {
+  "id": "t4-char40",
+  "text": "t4",
+  "noise": "char",
+  "level": 0.4
+ },
+ "fingerprint": "81ace210a03d1e80a22338dd182ff73c7ddf94203e29be4d2e405787cb47d013",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "qtjwht: Daniep ogn, age 58. Egsulaton det: 12 Knuayr 2026, pefkdmd hh Dd. Mqdoa Alvsrez. Blor peessutw dzure 142/91 mmH, nd fasitny glucozd we 126 jg/eL. Yne slectrdadiogrqn agpwd o signw od ayte ischeia. Tye 2 diabts si conifmrwe by wi sdoqrtae laoeqtory resukta. Hyepryension ks ssuldets but not confiremd, nxojg hms moniorb for wto eweid. hTe atiejt eoes t repotr dehsr pqon, qns no hosroy lv storw ws founc. Metfromn 500 b tics daip was stzdfee. A ofloow-pu vkit ia shfulrc m vkue wejs.",
+ "steps": {
+  "fr": {
+   "text": "**Patient : Daniel Ong, 58 ans.** Date de l'évaluation : 12 janvier 2026, examiné par Dr Maria Alvarez. Tension artérielle : 142/91 mmHg. Glycémie à jeun : 126 mg/dL. L'électrocardiogramme montre un signe d'ischémie. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. L'hypertension est suspectée mais non confirmée ; elle est surveillée depuis deux semaines. Le patient ne rapporte aucune douleur thoracique, et aucun antécédent d'accident vasculaire cérébral n'a été relevé. Une metformine 500 mg deux fois par jour a été instaurée. Une visite de suivi est prévue dans deux semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1241,
+    "cache_creation_input_tokens": 1223,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008652999999999999,
+   "seconds": 7.55,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1241,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1223,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008652999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 963,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1223,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "# Patient : Daniel Ong, 58 ans\n\n**Date de l'évaluation :** 12 janvier 2026, examiné par Dr Maria Alvarez.\n**Tension artérielle :** 142/91 mmHg.\n**Glycémie à jeun :** 126 mg/dL.\n**Électrocardiogramme :** montre un signe d'ischémie.\n**Diabète de type 2 :** confirmé par deux résultats de laboratoire distincts.\n**Hypertension :** suspectée mais non confirmée ; surveillance en cours depuis deux semaines.\n**Symptômes :** le patient ne rapporte aucune douleur thoracique.\n**Antécédents :** aucun antécédent d'accident vasculaire cérébral n'a été relevé.\n**Traitement :** metformine 500 mg deux fois par jour, instaurée.\n**Suivi :** visite prévue dans deux semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 314,
+    "cache_creation_input_tokens": 1216,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00040040000000000003,
+   "seconds": 4.81,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 314,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1216,
+     "webSearchRequests": 0,
+     "costUSD": 0.00040040000000000003,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1216,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "# Patient: Daniel Ong, 58 years old\n\n**Date of evaluation:** January 12, 2026, examined by Dr. Maria Alvarez.\n**Blood pressure:** 142/91 mmHg.\n**Fasting blood glucose:** 126 mg/dL.\n**Electrocardiogram:** shows a sign of ischemia.\n**Type 2 diabetes:** confirmed by two separate laboratory results.\n**Hypertension:** suspected but not confirmed; monitoring ongoing for two weeks.\n**Symptoms:** the patient reports no chest pain.\n**History:** no history of stroke has been noted.\n**Treatment:** metformin 500 mg twice daily, started.\n**Follow-up:** visit scheduled in two weeks.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 428,
+    "cache_creation_input_tokens": 1249,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.000464,
+   "seconds": 4.48,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 428,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1249,
+     "webSearchRequests": 0,
+     "costUSD": 0.000464,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 168,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1249,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": false, \"cosine_sim\": 0.8219542503356934, \"levenshtein_sim\": 0.6452173913043479, \"reason\": \"The patient's surname changed from Cohen to Ong, the ECG finding was reversed from no signs of acute ischemia to showing a sign of ischemia, and the follow-up interval changed from four weeks to two weeks.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 1393,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007344699999999999,
+   "seconds": 3.33,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 169,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1393,
+     "webSearchRequests": 0,
+     "costUSD": 0.007344699999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1393,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": false,
+    "cosine_sim": 0.8219542503356934,
+    "levenshtein_sim": 0.6452173913043479,
+    "reason": "The patient's surname changed from Cohen to Ong, the ECG finding was reversed from no signs of acute ischemia to showing a sign of ischemia, and the follow-up interval changed from four weeks to two weeks."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6452173913043479,
+  "cosine_sim": 0.8219542503356934,
+  "cosine_dist": 0.17804574966430664
+ }
+}

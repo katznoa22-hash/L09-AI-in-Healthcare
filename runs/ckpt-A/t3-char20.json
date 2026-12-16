@@ -1,0 +1,151 @@
+{
+ "id": "t3-char20",
+ "cond": {
+  "id": "t3-char20",
+  "text": "t3",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "98558d9938b62c40e5cfdac28bb0ce836d83e1d14e9e268fe1c6fbb90d79dea6",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "Honsetly, when geh SU flagg something on ym scah, my haer sjioed a bat. I wad a nervouz wreck, paimg he kitchen all nihgt. y doctlr ssos i wsa pobabl nothing, bug U had q git feelniy I should not brush it off. Btett safe hna ror, rigbf? So I got a second opinioj, adn they ran more esrs. I turned out to be a harmless xyst! What a weight ovf my sohuders. K was on cluod nins. oNw I tepk everyoe to ljstej t that kittle oice, ecqusd it reallu psud off.",
+ "steps": {
+  "fr": {
+   "text": "Honnêtement, quand ils ont signalé quelque chose sur mon scanner, mon cœur a fait un bond. J'étais un vrai paquet de nerfs, à faire les cent pas dans la cuisine toute la nuit. Mon médecin disait que c'était probablement rien, mais j'avais le pressentiment qu'il ne fallait pas le prendre à la légère. Mieux vaut prévenir que guérir, non ?\n\nAlors j'ai pris un deuxième avis, et ils ont fait d'autres examens. Il s'est avéré que c'était un kyste inoffensif ! Quel poids en moins sur mes épaules. J'étais aux anges. Maintenant, je dis à tout le monde d'écouter cette petite voix intérieure, et ça a vraiment payé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 907,
+    "cache_creation_input_tokens": 1133,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006803,
+   "seconds": 6.28,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 907,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1133,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006803,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 634,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1133,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "למען האמת, כשהם הזכירו משהו בסריקה שלי, הלב שלי קפץ. הייתי חבילה של עצבים, והלכתי הלוך ושוב במטבח כל הלילה. הרופא שלי אמר שזה כנראה כלום, אבל הרגשתי שאסור לקחת את זה בקלות. עדיף למנוע מלהירפא, לא?\n\nאז התייעצתי עם רופא נוסף, והם עשו בדיקות נוספות. מסתבר שזו ציסטה לא מזיקה! איזו הקלה, כמה משקל ירד מהכתפיים. הייתי בשמיים. עכשיו אני אומרת לכולם להקשיב לקול הפנימי הקטן הזה, וזה באמת השתלם.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1607,
+    "cache_creation_input_tokens": 1206,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010449,
+   "seconds": 10.57,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1607,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1206,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010449,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1328,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1206,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "To be honest, when they mentioned something on my scan, my heart jumped. I was a bundle of nerves, and I paced back and forth in the kitchen all night. My doctor said it was probably nothing, but I felt I shouldn't take it lightly. Isn't prevention better than cure?\n\nSo I consulted another doctor, and they ran more tests. It turns out it's a harmless cyst! What a relief, like a weight lifted off my shoulders. I was over the moon. Now I tell everyone to listen to that little inner voice, and it really paid off.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 504,
+    "cache_creation_input_tokens": 1214,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.000495,
+   "seconds": 5.22,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 504,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1214,
+     "webSearchRequests": 0,
+     "costUSD": 0.000495,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 324,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1214,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 4, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.7717540264129639, \"levenshtein_sim\": 0.625242718446602, \"reason\": \"The story, sentiments, and outcome are preserved; the only notable change is that 'the AI flagged' became the vaguer 'they mentioned', which loses the AI detail, plus minor idiom rewording.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 163,
+    "cache_creation_input_tokens": 1265,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0067727,
+   "seconds": 3.54,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 163,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1265,
+     "webSearchRequests": 0,
+     "costUSD": 0.0067727,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1265,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 4,
+    "meaning_preserved": true,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": false,
+    "cosine_sim": 0.7717540264129639,
+    "levenshtein_sim": 0.625242718446602,
+    "reason": "The story, sentiments, and outcome are preserved; the only notable change is that 'the AI flagged' became the vaguer 'they mentioned', which loses the AI detail, plus minor idiom rewording."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.625242718446602,
+  "cosine_sim": 0.7717540264129639,
+  "cosine_dist": 0.22824597358703613
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "t3-char40",
+ "cond": {
+  "id": "t3-char40",
+  "text": "t3",
+  "noise": "char",
+  "level": 0.4
+ },
+ "fingerprint": "4ab5e026adc571e6b4fefb4b7c2c8180cca91b2e0de356999fc9e24da063e250",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "ohsetly, when reh SO flaggdf omefing n jg sczh, my hwae sikoled a nat. I waz  neroyd wdek, pafign fhe kjtchen all njhht. Ny doctlt ssur i wqz pobabl othing, b J yda q tu feelnf I dhould noy vrueh t off. Bdted safe fhsm rru, rify? S I got a end opiniom, ahd tdy ran mroe etsst. Of yruend out to bd a ahemldss ycst! What a seivhf if ym xohxere. O wa on clld nid. wo J tepp vefyohe t listn tp thwf iltlte ocie, befhxs i eaept apd off.",
+ "steps": {
+  "fr": {
+   "text": "Franchement, quand ils ont signalé quelque chose sur mon scanner, mon cœur a fait un bond. Toute la semaine, j'ai été nerveuse, à faire les ccent pas dans la cuisine toute la nuit. Mon médecin m'a assuré que c'était probablement rien, mais j'avais le sentiment que je ne devais pas l'ignorer. Mieux vaut prévenir que guérir, non ? J'ai donc pris un deuxième avis, et ils ont fait d'autres examens. Il s'est avéré que c'était un kyste bénin ! Quel soulagement. Quel bonheur que ce ne soit rien de grave. J'étais de garde cette nuit-là. Alors je me suis efforcée d'écouter cette petite voix au lieu de la faire taire.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1640,
+    "cache_creation_input_tokens": 1160,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010522,
+   "seconds": 9.68,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1640,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1160,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010522,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1363,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1160,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "הרגע שבו הם סימנו משהו בסריקה שלי, הלב שלי קפץ. כל השבוע הייתי עצבנית, הסתובבתי במטבח כל הלילה. הרופא שלי הבטיח לי שזה כנראה כלום, אבל הרגשתי שאני לא יכולה להתעלם מזה. עדיף לשמור על בטחון מאשר להצטער אחר כך, לא? אז לקחתי חוות דעת שנייה, והם עשו בדיקות נוספות. בסופו של דבר התברר שמדובר בציסטה שפירה! איזה הקלה. כמה טוב שזה לא משהו רציני. באותו לילה הייתי בתורנות. אז התאמצתי להקשיב לאותו קול קטן במקום להשתיק אותו.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 289,
+    "cache_creation_input_tokens": 1215,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0003877,
+   "seconds": 5.09,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 289,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1215,
+     "webSearchRequests": 0,
+     "costUSD": 0.0003877,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1215,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "The moment they marked something on my scan, my heart jumped. All week I was on edge, pacing the kitchen all night. My doctor promised me it was probably nothing, but I felt I couldn't ignore it. Better to be safe than sorry, right? So I got a second opinion, and they ran more tests. In the end it turned out to be a benign cyst! What a relief. How good that it's nothing serious. That night I was on call. So I made an effort to listen to that small voice instead of silencing it.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 451,
+    "cache_creation_input_tokens": 1225,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0004707,
+   "seconds": 5.25,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 451,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1225,
+     "webSearchRequests": 0,
+     "costUSD": 0.0004707,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 291,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1225,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 3, \"meaning_preserved\": false, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.8110974431037903, \"levenshtein_sim\": 0.5892116182572614, \"reason\": \"Core story (flagged scan, second opinion, benign cyst, relief) is kept, but the AI as the flagger is lost, 'all night' became 'all week' plus 'all night', 'on cloud nine' became the invented 'on call', 'doctor said' became 'promised', and the closing advice that listening 'really paid off' was altered.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 207,
+    "cache_creation_input_tokens": 1244,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0071287,
+   "seconds": 3.98,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 207,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1244,
+     "webSearchRequests": 0,
+     "costUSD": 0.0071287,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1244,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 3,
+    "meaning_preserved": false,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.8110974431037903,
+    "levenshtein_sim": 0.5892116182572614,
+    "reason": "Core story (flagged scan, second opinion, benign cyst, relief) is kept, but the AI as the flagger is lost, 'all night' became 'all week' plus 'all night', 'on cloud nine' became the invented 'on call', 'doctor said' became 'promised', and the closing advice that listening 'really paid off' was altered."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.5892116182572614,
+  "cosine_sim": 0.8110974431037903,
+  "cosine_dist": 0.18890255689620972
+ }
+}

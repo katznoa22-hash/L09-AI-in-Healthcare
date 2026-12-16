@@ -1,0 +1,151 @@
+{
+ "id": "t4-none00",
+ "cond": {
+  "id": "t4-none00",
+  "text": "t4",
+  "noise": "none",
+  "level": 0.0
+ },
+ "fingerprint": "159e18499470011f13e0006f18a3bc00f2c589127d1c31530438c502cd6cc00f",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Cohen, 58 ans. Date de l'évaluation : 12 janvier 2026, réalisée par le Dr Maria Alvarez. La tension artérielle mesurée était de 142/91 mmHg et la glycémie à jeun de 126 mg/dL. L'électrocardiogramme ne montrait aucun signe d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. Une hypertension est suspectée mais non confirmée, dans l'attente d'une surveillance à domicile de deux semaines. Le patient ne signale aucune douleur thoracique, et aucun antécédent d'accident vasculaire cérébral n'a été retrouvé. Un traitement par metformine 500 mg deux fois par jour a été instauré. Une consultation de suivi est prévue dans quatre semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 923,
+    "cache_creation_input_tokens": 1144,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006905,
+   "seconds": 5.86,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 923,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1144,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006905,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 618,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1144,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "<br>\n\n**Patient :** Daniel Cohen, 58 ans. **Date de l'évaluation :** 12 janvier 2026, réalisée par le Dr Maria Alvarez.\n\nHmm, the source text is a French clinical note. Let me give the Hebrew translation below.\n\n\nדניאל כהן, בן 58. תאריך ההערכה: 12 בינואר 2026, בוצעה על ידי ד\"ר מריה אלווארז. לחץ הדם שנמדד היה 142/91 מ\"מ כספית, וסוכר הדם בצום היה 126 מ\"ג/דל. תרשים הלב (אק\"ג) לא הראה סימנים של איסכמיה חריפה. סוכרת מסוג 2 אושרה על ידי שתי תוצאות מעבדה נפרדות. נחשדה יתר לחץ דם אך טרם אושרה, בהמתנה למעקב ביתי של שבועיים. המטופל אינו מדווח על כאבים בחזה, ולא נמצא אירוע מוחי קודם. הוחל טיפול במטפורמין 500 מ\"ג פעמיים ביום. מועד לביקור מעקב נקבע בעוד ארבעה שבועות.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 430,
+    "cache_creation_input_tokens": 1241,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0004634,
+   "seconds": 5.7,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 430,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1241,
+     "webSearchRequests": 0,
+     "costUSD": 0.0004634,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1241,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "בדניאל כהן, בן 58. תאריך ההערכה: 12 בינואר 2026, בוצעה על ידי ד\"ר מריה אלווארז.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 60,
+    "cache_creation_input_tokens": 1364,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.000303,
+   "seconds": 3.08,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 60,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1364,
+     "webSearchRequests": 0,
+     "costUSD": 0.000303,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1364,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": false, \"cosine_sim\": 0.5347861051559448, \"levenshtein_sim\": 0.048327137546468446, \"reason\": \"FINAL covers only the first two sentences (patient name/age, date, doctor, with a garbled 'בדניאל' prefix) and omits blood pressure, glucose, ECG, diagnoses, negations (no chest pain, no stroke), metformin dosage, and follow-up, so most clinical content is lost.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 200,
+    "cache_creation_input_tokens": 1195,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.006862700000000001,
+   "seconds": 5.46,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 200,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1195,
+     "webSearchRequests": 0,
+     "costUSD": 0.006862700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1195,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": false,
+    "cosine_sim": 0.5347861051559448,
+    "levenshtein_sim": 0.048327137546468446,
+    "reason": "FINAL covers only the first two sentences (patient name/age, date, doctor, with a garbled 'בדניאל' prefix) and omits blood pressure, glucose, ECG, diagnoses, negations (no chest pain, no stroke), metformin dosage, and follow-up, so most clinical content is lost."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.048327137546468446,
+  "cosine_sim": 0.5347861051559448,
+  "cosine_dist": 0.4652138948440552
+ }
+}

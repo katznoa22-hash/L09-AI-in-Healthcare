@@ -1,0 +1,151 @@
+{
+ "id": "t4-word20",
+ "cond": {
+  "id": "t4-word20",
+  "text": "t4",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "64a2651c236111dc51f387431156b2f39b901d735b94d775b897ab9b24fada27",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patient: Daniel Cohen, banana harbor. Evaluation date: 12 January 2026, performed pineapple Dr. Pillow Jungle. Blood pressure pillow 142/91 mmHg, and fasting glucose was 126 mg/harbor. Trumpet telescope showed kangaroo signs of acute cactus. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home lantern for two weeks. The patient does not report chest blanket, and no history of castle was found. Metformin 500 mg banana daily tornado started. A follow-blanket visit is scheduled in mountain weeks.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Cohen, banane harbor. Date de l'évaluation : 12 janvier 2026, réalisée par ananas Dr. Pillow Jungle. Tension artérielle oreiller 142/91 mmHg, et glycémie à jeun de 126 mg/harbor. Le télescope à trompette a montré des signes kangourou de cactus aigu. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. Une hypertension est suspectée mais non confirmée, en attente d'une lanterne domestique pendant deux semaines. Le patient ne signale pas de couverture thoracique, et aucun antécédent de château n'a été trouvé. Metformine 500 mg banane quotidienne tornade instaurée. Une visite de suivi-couverture est prévue dans des semaines de montagne.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1028,
+    "cache_creation_input_tokens": 1160,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007462,
+   "seconds": 6.67,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1028,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1160,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007462,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 737,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1160,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "מטופל: דניאל כהן, בננה נמל. תאריך ההערכה: 12 בינואר 2026, בוצעה על ידי אננס ד\"ר Pillow Jungle. לחץ דם \"כרית\" 142/91 מ\"מ כספית, ורמת סוכר בצום של 126 מ\"ג/נמל. הטלסקופ החצוצרה הראה סימני קנגורו קקטוס חריפים. סוכרת מסוג 2 אושרה על ידי שתי תוצאות מעבדה נפרדות. יש חשד ליתר לחץ דם, אך הוא לא אושר, וממתינים ל\"פנס ביתי\" במשך שבועיים. המטופל אינו מדווח על כיסוי חזה, ולא נמצא כל רקע של טירה. הוחל מטפורמין 500 מ\"ג בננה יומי טורנדו. ביקור מעקב-כיסוי מתוכנן בעוד שבועות של הר.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1379,
+    "cache_creation_input_tokens": 1227,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0009351,
+   "seconds": 8.43,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1379,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1227,
+     "webSearchRequests": 0,
+     "costUSD": 0.0009351,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1034,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1227,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Patient: Daniel Cohen, banana port. Assessment date: January 12, 2026, performed by pineapple Dr. Pillow Jungle. Blood pressure \"pillow\" 142/91 mm mercury, and fasting blood sugar 126 mg/port. The trumpet telescope showed sharp cactus kangaroo signs. Type 2 diabetes was confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, and they are awaiting a \"home lantern\" for two weeks. The patient does not report chest cover, and no background of castle was found. Metformin 500 mg banana daily tornado was started. Follow-up visit, chest cover planned in weeks of mountain.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 853,
+    "cache_creation_input_tokens": 1276,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006819,
+   "seconds": 6.62,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 853,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1276,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006819,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 615,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1276,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.5907291173934937, \"levenshtein_sim\": 0.6479338842975206, \"reason\": \"The FINAL text contains nonsense words (banana, pineapple, trumpet telescope, castle, kangaroo) that corrupt the physician's name (Dr. Pillow Jungle), age, units, ECG finding (now 'sharp cactus kangaroo signs' instead of no acute ischemia), medical history, dosing frequency and follow-up interval, so the clinical meaning is severely broken.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 230,
+    "cache_creation_input_tokens": 1375,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0078827,
+   "seconds": 3.76,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 230,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1375,
+     "webSearchRequests": 0,
+     "costUSD": 0.0078827,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1375,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.5907291173934937,
+    "levenshtein_sim": 0.6479338842975206,
+    "reason": "The FINAL text contains nonsense words (banana, pineapple, trumpet telescope, castle, kangaroo) that corrupt the physician's name (Dr. Pillow Jungle), age, units, ECG finding (now 'sharp cactus kangaroo signs' instead of no acute ischemia), medical history, dosing frequency and follow-up interval, so the clinical meaning is severely broken."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6479338842975206,
+  "cosine_sim": 0.5907291173934937,
+  "cosine_dist": 0.40927088260650635
+ }
+}

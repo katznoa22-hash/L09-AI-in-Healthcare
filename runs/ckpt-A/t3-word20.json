@@ -1,0 +1,151 @@
+{
+ "id": "t3-word20",
+ "cond": {
+  "id": "t3-word20",
+  "text": "t3",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "eefab78a659a19e23174ff4493da2ecdbf2f9bc2e8e9b2ae0d2ead37695e143b",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "Honestly, when the Pineapple pillow something on my scan, my heart jungle a pillow. Harbor was a trumpet wreck, pacing the kitchen all night. My doctor said telescope kangaroo cactus nothing, lantern I had a blanket feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, castle they ran more tests. It turned out to be banana harmless cyst! What a tornado off blanket shoulders. I was mountain cloud pillow. Now I tell trumpet to listen to that sandwich voice, because it really paid off.",
+ "steps": {
+  "fr": {
+   "text": "Honnêtement, quand le scanner a montré quelque chose, mon cœur a raté un battement. Mon compagnon a été un vrai nerf à vif, à faire les cent pas dans la cuisine toute la nuit. Mon médecin m'a dit que ce n'était rien, mais j'avais le sentiment profond que je ne devais pas l'ignorer. Mieux vaut prévenir que guérir, non ? J'ai donc demandé un deuxième avis, et on a fait d'autres examens. Il s'est avéré que c'était un kyste bénin ! Quel poids en moins sur les épaules. J'étais tellement soulagée. Maintenant, je dis à mes proches d'écouter cette voix intérieure, car elle a vraiment payé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1006,
+    "cache_creation_input_tokens": 1131,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007294000000000001,
+   "seconds": 7.39,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1006,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1131,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007294000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 745,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1131,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "למען האמת, כששיטת הסריקה הראתה משהו, הלב שלי פספס פעימה. בן זוגי היה עצבני מאוד והסתובב הלוך ושוב במטבח כל הלילה. הרופא שלי אמר שזה לא כלום, אבל הייתה לי הרגשה עמוקה שאסור לי להתעלם מזה. מניעה עדיפה על ריפוי, לא? אז ביקשתי חוות דעת שנייה, ועשו עוד בדיקות. מסתבר שמדובר בציסטה שפירה! איזו הקלה, כאילו ירד משקל מהכתפיים. הייתי כל כך מוקלת. עכשיו אני אומרת לקרובים שלי להקשיב לקול הפנימי שלהם, כי הוא באמת השתלם.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1135,
+    "cache_creation_input_tokens": 1196,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008068999999999999,
+   "seconds": 8.37,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1135,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1196,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008068999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 841,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1196,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Honestly, when the scan showed something, my heart skipped a beat. My partner was very anxious and paced back and forth in the kitchen all night. My doctor said it was nothing, but I had a deep feeling that I shouldn't ignore it. Prevention is better than cure, right? So I asked for a second opinion, and they did more tests. It turns out it's a benign cyst! What a relief, as if a weight had been lifted off my shoulders. I was so relieved. Now I tell my loved ones to listen to their inner voice, because it really paid off.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 743,
+    "cache_creation_input_tokens": 1231,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006179,
+   "seconds": 5.58,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 743,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1231,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006179,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 563,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1231,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 2, \"meaning_preserved\": false, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.7352984547615051, \"levenshtein_sim\": 0.6337760910815939, \"reason\": \"The FINAL drops the AI flagging the scan, shifts the anxious, pacing narrator to an invented 'partner', and changes the doctor's 'probably nothing' to a definite 'nothing', while the second opinion, benign cyst, relief and the advice to listen to one's inner voice are kept.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 196,
+    "cache_creation_input_tokens": 1268,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0071147,
+   "seconds": 3.73,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 196,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1268,
+     "webSearchRequests": 0,
+     "costUSD": 0.0071147,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1268,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 2,
+    "meaning_preserved": false,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.7352984547615051,
+    "levenshtein_sim": 0.6337760910815939,
+    "reason": "The FINAL drops the AI flagging the scan, shifts the anxious, pacing narrator to an invented 'partner', and changes the doctor's 'probably nothing' to a definite 'nothing', while the second opinion, benign cyst, relief and the advice to listen to one's inner voice are kept."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6337760910815939,
+  "cosine_sim": 0.7352984547615051,
+  "cosine_dist": 0.2647015452384949
+ }
+}

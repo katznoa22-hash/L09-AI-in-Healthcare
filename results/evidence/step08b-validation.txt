@@ -1,0 +1,22 @@
+Version A: 16/20 conditions complete; missing: ['t1-word40', 't2-char40', 't2-word40', 't3-word40']
+PASS CSV has exactly the required columns
+PASS no duplicate or unknown condition rows
+PASS JSONL and CSV contain the same conditions, no duplicates
+PASS similarity metrics valid (cosine in [-1,1], Levenshtein in [0,1])
+PASS judge scores are integers 1-5
+PASS meaning_preserved is Boolean
+PASS all judge responses have real Boolean fields
+PASS all intermediate translations and the full judge response are saved
+PASS original and noisy texts preserved and identical to the cached inputs
+PASS CSV metrics equal the logged full-precision metrics
+PASS token usage and execution time recorded for every loop
+
+Usage by agent (completed loops only):
+  fr    haiku  calls=16 in=36  cache_wr=19717  cache_rd=1171  out=17068 est$0.0125
+  he    haiku  calls=16 in=32  cache_wr=19439  cache_rd=0     out=11344 est$0.0096
+  en    haiku  calls=16 in=32  cache_wr=20240  cache_rd=0     out=9433  est$0.0088
+  judge sonnet calls=16 in=32  cache_wr=21927  cache_rd=11805 out=3139  est$0.1203
+  TOTAL calls=64  in=132  cache_wr=81323  cache_rd=12976  out=40984
+  CLI cost estimate (not billing): $0.1512; summed call time 383s
+
+VALID (partial: 16/20)

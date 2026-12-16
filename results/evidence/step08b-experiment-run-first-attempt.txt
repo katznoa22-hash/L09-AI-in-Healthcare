@@ -1,0 +1,102 @@
+Version A: 1.1 GB RAM free -> 1 worker(s) (reduced from 2)
+[A] t1-none00  fr    ok 5.79s
+[A] t1-none00  he    ok 5.84s
+[A] t1-none00  en    ok 6.94s
+[A] t1-char20  fr    ok 5.07s
+[A] t1-char20  he    ok 5.67s
+[A] t1-char20  en    ok 4.97s
+[A] t1-char40  fr    ok 15.3s
+[A] t1-char40  he    ok 8.52s
+[A] t1-char40  en    ok 3.71s
+[A] t1-word20  fr    ok 7.05s
+[A] t1-word20  he    ok 11.18s
+[A] t1-word20  en    ok 5.59s
+[A] t2-none00  fr    ok 3.92s
+[A] t2-none00  he    ok 9.86s
+[A] t2-none00  en    ok 6.49s
+[A] t2-char20  fr    ok 6.92s
+[A] t2-char20  he    ok 4.83s
+[A] t2-char20  en    ok 6.77s
+[A] t2-word20  fr    ok 6.61s
+[A] t2-word20  he    ok 9.79s
+[A] t2-word20  en    ok 9.77s
+[A] t3-none00  fr    ok 4.17s
+[A] t3-none00  he    ok 4.78s
+[A] t3-none00  en    ok 5.38s
+[A] t3-char20  fr    ok 6.28s
+[A] t3-char20  he    ok 10.57s
+[A] t3-char20  en    ok 5.22s
+[A] t3-char40  fr    ok 9.68s
+[A] t3-char40  he    ok 5.09s
+[A] t3-char40  en    ok 5.25s
+[A] t3-word20  fr    ok 7.39s
+[A] t3-word20  he    ok 8.37s
+[A] t3-word20  en    ok 5.58s
+[A] t4-none00  fr    ok 5.86s
+[A] t4-none00  he    ok 5.7s
+[A] t4-none00  en    ok 3.08s
+[A] t4-char20  fr    ok 6.66s
+[A] t4-char20  he    ok 4.03s
+[A] t4-char20  en    ok 4.81s
+[A] t4-char40  fr    ok 7.55s
+[A] t4-char40  he    ok 4.81s
+[A] t4-char40  en    ok 4.48s
+[A] t4-word20  fr    ok 6.67s
+[A] t4-word20  he    ok 8.43s
+[A] t4-word20  en    ok 6.62s
+[A] t4-word40  fr    ok 12.38s
+[A] t4-word40  he    ok 4.68s
+[A] t4-word40  en    ok 3.72s
+[A] t1-none00  judge ok 4.44s
+[A] t1-char20  judge ok 3.67s
+[A] t1-char40  judge ok 3.73s
+[A] t1-word20  judge ok 4.0s
+[A] t2-none00  judge ok 5.64s
+[A] t2-char20  judge ok 3.53s
+[A] t2-word20  judge ok 4.28s
+[A] t3-none00  judge ok 5.65s
+[A] t3-char20  judge ok 3.54s
+[A] t3-char40  judge ok 3.98s
+[A] t3-word20  judge ok 3.73s
+[A] t4-none00  judge ok 5.46s
+[A] t4-char20  judge ok 3.36s
+[A] t4-char40  judge ok 3.33s
+[A] t4-word20  judge ok 3.76s
+[A] t4-word40  judge ok 3.27s
+complete loops: 16/20; embedding model loads: 1
+  t1-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci6CbkA5y4qumjMShWgch
+
+Message ID: msg_011Ci6CbkTSf8kENfrVbbrGB
+  t2-char40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci6Cf5huwj95rd9B8TDeA
+
+Message ID: msg_011Ci6Cf5qMMVx5yPWUX6bFP
+  t2-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci6ChQudC1oK7pA63NgSP
+
+Message ID: msg_011Ci6ChR5Y7iLX2cz2fCG8Z
+  t3-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci6CozUtWWCVZhM4B3WM9
+
+Message ID: msg_011Ci6CozXcWhnnoPKEdEGnK

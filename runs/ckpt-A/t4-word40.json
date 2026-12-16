@@ -1,0 +1,151 @@
+{
+ "id": "t4-word40",
+ "cond": {
+  "id": "t4-word40",
+  "text": "t4",
+  "noise": "word",
+  "level": 0.4
+ },
+ "fingerprint": "207cd11ceff66ba44781ed5d5a5084950d9c61a8004160322828b682daf8a8c2",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Sandwich: Daniel Cohen, umbrella violin. Evaluation date: 12 January compass, umbrella penguin Dr. Castle Penguin. Blood pressure guitar 142/91 mmHg, lantern fasting glucose was blanket mg/spaceship. Diamond kangaroo showed harbor signs of acute umbrella. Type 2 diabetes is confirmed by two separate teapot results. Hypertension is compass but not violin, pending harbor volcano for two dolphin. The patient does not jungle chest guitar, and no history of orchestra was found. Castle 500 penguin cactus daily was pineapple. A pillow-violin spaceship is rocket telescope four tornado.",
+ "steps": {
+  "fr": {
+   "text": "Je ne vais pas reprendre cette traduction. Si vous m'envoyez un nouveau texte anglais à traduire en français, je m'en occuperai.",
+   "usage": {
+    "input_tokens": 6,
+    "output_tokens": 1245,
+    "cache_creation_input_tokens": 2145,
+    "cache_read_input_tokens": 1171
+   },
+   "cost_usd": 0.00106381,
+   "seconds": 12.38,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 6,
+     "outputTokens": 1245,
+     "cacheReadInputTokens": 1171,
+     "cacheCreationInputTokens": 2145,
+     "webSearchRequests": 0,
+     "costUSD": 0.00106381,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 999,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 2145,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "לא אחזור על התרגום הזה. אם תשלחו לי טקסט חדש באנגלית לתרגום לצרפתית, אטפל בו.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 371,
+    "cache_creation_input_tokens": 991,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0003839,
+   "seconds": 4.68,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 371,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 991,
+     "webSearchRequests": 0,
+     "costUSD": 0.0003839,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 314,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 991,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "I will not repeat this translation. If you send me new English text to translate into French, I will handle it.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 181,
+    "cache_creation_input_tokens": 991,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00028890000000000003,
+   "seconds": 3.72,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 181,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 991,
+     "webSearchRequests": 0,
+     "costUSD": 0.00028890000000000003,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 150,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 991,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.007614616304636002, \"levenshtein_sim\": 0.14684014869888473, \"reason\": \"The FINAL text is a refusal/meta-message that contains none of the original clinical content (names, dates, measurements, diagnoses, negations, treatment), so no meaning is preserved.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 1164,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0063087,
+   "seconds": 3.27,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 157,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1164,
+     "webSearchRequests": 0,
+     "costUSD": 0.0063087,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1164,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.007614616304636002,
+    "levenshtein_sim": 0.14684014869888473,
+    "reason": "The FINAL text is a refusal/meta-message that contains none of the original clinical content (names, dates, measurements, diagnoses, negations, treatment), so no meaning is preserved."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.14684014869888473,
+  "cosine_sim": 0.007614616304636002,
+  "cosine_dist": 0.992385383695364
+ }
+}

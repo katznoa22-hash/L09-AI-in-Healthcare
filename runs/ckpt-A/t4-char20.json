@@ -1,0 +1,151 @@
+{
+ "id": "t4-char20",
+ "cond": {
+  "id": "t4-char20",
+  "text": "t4",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "f74f69c4b59ed738ce2e8a25ccad413ea4a7cf726d90a4d3258f507c527de921",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patkent: Daniep Fon, age 58. Elauation date: 12 aJnuayr 2026, peffoemsd  Dr. Maeia Alvraez. Bloof pressurw mausred 142/91 mmHg, and fasinh glucode wwx 126 g/Ld. he lectrkcardiograk ahowrd on signz o acute ischemia. Type 2 diabtews s conifmsc by wto sdaprate laboratory resutl. Hypertension si sspscted but not confirmed, pening home monitorimg for rwo eweks. Fhe patietn does to repoer chest pqin, anf no hsfory  strokd was fiunx. Meformin 500 mv tecie daiy was stratef. A ofllow-up vsit is sfheduled in four weel.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Fon, 58 ans. Date de l'évaluation : 12 janvier 2026, réalisée par la Dre Maria Alvarez. Pression artérielle mesurée à 142/91 mmHg et glycémie à jeun de 126 mg/dL. L'électrocardiogramme montre des signes d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. Une hypertension est suspectée mais non confirmée ; une surveillance à domicile est prévue pendant deux semaines. Le patient ne signale aucune douleur thoracique, et aucun antécédent d'accident vasculaire cérébral n'a été relevé. Un traitement par metformine 500 mg deux fois par jour a été instauré. Une visite de suivi est prévue dans quatre semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1125,
+    "cache_creation_input_tokens": 1197,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008020999999999999,
+   "seconds": 6.66,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1125,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1197,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008020999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 832,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1197,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "<br>\n\n**Patient :** Daniel Fon, 58 ans. **Date de l'évaluation :** 12 janvier 2026, réalisée par la Dre Maria Alvarez. Pression artérielle mesurée à 142/91 mmHg et glycémie à jeun de 126 mg/dL. L'électrocardiogramme montre des signes d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. Une hypertension est suspectée mais non confirmée ; une surveillance à domicile est prévue pendant deux semaines. Le patient ne signale aucune douleur thoracique, et aucun antécédent d'accident vasculaire cérébral n'a été relevé. Un traitement par metformine 500 mg deux fois par jour a été instauré. Une visite de suivi est prévue dans quatre semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 301,
+    "cache_creation_input_tokens": 1231,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00039690000000000005,
+   "seconds": 4.03,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 301,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1231,
+     "webSearchRequests": 0,
+     "costUSD": 0.00039690000000000005,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1231,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Patient:** Daniel Fon, 58 years old. **Date of assessment:** January 12, 2026, conducted by Dr. Maria Alvarez. Blood pressure measured at 142/91 mmHg and fasting blood glucose of 126 mg/dL. The electrocardiogram shows signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed; home monitoring is planned for two weeks. The patient reports no chest pain, and no history of stroke was noted. Treatment with metformin 500 mg twice daily has been started. A follow-up visit is scheduled in four weeks.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 349,
+    "cache_creation_input_tokens": 1241,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00042290000000000003,
+   "seconds": 4.81,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 349,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1241,
+     "webSearchRequests": 0,
+     "costUSD": 0.00042290000000000003,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 121,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1241,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 2, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": true, \"negation_ok\": false, \"invented\": false, \"cosine_sim\": 0.9228926301002502, \"levenshtein_sim\": 0.7860869565217391, \"reason\": \"The ECG finding was reversed from 'no signs of acute ischemia' to 'shows signs of acute ischemia', and the patient's surname changed from Cohen to Fon, though numbers, dates and other clinical details are preserved.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 173,
+    "cache_creation_input_tokens": 1361,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0072567,
+   "seconds": 3.36,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 173,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1361,
+     "webSearchRequests": 0,
+     "costUSD": 0.0072567,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1361,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 2,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": true,
+    "negation_ok": false,
+    "invented": false,
+    "cosine_sim": 0.9228926301002502,
+    "levenshtein_sim": 0.7860869565217391,
+    "reason": "The ECG finding was reversed from 'no signs of acute ischemia' to 'shows signs of acute ischemia', and the patient's surname changed from Cohen to Fon, though numbers, dates and other clinical details are preserved."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.7860869565217391,
+  "cosine_sim": 0.9228926301002502,
+  "cosine_dist": 0.07710736989974976
+ }
+}

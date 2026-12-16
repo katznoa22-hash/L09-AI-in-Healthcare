@@ -1,0 +1,151 @@
+{
+ "id": "t2-word20",
+ "cond": {
+  "id": "t2-word20",
+  "text": "t2",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "a236cf93910217998c4db00994ce821483e027da9ff5047a5426d159b93d8930",
+ "original": "RIVERDALE, March 14, 2026 - Northbridge Memorial Hospital has introduced an artificial intelligence system designed to detect lung cancer at an early stage. During a six-month pilot, the software reviewed 8,500 chest scans and flagged 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have been found months later,\" said spokesperson Dr. Helen Marsh. The hospital plans to extend the program to all outpatient clinics by September, while radiologists will continue to review every flagged scan.",
+ "noisy": "RIVERDALE, March 14, guitar - Banana Memorial Hospital has introduced an artificial harbor system pineapple pillow detect lung jungle at an early stage. During a six-month pilot, pillow harbor trumpet 8,telescope chest scans and kangaroo 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have cactus found months later,\" said spokesperson Dr. Helen Marsh. The lantern plans to extend the blanket to all outpatient clinics by Castle, while radiologists will continue to banana tornado flagged scan.",
+ "steps": {
+  "fr": {
+   "text": "RIVERDALE, 14 mars, guitare – L'hôpital Banana Memorial a introduit un système de port artificiel ananas oreiller détecter poumon jungle à un stade précoce. Au cours d'un projet pilote de six mois, oreiller port trompette 8, télescope thorax scanners et kangourou 212 nodules suspects, dont 37 ont été confirmés plus tard comme malins. « Beaucoup de ces tumeurs auraient probablement été cactus trouvées des mois plus tard », a déclaré la porte-parole, la Dre Helen Marsh. La lanterne prévoit d'étendre la couverture à toutes les cliniques ambulatoires d'ici Castle, tandis que les radiologues continueront de banane tornade signalé scanner.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 964,
+    "cache_creation_input_tokens": 1138,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007098,
+   "seconds": 6.61,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 964,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1138,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007098,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 695,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1138,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "רִיבֶּרְדֵיל, 14 במרץ, גִּיטָרָה – בית החולים Banana Memorial הנהיג מערכת נשיאה מלאכותית של אננס כרית לזיהוי ג'ונגל ריאה בשלב מוקדם. במהלך פרויקט פיילוט של שישה חודשים, כרית נשיאה חצוצרה 8, טלסקופ סורקי בית חזה וקנגורו 212 גושים חשודים, מתוכם 37 אושרו מאוחר יותר כממאירים. \"רבים מהגידולים האלה כנראה היו נמצאים קקטוס כמה חודשים מאוחר יותר\", אמרה הדוברת, ד\"ר הלן מארש. הפנס מתכנן להרחיב את הכיסוי לכל מרפאות החוץ עד Castle, ואילו הרדיולוגים ימשיכו לדווח על הסורק בבננה טורנדו.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1430,
+    "cache_creation_input_tokens": 1201,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0009554,
+   "seconds": 9.79,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1430,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1201,
+     "webSearchRequests": 0,
+     "costUSD": 0.0009554,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1088,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1201,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Riverdale, March 14, Guitar – The Banana Memorial hospital introduced a pineapple pillow artificial presidency system for early detection of lung jungle. During a six-month pilot project, pillow presidency trumpet 8, chest-house scanning telescope and kangaroo 212 suspicious lumps, of which 37 were later confirmed as malignant. \"Many of these tumors were probably found cactus a few months later,\" said the spokeswoman, Dr. Helen Marsh. The lantern plans to expand coverage to all outpatient clinics by Castle, whereas radiologists will continue to report on the scanner at Banana Tornado.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1795,
+    "cache_creation_input_tokens": 1275,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0011527,
+   "seconds": 9.77,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1795,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1275,
+     "webSearchRequests": 0,
+     "costUSD": 0.0011527,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1579,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1275,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.6125928163528442, \"levenshtein_sim\": 0.583756345177665, \"reason\": \"The FINAL text is riddled with nonsense insertions (Guitar, Banana, pineapple pillow presidency, jungle, kangaroo, Castle, Tornado), mangles the hospital name, the year, 8,500 scans and September, and garbles the AI system, lung cancer and radiologist-review statements, so the meaning is severely corrupted.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_creation_input_tokens": 1332,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007540700000000001,
+   "seconds": 4.28,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 213,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1332,
+     "webSearchRequests": 0,
+     "costUSD": 0.007540700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1332,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.6125928163528442,
+    "levenshtein_sim": 0.583756345177665,
+    "reason": "The FINAL text is riddled with nonsense insertions (Guitar, Banana, pineapple pillow presidency, jungle, kangaroo, Castle, Tornado), mangles the hospital name, the year, 8,500 scans and September, and garbles the AI system, lung cancer and radiologist-review statements, so the meaning is severely corrupted."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.583756345177665,
+  "cosine_sim": 0.6125928163528442,
+  "cosine_dist": 0.38740718364715576
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "t1-word20",
+ "cond": {
+  "id": "t1-word20",
+  "text": "t1",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "9d2574c081f339a06f564619fefe0d96baa9af910a5b1ceb392372490dc10978",
+ "original": "Background: Early detection of diabetic retinopathy depends on timely image interpretation. Methods: In this retrospective study of 1,240 fundus photographs, we compared a convolutional neural network with five board-certified ophthalmologists. Results: The algorithm achieved 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.03). Performance declined markedly in images of poor quality, and confidence intervals overlapped for mild disease. Conclusion: AI-assisted screening may reduce missed diagnoses, but its uncertainty in ambiguous cases suggests that physician oversight remains essential before clinical deployment.",
+ "noisy": "Background: Early detection pineapple pillow retinopathy depends on timely image interpretation. Jungle: In pillow harbor study of trumpet,240 fundus photographs, we compared a convolutional neural network telescope kangaroo cactus-certified lantern. Results: The algorithm blanket 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.castle). Performance declined markedly in images of poor quality, and banana intervals overlapped for mild tornado. Conclusion: Blanket-assisted screening may mountain missed pillow, but its uncertainty trumpet ambiguous cases suggests that sandwich oversight remains essential before clinical deployment.",
+ "steps": {
+  "fr": {
+   "text": "Contexte : La détection précoce de la rétinopathie pineapple pillow dépend d'une interprétation rapide des images.\n\nJungle : Dans l'étude pillow harbor sur trumpet, 240 photographies du fond d'œil, nous avons comparé un réseau de neurones convolutifs telescope kangaroo lanterne certifiée cactus.\n\nRésultats : L'algorithme blanket atteint une sensibilité de 94,1 % et une spécificité de 89,7 %, alors que les médecins atteignent respectivement 90,3 % et 92,5 % (p = 0.castle). Les performances ont fortement diminué sur les images de mauvaise qualité, et les intervalles banana se chevauchaient pour le tornado léger.\n\nConclusion : Le dépistage assisté par blanket pourrait mountain pillow manqués, mais son incertitude trumpet les cas ambigus suggère qu'une supervision sandwich reste essentielle avant le déploiement clinique.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1316,
+    "cache_creation_input_tokens": 1186,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008954,
+   "seconds": 7.05,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1316,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1186,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008954,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 977,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1186,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "**הקשר:** הזיהוי המוקדם של רטינופתיית כרית-אננס תלוי בפרשנות מהירה של התמונות.\n\n**ג'ונגל:** במחקר \"נמל כרית\" על \"חצוצרה\" השווינו 240 צילומים של קרקעית העין, בין רשת נוירונים קונבולוציונית \"טלסקופ קנגורו פנס מאושר קקטוס\" לבין רופאים.\n\n**תוצאות:** האלגוריתם \"שמיכה\" משיג רגישות של 94.1% וספציפיות של 89.7%, לעומת 90.3% ו-92.5% אצל הרופאים, בהתאמה (p = 0.castle). הביצועים ירדו בצורה משמעותית בתמונות באיכות ירודה, וטווחי ה\"בננה\" חפפו עבור \"טורנדו\" קל.\n\n**מסקנה:** סקירה בסיוע \"שמיכה\" עשויה \"להר כרית\" להפחית מקרים שהוחמצו, אך אי-הוודאות שלה במקרים \"חצוצרה\" מעורפלים מראה ש\"פיקוח כריך\" נשאר חיוני לפני פריסה קלינית.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1572,
+    "cache_creation_input_tokens": 1274,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.001041,
+   "seconds": 11.18,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1572,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1274,
+     "webSearchRequests": 0,
+     "costUSD": 0.001041,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1146,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1274,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Context:** Early detection of pineapple-pad retinopathy depends on quickly interpreting the images.\n\n**Jungle:** In the \"pad port\" study of \"trumpet,\" we compared 240 photographs of the fundus between a \"kangaroo telescope lantern approved cactus\" convolutional neural network and physicians.\n\n**Results:** The \"blanket\" algorithm achieved a sensitivity of 94.1% and a specificity of 89.7%, compared with 90.3% and 92.5% for the physicians, respectively (p = 0.castle). Performance dropped significantly in poor-quality images, and the \"banana\" ranges overlapped for a slight \"tornado.\"\n\n**Conclusion:** A review assisted by \"blanket\" may \"mountain pad\" reduce missed cases, but its uncertainty in ambiguous \"trumpet\" cases shows that \"sandwich supervision\" remains essential before clinical deployment.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 699,
+    "cache_creation_input_tokens": 1361,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006219,
+   "seconds": 5.59,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 699,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1361,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006219,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 398,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1361,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.6899778246879578, \"levenshtein_sim\": 0.4993788819875776, \"reason\": \"The final text is riddled with nonsense insertions (\\\"pineapple-pad retinopathy\\\", \\\"kangaroo telescope lantern approved cactus\\\", \\\"p = 0.castle\\\"), changes 1,240 photographs to 240, drops the five ophthalmologists and the retrospective design, and garbles confidence intervals and mild disease, so the meaning is severely corrupted.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 223,
+    "cache_creation_input_tokens": 1456,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0081367,
+   "seconds": 4.0,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 223,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1456,
+     "webSearchRequests": 0,
+     "costUSD": 0.0081367,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1456,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.6899778246879578,
+    "levenshtein_sim": 0.4993788819875776,
+    "reason": "The final text is riddled with nonsense insertions (\"pineapple-pad retinopathy\", \"kangaroo telescope lantern approved cactus\", \"p = 0.castle\"), changes 1,240 photographs to 240, drops the five ophthalmologists and the retrospective design, and garbles confidence intervals and mild disease, so the meaning is severely corrupted."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.4993788819875776,
+  "cosine_sim": 0.6899778246879578,
+  "cosine_dist": 0.31002217531204224
+ }
+}

@@ -38,3 +38,4 @@ desktop.ini
 # Raw nested-session logs (contain local paths); sanitized summary is results/step7_judge_run.json
 runs/step7-*.jsonl
 runs/step7-stderr.txt
+runs/step8b-launcher.txt

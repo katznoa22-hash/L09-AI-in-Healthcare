@@ -45,7 +45,7 @@ def grab(hwnd, out):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["run", "file"])
     ap.add_argument("--out", required=True); ap.add_argument("--title", default="L09 capture")
-    ap.add_argument("--cols", type=int, default=120); ap.add_argument("--lines", type=int, default=20); ap.add_argument("--px-height", type=int, default=560)
+    ap.add_argument("--cols", type=int, default=120); ap.add_argument("--lines", type=int, default=20); ap.add_argument("--px-height", type=int, default=560); ap.add_argument("--wait", type=int, default=450, help="max seconds to wait for the command")
     global PXH; argv = sys.argv[1:]; sep = argv.index("--"); a = ap.parse_args(argv[:sep]); PXH = a.px_height; cmd = " ".join(argv[sep + 1:])
     name = Path(a.out).stem; ev = ROOT / "results" / "evidence"; ev.mkdir(parents=True, exist_ok=True)
     log = ev / f"{name}.txt"; done = Path(tempfile.gettempdir()) / f"{name}.done"; done.unlink(missing_ok=True)
@@ -59,7 +59,7 @@ def main():
           f"Write-Host ('[exit ' + $LASTEXITCODE + '] ' + (Get-Date -Format s)) -ForegroundColor DarkGray; "
           f"New-Item -ItemType File -Force '{done}' | Out-Null; Start-Sleep 120")
     p = subprocess.Popen(["conhost.exe", PWSH, "-NoProfile", "-Command", ps])
-    for _ in range(900):
+    for _ in range(a.wait * 2):
         if done.exists(): break
         time.sleep(0.5)
     else: p.kill(); sys.exit("timeout: command did not finish")

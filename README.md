@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete, Step 8 in progress, Steps 9–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete, Step 8 in progress (16/20 loops), Steps 9–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -69,7 +69,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 5 — Controlled character and word noise injection
 - [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [x] Step 7 — Independent LLM judge with a structured rubric
-- [ ] Step 8 — Automated execution of 20 translation loops, Version A — **IN PROGRESS** (8A orchestrator prepared and dry-run validated; real run not started)
+- [ ] Step 8 — Automated execution of 20 translation loops, Version A — **IN PROGRESS** (real run executed: 16/20 conditions complete, 4 refused by the provider at the first hop)
 - [ ] Step 9 — Noise sensitivity visualization and analysis 📸
 - [ ] Step 10 — Blind human labeling and confusion matrices 📸
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
@@ -302,7 +302,7 @@ Summary data: [results/step7_judge_run.json](results/step7_judge_run.json); raw 
 **How the call was made (limitation).** Agents created during a session are not available to its Agent tool until the next turn, so the call was made from a separate headless Claude Code session in which a Haiku orchestrator relayed the fixed prompt to the registered `judge` sub-agent. The judge's own transcript confirms its input (only the two paths), Sonnet model, Bash/Read use and bare-JSON reply (a ```json fence seen in the orchestrator's relay was added by the orchestrator, not the judge). The Step 6 screenshots are of a live console; this evidence is a screenshot of a script reading those transcripts.
 
 ## 🏭 Step 8 — Automated Loops, Version A (IN PROGRESS)
-**Status: 8A (preparation) done. The real experiment has NOT been run; there are no production results yet.**
+**Status: 8A (preparation) done; 8B (real run) executed — 16 of 20 conditions complete, 4 incomplete (see below). Step 8 is therefore not yet complete.**
 
 [run_loop.py](run_loop.py) (127 lines) is a deterministic Python orchestrator; helpers live in [loop_core.py](loop_core.py) and the local validator in [loop_dryrun.py](loop_dryrun.py). No extra LLM orchestration is used.
 
@@ -325,6 +325,34 @@ Passed: 20 unique stable conditions · 80 planned calls (60 Haiku + 20 Sonnet) �
 ![Resource precheck](screenshots/step08a-precheck.png)
 
 **Authentication and billing.** `claude auth status` reports a claude.ai login (no `ANTHROPIC_API_KEY`), so automated `claude -p` calls should use the subscription rather than separate API billing; whether subscription limits or extra usage apply cannot be verified locally. Rough estimate per version, no calls made: ≈140k input (cache-heavy) and ≈40k output tokens, uncertain by about ×2.
+
+### 8B — Real Version A run
+**Configuration.** `uv run run_loop.py --version A --workers 2` with the existing subscription login (no API key, no extra usage). Free RAM at start was ~1.1 GB, so the built-in memory protection **reduced the run to 1 worker** (the 2-worker request needs ≈1.5 GB free). One embedding model instance was loaded once (phase 2) and released. The first real call succeeded, so the CLI flags needed no changes; no successful call was repeated.
+
+**Result: 16 of 20 conditions completed** (64 successful calls: 48 Haiku translations + 16 Sonnet judgments). **4 conditions could not start**: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`. The Haiku API refused the very first call (EN→FR) with "API Error: Haiku 5.5 can't help with this … Details: `[bio]`" — a provider content safeguard, apparently a false positive on heavily garbled medical text. The refusal repeated on a second attempt (8 failed calls in total, no tokens recorded for them), so it is deterministic for these inputs. The prompts and noisy inputs were deliberately not altered to avoid the safeguard; how to treat these four conditions is an open decision (details in [results/A-incomplete.md](results/A-incomplete.md)). Progress was logged per call; the staged pipeline reached 16/16 translated, measured and judged loops without interruption.
+
+**Outputs:** [results/A.csv](results/A.csv) and [runs/log-A.jsonl](runs/log-A.jsonl) (16 rows each; checkpoints in [runs/ckpt-A](runs/ckpt-A/)), usage summary [results/A-usage-summary.json](results/A-usage-summary.json). Validation passed: required columns, no duplicates, valid metrics, judge scores 1–5, real Boolean fields, all intermediate translations, original and noisy texts preserved, tokens and times recorded.
+*Individual judge scores and translations are intentionally not shown here: they are kept for the blind human evaluation (Step 10).*
+
+**Resource and usage summary (completed loops; for the Step 12 10/90 analysis)**
+
+| Agent | Model | Calls | Input | Cache write | Cache read | Output | Est. cost USD |
+|-------|-------|------:|------:|------------:|-----------:|-------:|--------------:|
+| fr | haiku | 16 | 36 | 19,717 | 1,171 | 17,068 | 0.0125 |
+| he | haiku | 16 | 32 | 19,439 | 0 | 11,344 | 0.0096 |
+| en | haiku | 16 | 32 | 20,240 | 0 | 9,433 | 0.0088 |
+| judge | sonnet | 16 | 32 | 21,927 | 11,805 | 3,139 | 0.1203 |
+
+Totals: 64 calls, 132 input + 81,323 cache-write + 12,976 cache-read tokens, 40,984 output tokens; summed call time 383 s (whole run ≈ 9 min wall-clock with 1 worker). Cost values are the CLI's own estimates (≈ $0.15 in total), **not** subscription billing.
+
+**Inspection of a 40% word-noise loop.** Saved for the final report in `results/word40-inspection.md` and deliberately not linked or summarised here until the blind labeling is done.
+
+![Progress log (saved log of the first attempt)](screenshots/step08b-run-progress-log.png)
+![First attempt end state (live console)](screenshots/step08b-first-attempt.png)
+![Resume attempt end state (live console)](screenshots/step08b-resume-run.png)
+![Output validation](screenshots/step08b-validation.png)
+
+The first and third images are live consoles at the end of each real run (showing the provider refusals); the progress log image is a view of the saved run log; the validation image is a live run of `tools/validate_run.py`.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

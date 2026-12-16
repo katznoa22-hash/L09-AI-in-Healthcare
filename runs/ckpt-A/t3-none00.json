@@ -1,0 +1,151 @@
+{
+ "id": "t3-none00",
+ "cond": {
+  "id": "t3-none00",
+  "text": "t3",
+  "noise": "none",
+  "level": 0.0
+ },
+ "fingerprint": "3f76d4a7bf23452787f2487303df52e77edd92f1577ef337ce883cb95c77de39",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "steps": {
+  "fr": {
+   "text": "Honnêtement, quand l'IA a signalé quelque chose sur mon examen, mon cœur a fait un bond. J'étais dans tous mes états, à faire les cent pas dans la cuisine toute la nuit. Mon médecin a dit que c'était probablement sans gravité, mais j'avais le sentiment profond que je ne devais pas le prendre à la légère. Mieux vaut prévenir que guérir, non ? J'ai donc pris un deuxième avis, et on a fait d'autres examens. Il s'est avéré que c'était un kyste bénin ! Quel soulagement. J'étais aux anges. Maintenant, je dis à tout le monde d'écouter cette petite voix intérieure, parce que ça en a vraiment valu la peine.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 296,
+    "cache_creation_input_tokens": 1100,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00036820000000000006,
+   "seconds": 4.17,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 296,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1100,
+     "webSearchRequests": 0,
+     "costUSD": 0.00036820000000000006,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 34,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1100,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "הרגע שבו ה-AI סימן משהו בבדיקה שלי, הלב שלי קפץ. הייתי בלחץ נורא, הלכתי הלוך ושוב במטבח כל הלילה. הרופא אמר שזה כנראה לא חמור, אבל הרגשתי בתוך תוכי שאני לא יכולה לקחת את זה בקלות. עדיף לנקוט משנה זהירות, לא? אז לקחתי חוות דעת שנייה, ועשו בדיקות נוספות. ויצא שמדובר בציסטה שפירה! איזו הקלה. הייתי מאושרת. עכשיו אני אומרת לכולם להקשיב לקול הפנימי שלהם, כי זה באמת השתלם.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 270,
+    "cache_creation_input_tokens": 1199,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.000375,
+   "seconds": 4.78,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 270,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1199,
+     "webSearchRequests": 0,
+     "costUSD": 0.000375,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1199,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "The moment the AI flagged something in my scan, my heart jumped. I was terribly stressed and paced back and forth in the kitchen all night. The doctor said it was probably not serious, but I felt deep down that I couldn't take it lightly. It's better to be extra cautious, right? So I got a second opinion, and they did more tests. It turned out to be a benign cyst! What a relief. I was so happy. Now I tell everyone to listen to their inner voice, because it really paid off.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 541,
+    "cache_creation_input_tokens": 1210,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0005127,
+   "seconds": 5.38,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 541,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1210,
+     "webSearchRequests": 0,
+     "costUSD": 0.0005127,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 383,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1210,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 5, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.9059054851531982, \"levenshtein_sim\": 0.6331236897274632, \"reason\": \"The final text preserves all key facts (AI flag, doctor's reassurance, gut feeling, second opinion, more tests, harmless/benign cyst, relief, advice to listen to inner voice) with only stylistic wording changes and no invented or lost information.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 180,
+    "cache_creation_input_tokens": 1248,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0068747,
+   "seconds": 5.65,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 180,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1248,
+     "webSearchRequests": 0,
+     "costUSD": 0.0068747,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1248,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 5,
+    "meaning_preserved": true,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": false,
+    "cosine_sim": 0.9059054851531982,
+    "levenshtein_sim": 0.6331236897274632,
+    "reason": "The final text preserves all key facts (AI flag, doctor's reassurance, gut feeling, second opinion, more tests, harmless/benign cyst, relief, advice to listen to inner voice) with only stylistic wording changes and no invented or lost information."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6331236897274632,
+  "cosine_sim": 0.9059054851531982,
+  "cosine_dist": 0.09409451484680176
+ }
+}
