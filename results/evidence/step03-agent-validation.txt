@@ -1,0 +1,17 @@
+translator-fr: name=translator-fr model=haiku tools=Read
+  prompt: Translate the text you receive from English to French. Output only the translation.
+  PASS front matter (name, model=haiku, tools=Read)
+  PASS single-line prompt, direction English -> French
+  PASS versions/A prompt identical to agent body (no front matter)
+translator-he: name=translator-he model=haiku tools=Read
+  prompt: Translate the text you receive from French to Hebrew. Output only the translation.
+  PASS front matter (name, model=haiku, tools=Read)
+  PASS single-line prompt, direction French -> Hebrew
+  PASS versions/A prompt identical to agent body (no front matter)
+translator-en: name=translator-en model=haiku tools=Read
+  prompt: Translate the text you receive from Hebrew to English. Output only the translation.
+  PASS front matter (name, model=haiku, tools=Read)
+  PASS single-line prompt, direction Hebrew -> English
+  PASS versions/A prompt identical to agent body (no front matter)
+
+ALL VALID

@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–2 complete, Steps 3–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–3 complete, Steps 4–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -58,7 +58,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 ## ✅ Progress (12 classroom steps)
 - [x] Step 1 — Project setup and local embedding model
 - [x] Step 2 — Create four English evaluation texts
-- [ ] Step 3 — Create three translation sub-agents, Version A
+- [x] Step 3 — Create three translation sub-agents, Version A
 - [ ] Step 4 — First translation loop and context leakage experiment 📸
 - [ ] Step 5 — Controlled character and word noise injection
 - [ ] Step 6 — Semantic similarity and Levenshtein evaluation 📸
@@ -93,6 +93,28 @@ Counts come from [tools/validate_texts.py](tools/validate_texts.py) (names/numbe
 ![Step 2 dataset validation](screenshots/step02-dataset-validation.png)
 
 **Why healthcare?** In medicine a dropped negation ("no signs of ischemia"), a changed number (500 mg vs. 50 mg) or a lost hedge ("suspected, not confirmed") changes the clinical meaning, so errors are consequential and easy to define. The four genres stress different failure modes: terminology and hedging (t1), named entities and statistics (t2), idioms and emotion (t3), and negations/numbers/dates (t4).
+
+## 🤖 Translation Sub-Agents — Version A baseline (Step 3)
+Three project-level Claude Code sub-agents, each with a single-line prompt and nothing else.
+
+| Agent | Direction | Model | Tools | Agent file | Version A prompt |
+|-------|-----------|-------|-------|-----------|------------------|
+| `translator-fr` | English → French | Haiku | Read | [agent](.claude/agents/translator-fr.md) | [prompt](versions/A/translator-fr.md) |
+| `translator-he` | French → Hebrew | Haiku | Read | [agent](.claude/agents/translator-he.md) | [prompt](versions/A/translator-he.md) |
+| `translator-en` | Hebrew → English | Haiku | Read | [agent](.claude/agents/translator-en.md) | [prompt](versions/A/translator-en.md) |
+
+Example prompt: `Translate the text you receive from English to French. Output only the translation.`
+
+**Context isolation.** Each sub-agent runs in its own context window and sees only the text passed to it — not the original English, the other agents' outputs, or the conversation. Meaning can therefore be lost or distorted at each hop, which is exactly what the loop measures.
+
+**Version A as baseline.** The prompts deliberately contain no medical expertise, quality checks, examples or reasoning instructions. Version B (Step 11) adds structure; any difference is then attributable to the prompts.
+
+**Validation.** [tools/validate_agents.py](tools/validate_agents.py) checks front matter, model, tools, direction, single-line body and that `versions/A` matches the agent bodies exactly. Registration was verified with [tools/check_registration.py](tools/check_registration.py), which reads the agent list from a fresh Claude Code session's init event (no translation call was made).
+
+![Agent registration](screenshots/step03-agents-registered.png)
+![Agent validation](screenshots/step03-agent-validation.png)
+
+Raw outputs: [registration](results/evidence/step03-agents-registered.txt), [validation](results/evidence/step03-agent-validation.txt).
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

@@ -1,0 +1,12 @@
+Agents registered in a fresh Claude Code session (init event):
+    claude
+    claude-code-guide
+    Explore
+    general-purpose
+    Plan
+    statusline-setup
+  * translator-en
+  * translator-fr
+  * translator-he
+
+REGISTRATION VERIFIED: all 3 translator agents found
