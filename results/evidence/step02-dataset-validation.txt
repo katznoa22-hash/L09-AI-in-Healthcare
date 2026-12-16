@@ -1,0 +1,13 @@
+File    Genre                    Words Names  Nums Dates Negs  Status
+t1.txt  Academic abstract           86     0     7     0    0  PASS
+t2.txt  Short news article          84     2     4     2    0  PASS
+t3.txt  Informal / idiomatic        93     0     0     0    1  PASS
+t4.txt  Factual medical report      85     2     7     1    4  PASS
+
+Translation challenges:
+  t1.txt: Technical terms, percentages, hedging (may/suggests)
+  t2.txt: Proper nouns, quoted speech, counts, date
+  t3.txt: Idioms: heart skipped a beat, gut feeling, better safe than sorry, second opinion, weight off my shoulders, cloud nine
+  t4.txt: Negations, confirmed vs suspected, doses, units
+
+ALL VALID

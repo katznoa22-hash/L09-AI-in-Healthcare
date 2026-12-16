@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Step 1 complete, Steps 2–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–2 complete, Steps 3–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -57,7 +57,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 
 ## ✅ Progress (12 classroom steps)
 - [x] Step 1 — Project setup and local embedding model
-- [ ] Step 2 — Create four English evaluation texts
+- [x] Step 2 — Create four English evaluation texts
 - [ ] Step 3 — Create three translation sub-agents, Version A
 - [ ] Step 4 — First translation loop and context leakage experiment 📸
 - [ ] Step 5 — Controlled character and word noise injection
@@ -77,6 +77,22 @@ Real capture (via `tools/shot.py`) of the embedding model check — raw output i
 ![Embedding model verification](screenshots/setup-embedding-model-check.png)
 
 The model loads from the local cache and produces 384-dimensional embeddings.
+
+## 📚 Dataset (Step 2)
+Four original English texts (60–100 words each), one per genre. **All people, institutions, medical scenarios and numerical findings are synthetic and fictional; no real patient data is used.** The texts are clean (no noise or deliberate errors); noise is added only in Step 5.
+
+| File | Genre | Words | Names | Numbers | Dates | Negations | Translation challenges |
+|------|-------|------:|------:|--------:|------:|----------:|------------------------|
+| [t1.txt](texts/t1.txt) | Academic abstract | 86 | 0 | 7 | 0 | 0 | Technical terms, percentages, hedging |
+| [t2.txt](texts/t2.txt) | Short news article | 84 | 2 | 4 | 2 | 0 | Proper nouns, quoted speech, counts, date |
+| [t3.txt](texts/t3.txt) | Informal, idiom-rich | 93 | 0 | 0 | 0 | 1 | Idioms (heart skipped a beat, gut feeling, better safe than sorry, second opinion, weight off my shoulders, cloud nine) |
+| [t4.txt](texts/t4.txt) | Factual medical report | 85 | 2 | 7 | 1 | 4 | Negations, confirmed vs. suspected findings, doses, units |
+
+Counts come from [tools/validate_texts.py](tools/validate_texts.py) (names/numbers/dates are counted against a curated list of expected items).
+
+![Step 2 dataset validation](screenshots/step02-dataset-validation.png)
+
+**Why healthcare?** In medicine a dropped negation ("no signs of ischemia"), a changed number (500 mg vs. 50 mg) or a lost hedge ("suspected, not confirmed") changes the clinical meaning, so errors are consequential and easy to define. The four genres stress different failure modes: terminology and hedging (t1), named entities and statistics (t2), idioms and emotion (t3), and negations/numbers/dates (t4).
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
