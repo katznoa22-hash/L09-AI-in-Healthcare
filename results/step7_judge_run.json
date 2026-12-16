@@ -1,0 +1,18 @@
+{
+ "agent": "judge",
+ "model": "claude-sonnet-5-5",
+ "input": "ORIGINAL_FILE: tests/selftest/orig.txt\nFINAL_FILE: tests/selftest/r3.txt",
+ "tools": [
+  "Read",
+  "Read",
+  "Bash"
+ ],
+ "raw_reply": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": true, \"negation_ok\": false, \"invented\": false, \"cosine_sim\": 0.684515655040741, \"levenshtein_sim\": 0.759493670886076, \"reason\": \"The negation was dropped, so 'did not approve' became 'approved', which reverses the conclusion. 'because' also became 'although', and the name changed from Cohen to Kahn.\"}",
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8798,
+  "cache_read_input_tokens": 7418,
+  "output_tokens": 586
+ },
+ "all_checks_passed": true
+}

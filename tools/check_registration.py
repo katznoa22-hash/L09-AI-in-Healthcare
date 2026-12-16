@@ -10,6 +10,7 @@ for line in p.stdout:
         agents = d.get("agents", []); break
 p.kill()
 print("Agents registered in a fresh Claude Code session (init event):")
-for a in agents: print(("  * " if a.startswith("translator-") else "    ") + a)
-need = {"translator-fr", "translator-he", "translator-en"}
-print("\nREGISTRATION VERIFIED: all 3 translator agents found" if need <= set(agents) else "\nREGISTRATION FAILED")
+for a in agents: print(("  * " if a.startswith("translator-") or a == "judge" else "    ") + a)
+import sys
+need = set(sys.argv[1:]) or {"translator-fr", "translator-he", "translator-en"}
+print("\nREGISTRATION VERIFIED: required agents found: " + ", ".join(sorted(need)) + "" if need <= set(agents) else "\nREGISTRATION FAILED")

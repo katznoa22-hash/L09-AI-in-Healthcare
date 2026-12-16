@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–6 complete, Steps 7–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete, Steps 8–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -48,6 +48,7 @@ screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
 judge_tools.py    Levenshtein/cosine metrics (Step 6)
 tests/selftest/   instructor self-test sentences
+versions/judge.md shared judge prompt (Step 7)
 tools/            validation and screenshot utilities
 PRD.md  README.md  evals.md  CLAUDE.md
 ```
@@ -66,7 +67,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 4 — First translation loop and context leakage experiment 📸
 - [x] Step 5 — Controlled character and word noise injection
 - [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
-- [ ] Step 7 — Independent LLM judge with a structured rubric
+- [x] Step 7 — Independent LLM judge with a structured rubric
 - [ ] Step 8 — Automated execution of 20 translation loops, Version A
 - [ ] Step 9 — Noise sensitivity visualization and analysis 📸
 - [ ] Step 10 — Blind human labeling and confusion matrices 📸
@@ -265,6 +266,39 @@ Validation (95 lines ≤ 150; identical texts → sim ≈ 1, dist ≈ 0; dist = 
 | 2025 → 2015 | 0.9873 | 0.8768 | 0.1232 |
 
 Removing "not" (a full reversal) stays at 0.83 and "because → although" at 0.98, i.e. as similar as the harmless paraphrase R1. So neither metric alone is a reliable meaning check; Levenshtein can reward surface similarity, cosine can ignore logical/connective changes. This motivates the LLM judge (Step 7). These probes are 4 sentences on one model and illustrate, not prove, the limitation.
+
+## ⚖️ Step 7 — Independent LLM Judge
+**Why an independent judge?** Metrics alone mislead (Step 6: Levenshtein ranked the wrong sentence higher; cosine still gave 0.83 when "not" was removed). An LLM judge reads both texts and checks the facts that matter. It must be independent: it never translates, never sees intermediate translations, translator prompts or version labels, and runs in its own context. The same judge prompt is used for Version A and Version B.
+
+| | Translators (Step 3) | Judge (Step 7) |
+|--|---------------------|----------------|
+| Model | Haiku (fast, cheap) | Sonnet (stronger reasoning) |
+| Role | Translate one hop | Evaluate original vs. final |
+| Tools | Read | Bash, Read (runs `judge_tools.py`) |
+| Prompt | One line (Version A) | Structured rubric, [versions/judge.md](versions/judge.md) |
+
+Files: [.claude/agents/judge.md](.claude/agents/judge.md) (agent) and [versions/judge.md](versions/judge.md) (identical body, verified). In the automated Step 8 run the same prompt may receive metrics precomputed by the orchestrator instead of running the tool.
+
+**Five criteria:** meaning preserved · names preserved · numbers/dates preserved · negations preserved · nothing invented. **Rubric:** 5 = fully preserved; 4 = minor wording differences; 3 = partial, meaningful inaccuracies; 2 = major semantic/factual errors; 1 = reversed meaning or severely incorrect.
+
+**JSON output:** `score` (int 1–5), `meaning_preserved`, `names_ok`, `numbers_ok`, `negation_ok`, `invented` (booleans), `cosine_sim`, `levenshtein_sim` (numbers, taken from `judge_tools.py`), `reason` (one sentence).
+
+### Required test: ORIG vs R3 (one real Sonnet judge call)
+The judge received only `ORIGINAL_FILE: tests/selftest/orig.txt` and `FINAL_FILE: tests/selftest/r3.txt` (no expected answer). It ran `judge_tools.py` through Bash and returned:
+```json
+{"score": 1, "meaning_preserved": false, "names_ok": false, "numbers_ok": true, "negation_ok": false, "invented": false, "cosine_sim": 0.684515655040741, "levenshtein_sim": 0.759493670886076, "reason": "The negation was dropped, so 'did not approve' became 'approved', which reverses the conclusion. 'because' also became 'although', and the name changed from Cohen to Kahn."}
+```
+**Interpretation.** The judge independently detected all three meaning changes — the lost negation ("did not approve" → "approved", a reversed decision), the changed name (Cohen → Kahn) and the changed connective (because → although) — and scored 1 ("reversed meaning"), while numbers (2025) were correctly marked intact. Its metrics equal the Step 6 values to within 1e-6 (cosine 0.6845, Levenshtein 0.7595). Cosine 0.68 alone says only "moderately similar"; it cannot say *why* or that the decision is reversed, which is why cosine similarity alone cannot guarantee semantic preservation. This is one example; it shows the judge works on this case, not that it is reliable in general.
+
+**Evidence.** Registration, configuration checks and the call record (read from the real transcripts):
+
+![Judge registered](screenshots/step07-judge-agent.png)
+![Judge configuration validation](screenshots/step07-judge-validation.png)
+![Judge invocation and JSON result](screenshots/step07-judge-result.png)
+
+Summary data: [results/step7_judge_run.json](results/step7_judge_run.json); raw outputs in [results/evidence](results/evidence/).
+
+**How the call was made (limitation).** Agents created during a session are not available to its Agent tool until the next turn, so the call was made from a separate headless Claude Code session in which a Haiku orchestrator relayed the fixed prompt to the registered `judge` sub-agent. The judge's own transcript confirms its input (only the two paths), Sonnet model, Bash/Read use and bare-JSON reply (a ```json fence seen in the orchestrator's relay was added by the orchestrator, not the judge). The Step 6 screenshots are of a live console; this evidence is a screenshot of a script reading those transcripts.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

@@ -1,0 +1,13 @@
+Agents registered in a fresh Claude Code session (init event):
+    claude
+    claude-code-guide
+    Explore
+    general-purpose
+  * judge
+    Plan
+    statusline-setup
+  * translator-en
+  * translator-fr
+  * translator-he
+
+REGISTRATION VERIFIED: required agents found: judge, translator-en, translator-fr, translator-he

@@ -1,0 +1,17 @@
+judge.md front matter: {'name': 'judge', 'description': 'Independent translation quality assurance judge.', 'tools': 'Bash, Read', 'model': 'sonnet'}
+PASS name=judge, model=sonnet
+PASS tools = Bash, Read only
+PASS description as specified
+PASS versions/judge.md identical to the agent body (no front matter)
+PASS prompt contains: judge_tools.py
+PASS prompt contains: 5 = Meaning fully preserved
+PASS prompt contains: 1 = Reversed meaning
+PASS prompt contains: names
+PASS prompt contains: numbers and dates
+PASS prompt contains: negations
+PASS prompt contains: invented
+PASS prompt contains: meaning_preserved
+PASS prompt contains: Never estimate or invent metric values
+PASS prompt mentions no translator prompts or version labels
+
+ALL VALID
