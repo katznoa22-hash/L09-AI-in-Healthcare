@@ -1,0 +1,13 @@
+Free RAM (available): 1.58 GB
+Safe parallel workers now: 2   (4 only if >= 2.2 GB free)
+Claude auth: loggedIn=True method=claude.ai provider=firstParty
+ANTHROPIC_API_KEY set: False | ANTHROPIC_AUTH_TOKEN set: False
+-> claude.ai login, no API key: `claude -p` should use the subscription,
+   not separate API billing.
+   Not verifiable locally: whether subscription limits or 'extra usage' apply.
+   cost_usd in the results is a CLI estimate, not billing.
+
+Rough estimate per version (80 calls, no calls made; real values will be logged):
+  60 translation calls: ~1.5k input (mostly cached) + 0.2-0.6k output each
+  20 judge calls:       ~2.5k input + ~0.25k output each
+  => ~140k input tokens (cached-heavy) and ~40k output tokens per version; uncertain (x2)

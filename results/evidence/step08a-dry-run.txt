@@ -1,0 +1,24 @@
+DRY RUN (Version A) - local only, no model calls
+
+PASS exactly 20 unique conditions (4 texts x 5 noise settings)
+PASS condition IDs are stable and version-independent (e.g. t1-none00 ... t4-word40)
+PASS 80 planned model calls (60 Haiku translations + 20 Sonnet judgments)
+PASS language order EN->FR->HE->EN with Haiku; judge = Sonnet
+PASS noisy inputs: seed 42, reproducible, 'none' unchanged, others changed
+PASS noisy-input cache is shared (not per version)
+PASS Version B prompts not created yet -> clear error (expected until Step 11)
+PASS judge parser accepts the genuine Step 7 reply (also when fenced)
+PASS judge parser rejects bad types, range and missing fields
+INFO free RAM 1.5 GB; metrics: REAL model, loaded once; workers now: 2
+PASS interrupted run (simulated usage limit): stopped cleanly, 33 calls saved, no partial rows
+PASS resume: only the 47 missing calls were made; no completed call repeated (80 unique in total)
+PASS resume completed all 20 loops (embedding model loads this run: 1)
+PASS CSV valid: exact required columns, 20 unique rows
+PASS JSONL valid: 20 records with texts, per-step usage, judge response, metrics, totals
+PASS re-running a finished experiment makes 0 calls and creates no duplicate rows
+PASS checkpoint compatibility: changed prompt is detected and refused
+PASS tampered cached noisy input is detected
+PASS no fixtures leaked into real runs/ or results/ (production checkpoints untouched)
+PASS run_loop.py has 127 lines (<= 150); loop_core.py 182, loop_dryrun.py (helper)
+
+DRY RUN PASSED

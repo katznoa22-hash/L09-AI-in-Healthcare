@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete, Steps 8–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete, Step 8 in progress, Steps 9–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -47,6 +47,7 @@ results/          metrics, tables, graphs
 screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
 judge_tools.py    Levenshtein/cosine metrics (Step 6)
+run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
 tests/selftest/   instructor self-test sentences
 versions/judge.md shared judge prompt (Step 7)
 tools/            validation and screenshot utilities
@@ -68,7 +69,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 5 — Controlled character and word noise injection
 - [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [x] Step 7 — Independent LLM judge with a structured rubric
-- [ ] Step 8 — Automated execution of 20 translation loops, Version A
+- [ ] Step 8 — Automated execution of 20 translation loops, Version A — **IN PROGRESS** (8A orchestrator prepared and dry-run validated; real run not started)
 - [ ] Step 9 — Noise sensitivity visualization and analysis 📸
 - [ ] Step 10 — Blind human labeling and confusion matrices 📸
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
@@ -299,6 +300,31 @@ The judge received only `ORIGINAL_FILE: tests/selftest/orig.txt` and `FINAL_FILE
 Summary data: [results/step7_judge_run.json](results/step7_judge_run.json); raw outputs in [results/evidence](results/evidence/).
 
 **How the call was made (limitation).** Agents created during a session are not available to its Agent tool until the next turn, so the call was made from a separate headless Claude Code session in which a Haiku orchestrator relayed the fixed prompt to the registered `judge` sub-agent. The judge's own transcript confirms its input (only the two paths), Sonnet model, Bash/Read use and bare-JSON reply (a ```json fence seen in the orchestrator's relay was added by the orchestrator, not the judge). The Step 6 screenshots are of a live console; this evidence is a screenshot of a script reading those transcripts.
+
+## 🏭 Step 8 — Automated Loops, Version A (IN PROGRESS)
+**Status: 8A (preparation) done. The real experiment has NOT been run; there are no production results yet.**
+
+[run_loop.py](run_loop.py) (127 lines) is a deterministic Python orchestrator; helpers live in [loop_core.py](loop_core.py) and the local validator in [loop_dryrun.py](loop_dryrun.py). No extra LLM orchestration is used.
+
+```powershell
+uv run run_loop.py --version A [--workers 4]   # real run, resumes automatically (not yet executed)
+uv run run_loop.py --version A --dry-run       # local validation, no model calls
+```
+**Grid.** 4 texts × {none, char 20%, char 40%, word 20%, word 40%} = **20 loops** (IDs such as `t1-none00`, `t3-char40`, stable across versions). Noise (seed 42) is applied only to the input of the first translator; the noisy texts are cached in `runs/noisy/` so Versions A and B receive identical inputs.
+
+**Per loop (4 calls, 80 per version):** `claude -p --model haiku --system-prompt <versions/A prompt> --output-format json` for EN→FR, FR→HE, HE→EN (text via stdin), then a Sonnet judge using [versions/judge.md](versions/judge.md). Each call is a fresh process in a neutral working directory with no tools, no saved session and no project context. The judge receives only the clean original, the final English and the precomputed `cosine_sim`/`levenshtein_sim` — no intermediate translations, version labels or noise conditions.
+
+**Memory design (low-RAM machine).** Phase 1 runs translations in parallel (no embedding model in memory); phase 2 loads **one** embedding model, computes all metrics and releases it; phase 3 runs the judge calls in parallel. `--workers` defaults to 4 and is auto-reduced from free RAM (≈0.35 GB per `claude -p` process + 0.8 GB headroom). Measured free RAM at precheck: ~1.6 GB → **2 workers** recommended.
+
+**Checkpoints and resume.** After every successful call the loop's state is written atomically to `runs/ckpt-A/<id>.json` (translations, judge reply, tokens incl. cache creation/read, cost, seconds). Re-running skips finished calls. A checkpoint stores a fingerprint of the inputs, noisy text, prompts, models and seed; a mismatch stops the run instead of mixing results. Transient errors are retried up to 3 times with back-off; usage-limit/authentication errors stop the run immediately (progress kept). Outputs `runs/log-A.jsonl` and `results/A.csv` (columns `id,text,noise,level,cosine_sim,levenshtein_sim,judge_score,meaning_preserved,input_tokens,output_tokens,cost_usd,seconds`) are rebuilt from the checkpoints, so rows are never duplicated. CSV `input_tokens` = input + cache-creation + cache-read tokens; per-agent usage (for the Step 12 cost analysis) is kept in the JSONL. `cost_usd` is the CLI's own estimate, not subscription billing.
+
+### Dry-run validation (local fixtures only, nothing written to `runs/` or `results/`)
+Passed: 20 unique stable conditions · 80 planned calls (60 Haiku + 20 Sonnet) · language order and models · reproducible seed-42 noisy inputs · simulated usage-limit interruption after 33 calls, then resume made exactly the 47 missing calls (80 unique, none repeated) · valid CSV/JSONL with 20 unique rows · re-run makes 0 calls · changed prompt and tampered noisy input are refused · embedding model loaded once · `run_loop.py` ≤ 150 lines. `--version B` correctly reports that Version B prompts do not exist yet (Step 11).
+
+![Dry run](screenshots/step08a-dry-run.png)
+![Resource precheck](screenshots/step08a-precheck.png)
+
+**Authentication and billing.** `claude auth status` reports a claude.ai login (no `ANTHROPIC_API_KEY`), so automated `claude -p` calls should use the subscription rather than separate API billing; whether subscription limits or extra usage apply cannot be verified locally. Rough estimate per version, no calls made: ≈140k input (cache-heavy) and ≈40k output tokens, uncertain by about ×2.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

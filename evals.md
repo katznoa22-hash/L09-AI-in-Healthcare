@@ -11,6 +11,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 4 | Haiku x3 | 6 (+6,514 cache-write, +2,764 cache-read) | 3,041 | n/a | From real transcripts; price not verified, so cost not computed. Same-session translation by main session: usage not separately available |
 | 5 | — | 0 | 0 | 0.00 | Deterministic Python only; no model calls |
 | 6 | — | 0 | 0 | 0.00 | Local embedding model only; no API calls |
+| 8A | — | 0 | 0 | 0.00 | Local dry run with fixtures only; no model calls |
 | 7 | Sonnet (judge) | 4 (+8,798 cache-write, +7,418 cache-read) | 586 | 0.0389 (CLI-reported, whole headless session incl. Haiku orchestrator) | Judge-only cost not separable |
 
 ## Per-step analysis
@@ -23,7 +24,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 5 Controlled character and word noise injection | done | noise.py (102 lines, stdlib). Seed 42 reproducible, seed 7 differs, level 0 identity, punctuation preserved. t4: char 83/414 letters (20%), word 18/88 words (20%). |
 | 6 Semantic similarity and Levenshtein evaluation | done | Self-test matches instructor refs: ORIG/R1 L=0.7342 cos=0.9838; ORIG/R3 L=0.7595 cos=0.6845 (dist 0.3155). Levenshtein ranks wrong R3 higher; cosine does not, but still gives 0.83 when "not" is removed and 0.98 for because→although. |
 | 7 Independent LLM judge with a structured rubric | done | Sonnet judge on ORIG vs R3: score 1, negation lost, name changed, numbers ok; metrics equal Step 6. Valid bare JSON. n=1 test. |
-| 8 Automated execution of 20 translation loops, Version A | pending | — |
+| 8 Automated execution of 20 translation loops, Version A | IN PROGRESS | 8A: orchestrator + dry-run validated (80 planned calls, resume/no-duplicate tested). Real run not started; no results yet. |
 | 9 Noise sensitivity visualization and analysis | pending | — |
 | 10 Blind human labeling and confusion matrices | pending | — |
 | 11 Version B and paired permutation hypothesis testing | pending | — |
@@ -45,3 +46,5 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | screenshots/step07-judge-agent.png | Judge registered | results/evidence/step07-judge-agent.txt |
 | screenshots/step07-judge-validation.png | Judge config validation | results/evidence/step07-judge-validation.txt |
 | screenshots/step07-judge-result.png | Judge call + JSON | results/evidence/step07-judge-result.txt |
+| screenshots/step08a-dry-run.png | Dry-run validation | results/evidence/step08a-dry-run.txt |
+| screenshots/step08a-precheck.png | RAM/auth/estimate precheck | results/evidence/step08a-precheck.txt |
