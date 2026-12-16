@@ -1,0 +1,13 @@
+REAL sub-agent execution records (Claude Code transcripts)
+
+Call 1: translator-fr  model=claude-haiku-5-5  finished=True
+   received 679 chars (Background: Early detection ...)  original EN visible: True
+   file tools: none  tokens in/cache-wr/cache-rd/out: 2/3010/0/829
+Call 2: translator-he  model=claude-haiku-5-5  finished=True
+   received 820 chars (Contexte : La détection préc...)  original EN visible: False
+   file tools: none  tokens in/cache-wr/cache-rd/out: 2/1724/1382/1296
+Call 3: translator-en  model=claude-haiku-5-5  finished=True
+   received 556 chars (<Hebrew text>...)  original EN visible: False
+   file tools: none  tokens in/cache-wr/cache-rd/out: 2/1780/1382/916
+
+Totals: input 6 cache-write 6514 output 3041 (cost not computed: pricing not verified)

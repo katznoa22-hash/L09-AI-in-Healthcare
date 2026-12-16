@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–3 complete, Steps 4–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–4 complete, Steps 5–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -59,7 +59,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 1 — Project setup and local embedding model
 - [x] Step 2 — Create four English evaluation texts
 - [x] Step 3 — Create three translation sub-agents, Version A
-- [ ] Step 4 — First translation loop and context leakage experiment 📸
+- [x] Step 4 — First translation loop and context leakage experiment 📸
 - [ ] Step 5 — Controlled character and word noise injection
 - [ ] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [ ] Step 7 — Independent LLM judge with a structured rubric
@@ -116,10 +116,72 @@ Example prompt: `Translate the text you receive from English to French. Output o
 
 Raw outputs: [registration](results/evidence/step03-agents-registered.txt), [validation](results/evidence/step03-agent-validation.txt).
 
+## 🔁 Step 4 — First Translation Loop and Context Leakage Experiment 📸
+**Objective.** Run `t1.txt` (academic abstract) through the Version A loop and test whether context leakage changes the final English: a *blind* chain of isolated sub-agents versus a *same-session* translation made by an assistant that still sees the original.
+
+**Conditions.**
+1. **Blind loop:** `translator-fr` (given the original) → `translator-he` (given only the French) → `translator-en` (given only the Hebrew). Three real Haiku sub-agent calls, one each, clean contexts, no file access.
+2. **Same session:** the main-session assistant translated the Hebrew into English with the original English still in its context.
+
+```mermaid
+flowchart LR
+    O[Original EN t1] --> FR[translator-fr<br/>Haiku]
+    FR --> HE[translator-he<br/>Haiku]
+    HE --> EN[translator-en<br/>Haiku]
+    EN --> B[Blind final EN]
+    HE --> S[Main session<br/>sees original]
+    O -. leakage .-> S
+    S --> SS[Same-session final EN]
+```
+
+All five versions are saved in [runs/t1-loop.md](runs/t1-loop.md) (outputs verbatim). Raw token usage: [results/step4_agent_runs.json](results/step4_agent_runs.json).
+
+### Evidence
+**Actual execution records** — the three sub-agent calls as recorded by Claude Code (model, isolation, tokens). Captured from the transcripts of the real calls, not from a live UI:
+
+![Three sub-agent invocations](screenshots/step04-agent-invocations.png)
+
+**Saved experiment results** — the five text versions (rendered from `runs/t1-loop.md` in a browser page so Hebrew displays correctly):
+
+![Five versions, part 1](screenshots/step04-translation-loop-1.jpg)
+![Five versions, part 2](screenshots/step04-translation-loop-2.jpg)
+
+**Saved experiment results** — comparison table (source: [results/step4_comparison.md](results/step4_comparison.md)):
+
+![Context comparison](screenshots/step04-context-comparison.jpg)
+
+### Comparison
+| Original | Blind Translation | Same Session | Type of Difference | Impact on Meaning |
+|---|---|---|---|---|
+| Background: | Context: | Background: | Wording (heading) | Minor; label changed in blind only |
+| timely image interpretation | rapid interpretation of the images | rapid interpretation of the images | Wording (timely → rapid), originates at the French hop | Low–moderate; speed instead of timeliness; shared by both |
+| 1,240 fundus photographs; five board-certified ophthalmologists | identical | identical | None | None; numbers and terms preserved |
+| 94.1% sensitivity and 89.7% specificity | sensitivity of 94.1% and a specificity of 89.7% | same as blind | Word order only | None; all values preserved |
+| physicians reached 90.3% and 92.5%, respectively (p = 0.03) | physicians achieved 90.3% and 92.5%, respectively (p = 0.03) | same as blind | Verb change | None; statistics intact |
+| Performance declined markedly in images of poor quality | Performance drops markedly on poor-quality images | Performance declines markedly in poor-quality images | Tense (past → present) | Low; reads as a general claim, not a past finding |
+| intervals overlapped for mild disease | overlap in mild cases of the disease | overlap in the mild form of the disease | Wording + tense | Low; blind 'cases' shifts from disease severity to patients |
+| ambiguous cases | unclear cases | unclear cases | Synonym | Minor |
+| suggests that | shows that | indicates that | Strength of conclusion | Moderate in blind ('shows' is stronger than 'suggests'); smaller in same-session |
+| physician oversight | medical supervision | medical supervision | Terminology | Low; slightly broader/stronger term in both |
+| essential before clinical deployment | essential before any clinical deployment | same as blind | Added word 'any' | Minor emphasis |
+| may reduce missed diagnoses | identical | identical | None | None; hedge ('may') and 'missed' preserved |
+
+### Findings
+- **All numbers, percentages, the p-value and the hedge "may reduce" survived in both outputs.** No negation was involved in this text.
+- **The two outputs are nearly identical** (9 of 12 compared items are the same). The differences are: heading ("Context" blind vs "Background"), "shows" (blind) vs "indicates" (same session) for the original "suggests", and "mild cases" vs "mild form".
+- **Closer to the original: the same-session version, but only marginally.** Evidence: it kept the heading "Background" and used a weaker verb ("indicates") than the blind "shows", which strengthens the conclusion. Both lost "timely" (→ "rapid") and softened "oversight" to "supervision".
+- **Most drift came from the earlier hops** (French "rapide", Hebrew "מהיר", "השגחה"), which both versions inherited. The same-session version could not repair them because it translated from the Hebrew text.
+
+### Context leakage and isolation
+Context leakage means the evaluated component can see information it should not (here, the original text), so its output looks better or closer to the source for reasons unrelated to its real translation ability. Evaluating agents in isolated contexts ensures the score reflects what the agent itself preserved, and that errors accumulating across hops are measured rather than silently corrected.
+
+### Limitations
+One text, one run per condition, no formal metrics yet (Step 6). The comparison is also confounded: the blind chain used Haiku with the Version A prompt, while the same-session translation came from a different model with no such prompt, and it was deliberately made faithful to the Hebrew, which probably understates leakage. Differences here are small and not statistically meaningful.
+
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
 |------|----------|--------|
-| 4 | Context leakage experiment | ⏳ Pending |
+| 4 | Context leakage experiment | ✅ Captured (see below) |
 | 6 | Semantic similarity self-test | ⏳ Pending |
 | 9 | Noise sensitivity graph | ⏳ Pending |
 | 10 | Confusion matrices | ⏳ Pending |

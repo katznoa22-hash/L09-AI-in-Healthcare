@@ -1,0 +1,41 @@
+[
+ {
+  "agent": "translator-fr",
+  "model": "claude-haiku-5-5",
+  "finished": true,
+  "input_chars": 679,
+  "input_head": "Background: Early detection of diabetic retin",
+  "has_original_english": true,
+  "file_tools_used": [],
+  "input_tokens": 2,
+  "cache_creation_tokens": 3010,
+  "cache_read_tokens": 0,
+  "output_tokens": 829
+ },
+ {
+  "agent": "translator-he",
+  "model": "claude-haiku-5-5",
+  "finished": true,
+  "input_chars": 820,
+  "input_head": "Contexte : La détection précoce de la rétinop",
+  "has_original_english": false,
+  "file_tools_used": [],
+  "input_tokens": 2,
+  "cache_creation_tokens": 1724,
+  "cache_read_tokens": 1382,
+  "output_tokens": 1296
+ },
+ {
+  "agent": "translator-en",
+  "model": "claude-haiku-5-5",
+  "finished": true,
+  "input_chars": 556,
+  "input_head": "הקשר: הזיהוי המוקדם של רטינופתיה סוכרתית תלוי",
+  "has_original_english": false,
+  "file_tools_used": [],
+  "input_tokens": 2,
+  "cache_creation_tokens": 1780,
+  "cache_read_tokens": 1382,
+  "output_tokens": 916
+ }
+]

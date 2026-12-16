@@ -33,8 +33,9 @@ def find_window(title):
     u32.EnumWindows(cb(enum), 0)
     return found[0] if found else None
 
+PXH = 560
 def grab(hwnd, out):
-    u32.ShowWindow(hwnd, 9); u32.MoveWindow(hwnd, 30, 30, 1150, 560, True); time.sleep(0.5); u32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0001 | 0x0002)  # topmost
+    u32.ShowWindow(hwnd, 9); u32.MoveWindow(hwnd, 30, 30, 1150, PXH, True); time.sleep(0.5); u32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0001 | 0x0002)  # topmost
     u32.SetForegroundWindow(hwnd); time.sleep(1.0)
     r = wintypes.RECT(); ctypes.windll.dwmapi.DwmGetWindowAttribute(hwnd, 9, ctypes.byref(r), ctypes.sizeof(r))  # visible frame, no shadow
     img = ImageGrab.grab(bbox=(max(r.left, 0), max(r.top, 0), r.right, r.bottom), all_screens=True)
@@ -44,8 +45,8 @@ def grab(hwnd, out):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["run", "file"])
     ap.add_argument("--out", required=True); ap.add_argument("--title", default="L09 capture")
-    ap.add_argument("--cols", type=int, default=120); ap.add_argument("--lines", type=int, default=20)
-    argv = sys.argv[1:]; sep = argv.index("--"); a = ap.parse_args(argv[:sep]); cmd = " ".join(argv[sep + 1:])
+    ap.add_argument("--cols", type=int, default=120); ap.add_argument("--lines", type=int, default=20); ap.add_argument("--px-height", type=int, default=560)
+    global PXH; argv = sys.argv[1:]; sep = argv.index("--"); a = ap.parse_args(argv[:sep]); PXH = a.px_height; cmd = " ".join(argv[sep + 1:])
     name = Path(a.out).stem; ev = ROOT / "results" / "evidence"; ev.mkdir(parents=True, exist_ok=True)
     log = ev / f"{name}.txt"; done = Path(tempfile.gettempdir()) / f"{name}.done"; done.unlink(missing_ok=True)
     if a.mode == "file":
