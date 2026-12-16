@@ -26,7 +26,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 6 Semantic similarity and Levenshtein evaluation | done | Self-test matches instructor refs: ORIG/R1 L=0.7342 cos=0.9838; ORIG/R3 L=0.7595 cos=0.6845 (dist 0.3155). Levenshtein ranks wrong R3 higher; cosine does not, but still gives 0.83 when "not" is removed and 0.98 for because→although. |
 | 7 Independent LLM judge with a structured rubric | done | Sonnet judge on ORIG vs R3: score 1, negation lost, name changed, numbers ok; metrics equal Step 6. Valid bare JSON. n=1 test. |
 | 8 Automated execution of 20 translation loops, Version A | executed, INCOMPLETE | 16/20 technically completed (11 genuine, 4 non-translation replies, 1 mixed-language hop); 4 provider-blocked at hop 1 (t1-word40, t2-char40, t2-word40, t3-word40). 40%: 4/8 technical, 2/8 genuine. Selection bias: missing loops are all 40% noise. No imputation. See results/A-condition-status.csv. |
-| 9 Noise sensitivity visualization and analysis | pending | — |
+| 9 Noise sensitivity visualization and analysis | done | Word noise at 20% lowers cosine/judge more than char noise at 20%; Levenshtein flat -> metrics disagree. Cosine>=0.85 yet judge rejects: seen at 0% and char 20%. Baseline depressed by non-translations; 40% too incomplete/biased (4/8, blocked) for conclusions; no significance claimed. No model calls, 0 tokens. |
 | 10 Blind human labeling and confusion matrices | pending | — |
 | 11 Version B and paired permutation hypothesis testing | pending | — |
 | 12 Evaluation report, reflection and token cost audit | pending | — |
@@ -51,3 +51,4 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | screenshots/step08a-precheck.png | RAM/auth/estimate precheck | results/evidence/step08a-precheck.txt |
 | screenshots/step08b-*.png | Real run end states, progress log, validation | results/evidence/step08b-*.txt |
 | screenshots/step08-coverage-audit.png | Coverage audit (aggregate) | results/evidence/step08-coverage-audit.txt |
+| screenshots/step09-plot-run.png, step09-noise-figure.png, step09-coverage-figure.png, step09-validation.png | plot.py run (real), graph viewers, aggregate validation | results/evidence/step09-plot-run.txt, step09-validation.txt (viewer shots have no text log) |

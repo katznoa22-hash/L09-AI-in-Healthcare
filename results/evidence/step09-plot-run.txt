@@ -1,0 +1,16 @@
+Version A: coverage verified against the files (technically completed per condition: 4/4, 4/4, 3/4, 4/4, 1/4)
+Console output masks metric values for groups with n < 2 (blind human evaluation); full values: results/noise-summary-A.csv
+
+analysis                      noise   lvl   n   cosine     lev  judge/5  cos>=.85 & rejected
+A_all_technically_completed   none     0%   4    0.852   0.579    0.650                    1
+A_all_technically_completed   char    20%   4    0.896   0.754    0.600                    2
+A_all_technically_completed   char    40%   3    0.782   0.601    0.400                    0
+A_all_technically_completed   word    20%   4    0.657   0.591    0.250                    0
+A_all_technically_completed   word    40%   1   masked  masked   masked               masked
+B_structurally_valid_only     none     0%   2    0.949   0.707    0.900                    0
+B_structurally_valid_only     char    20%   3    0.887   0.744    0.667                    1
+B_structurally_valid_only     char    40%   2    0.762   0.578    0.500                    0
+B_structurally_valid_only     word    20%   4    0.657   0.591    0.250                    0
+B_structurally_valid_only     word    40%   0      N/A     N/A      N/A                  N/A
+
+Files: results/noise-A.png, results/coverage-A.png, results/noise-summary-A.csv

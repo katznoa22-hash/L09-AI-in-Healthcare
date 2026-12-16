@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete; Step 8 executed with incomplete coverage (see audit); Steps 9–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 10–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -47,6 +47,7 @@ results/          metrics, tables, graphs
 screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
 judge_tools.py    Levenshtein/cosine metrics (Step 6)
+plot.py           noise sensitivity + coverage graphs (Step 9)
 run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
 tests/selftest/   instructor self-test sentences
 versions/judge.md shared judge prompt (Step 7)
@@ -70,7 +71,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [x] Step 7 — Independent LLM judge with a structured rubric
 - [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
-- [ ] Step 9 — Noise sensitivity visualization and analysis 📸
+- [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
 - [ ] Step 10 — Blind human labeling and confusion matrices 📸
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
 - [ ] Step 12 — Evaluation report, reflection and token cost audit
@@ -383,12 +384,66 @@ Totals: 64 calls, 132 input + 81,323 cache-write + 12,976 cache-read tokens, 40,
 
 The first and third images are live consoles at the end of each real run (showing the provider refusals); the progress log image is a view of the saved run log; the validation image is a live run of `tools/validate_run.py`.
 
+## 📈 Step 9 — Noise Sensitivity Visualization 📸
+
+**Objective.** Show how three metrics change with noise type and level for Version A, using only existing results (`results/A.csv`, `results/A-condition-status.csv`). No model calls, no embedding model loaded; local Python only ([plot.py](plot.py), matplotlib).
+
+**Methodology.**
+- *Primary analysis (A):* means over **all technically completed loops** with recorded metrics, including non-translation outputs (end-to-end evaluation of the pipeline). Three lines per panel: mean cosine similarity, mean Levenshtein similarity, mean judge score / 5. The clean baseline (0%) is shared by both panels; x-axis 0/20/40%, y-axis 0–1.
+- *Sensitivity analysis (B):* only loops classified as structurally valid translations by the Step 8 audit (automated heuristic, may misclassify). Groups with no valid loop are reported as `N/A`.
+- *Sample sizes* are printed under every x tick (observed/planned). Missing observations are never replaced by zero, never interpolated and never imputed; the Word-40% point is a **single completed loop whose response was a non-translation**, annotated as not generalizable.
+- *Verification:* `plot.py` asserts the coverage counts from the files (4/4, 4/4, 3/4, 4/4, 1/4); [tools/validate_plot.py](tools/validate_plot.py) recomputes every summary row independently (10/10 match) and checks PNG resolution (300 dpi).
+
+**Generated graphs** (produced by `plot.py`, 300 dpi):
+
+![Noise sensitivity, Version A](results/noise-A.png)
+
+![Coverage of the 20 planned conditions](results/coverage-A.png)
+
+Aggregate table: [results/noise-summary-A.csv](results/noise-summary-A.csv) (analysis A = all technically completed; B = structurally valid only).
+
+| Analysis | Condition | n | Cosine | Levenshtein | Judge/5 |
+|---|---|---:|---:|---:|---:|
+| A | none 0% | 4 | 0.852 | 0.579 | 0.650 |
+| A | char 20% | 4 | 0.896 | 0.754 | 0.600 |
+| A | char 40% | 3 | 0.782 | 0.601 | 0.400 |
+| A | word 20% | 4 | 0.657 | 0.591 | 0.250 |
+| A | word 40% | 1 | see figure/CSV; single non-translation loop, not interpreted | | |
+| B | none 0% | 2 | 0.949 | 0.707 | 0.900 |
+| B | char 20% | 3 | 0.887 | 0.744 | 0.667 |
+| B | char 40% | 2 | 0.762 | 0.578 | 0.500 |
+| B | word 20% | 4 | 0.657 | 0.591 | 0.250 |
+| B | word 40% | 0 | N/A | N/A | N/A |
+
+**Screenshots** (real captures, not generated graphs):
+
+| Screenshot | What it shows |
+|---|---|
+| ![plot.py run](screenshots/step09-plot-run.png) | Real `uv run plot.py` execution and its aggregate console table (values for n < 2 masked) |
+| ![Noise figure viewer](screenshots/step09-noise-figure.png) | The finished noise-sensitivity graph opened in a viewer window |
+| ![Coverage figure viewer](screenshots/step09-coverage-figure.png) | The supplementary coverage graph opened in a viewer window |
+| ![Validation](screenshots/step09-validation.png) | `tools/validate_plot.py`: aggregate validation, all checks PASS |
+
+### Instructor summary (two sentences)
+In this small Version A sample, word noise at 20% lowered the semantic measures (cosine and judge) clearly more than character noise at 20%, while Levenshtein barely moved, so the three metrics did not agree. Coverage at 40% is too incomplete (4 of 8 loops technically completed, the other 4 provider-blocked) to say anything reliable about stronger noise or whether deterioration is monotonic.
+
+### Analysis (descriptive; no significance claimed)
+- **Which noise is more damaging?** At 20%, word noise scores lower than character noise on cosine (0.657 vs 0.896) and judge (0.25 vs 0.60); both use the same four texts, so this is a paired-looking but n=4 comparison. At 40% no comparison is possible (word n=1, character n=3 with different texts).
+- **Do the metrics agree?** Partly. Cosine and judge both fall for word 20%. Levenshtein hardly changes for word noise (0.579 → 0.591) and even *rises* for character 20% (0.754), because it measures surface overlap of the final English with the original and a different wording can be as far from the text as a corrupted one.
+- **Where do they disagree?** (1) Levenshtein vs cosine/judge under word noise. (2) Character 20%: cosine and Levenshtein are above baseline while the judge is slightly below. (3) Loops with cosine ≥ 0.85 that the judge nevertheless marks as not preserving meaning: 1 of 4 at 0%, 2 of 4 at char 20%, 0 at char 40% (n=3) and 0 at word 20%. So a high cosine does **not** guarantee preserved meaning (consistent with the Step 6 negation probe), and this happened already at 0% and 20% character noise, not only at the highest noise.
+- **Does more noise consistently reduce quality?** No consistent pattern can be claimed. The 0% baseline is itself depressed because 2 of its 4 loops are not genuine translations (genuine-only baseline in analysis B: cosine 0.949, judge 0.90), which is why character 20% looks *better* than 0% in analysis A. In B the character-noise means do decrease (0.949 → 0.887 → 0.762), but with n = 2–3 this is anecdotal, and non-monotonic behaviour cannot be excluded.
+- **Impact of provider restrictions.** All four blocked loops are 40% noise (3 word, 1 character). The most corrupted condition is therefore almost unobserved (word 40%: one loop, no genuine translation), and the blocking itself is a form of outcome-related missingness.
+- **Effect of incomplete coverage.** Selection bias: the surviving 40% loops are those the provider accepted, probably not representative, so the 40% points likely do not show the full degradation (direction not certain). Four texts per condition, one run each, no repeated measurements: means are very unstable (one loop moves a mean by 0.25 in the judge score). Genre (e.g. t4) and condition are confounded with missingness. The structural classification is an automated heuristic.
+- **Limitations.** n ≤ 4 per point; no confidence intervals or significance tests (the formal test comes in Step 11); judge scores are a single LLM judge's ordinal ratings averaged as if interval-scaled; values from the Word-40% loop are not interpreted, and nothing is generalized from a single observation.
+
+*Blind evaluation note:* individual loop scores, translations and judge decisions are not shown in this README; only group aggregates (n ≥ 2) are interpreted.
+
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
 |------|----------|--------|
 | 4 | Context leakage experiment | ✅ Captured (see below) |
 | 6 | Semantic similarity self-test | ✅ Captured (see below) |
-| 9 | Noise sensitivity graph | ⏳ Pending |
+| 9 | Noise sensitivity graph | ✅ Captured (see Step 9 section) |
 | 10 | Confusion matrices | ⏳ Pending |
 | 11 | Statistical A/B test | ⏳ Pending |
 
@@ -397,7 +452,7 @@ _Pending — screenshot to be added in `screenshots/`._
 ### Step 6 — Semantic similarity self-test
 _Pending._
 ### Step 9 — Noise sensitivity graph
-_Pending._
+See [Step 9](#-step-9--noise-sensitivity-visualization-) (screenshots `step09-*.png`, graphs `results/noise-A.png`, `results/coverage-A.png`).
 ### Step 10 — Confusion matrices
 _Pending._
 ### Step 11 — Statistical A/B test

@@ -1,0 +1,9 @@
+  [PASS] A.csv ids are a subset of the status CSV, all technically_completed
+  [PASS] status CSV has 20 unique planned conditions
+  [PASS] all 10 summary rows match an independent recomputation (means and n)
+  [PASS] technical coverage 4/4, 4/4, 3/4, 4/4, 1/4
+  [PASS] no zero-imputation: every observed metric comes from a real row (n_observed <= 4, N/A for empty groups)
+  [PASS] values within [0,1]
+  [PASS] noise-A.png: 3900x1680px, 300 dpi
+  [PASS] coverage-A.png: 3900x1560px, 300 dpi
+VALIDATION PASSED
