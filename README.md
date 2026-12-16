@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–5 complete, Steps 6–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–6 complete, Steps 7–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -46,6 +46,8 @@ runs/             raw run logs
 results/          metrics, tables, graphs
 screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
+judge_tools.py    Levenshtein/cosine metrics (Step 6)
+tests/selftest/   instructor self-test sentences
 tools/            validation and screenshot utilities
 PRD.md  README.md  evals.md  CLAUDE.md
 ```
@@ -63,7 +65,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 3 — Create three translation sub-agents, Version A
 - [x] Step 4 — First translation loop and context leakage experiment 📸
 - [x] Step 5 — Controlled character and word noise injection
-- [ ] Step 6 — Semantic similarity and Levenshtein evaluation 📸
+- [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [ ] Step 7 — Independent LLM judge with a structured rubric
 - [ ] Step 8 — Automated execution of 20 translation loops, Version A
 - [ ] Step 9 — Noise sensitivity visualization and analysis 📸
@@ -89,6 +91,8 @@ Four original English texts (60–100 words each), one per genre. **All people, 
 | [t2.txt](texts/t2.txt) | Short news article | 84 | 2 | 4 | 2 | 0 | Proper nouns, quoted speech, counts, date |
 | [t3.txt](texts/t3.txt) | Informal, idiom-rich | 93 | 0 | 0 | 0 | 1 | Idioms (heart skipped a beat, gut feeling, better safe than sorry, second opinion, weight off my shoulders, cloud nine) |
 | [t4.txt](texts/t4.txt) | Factual medical report | 85 | 2 | 7 | 1 | 4 | Negations, confirmed vs. suspected findings, doses, units |
+
+**Word-count note.** `t4.txt` has 85 words by whitespace splitting (Step 2 validation) but 88 by the regex `\w+` used by `noise.py` (Step 5): `142/91`, `mg/dL.` and `follow-up` each split into two tokens. Both counts are correct for their definition and lie within 60–100; the texts were not changed.
 
 Counts come from [tools/validate_texts.py](tools/validate_texts.py) (names/numbers/dates are counted against a curated list of expected items).
 
@@ -220,11 +224,53 @@ The original dataset files are never modified (verified by SHA-256).
 
 These are genuine screenshots of real command executions. No translation agents, judge or paid model calls were used in this step.
 
+## 📐 Step 6 — Semantic and Character Similarity 📸
+[judge_tools.py](judge_tools.py) (95 lines, inline PEP 723 dependencies: `sentence-transformers`, `rapidfuzz`) provides `levenshtein_sim`, `cosine_sim` and `cosine_dist`; the embedding model `paraphrase-multilingual-MiniLM-L12-v2` (384-dim) is loaded once per process from the local cache.
+
+| Metric | Formula | Measures |
+|--------|---------|----------|
+| Levenshtein similarity | 1 − Lev(a, b) / max(len(a), len(b)) | Surface/character overlap (edits needed) |
+| Cosine similarity | u·v with u, v the L2-normalised embeddings | Closeness in embedding space |
+| Cosine distance | 1 − cosine similarity | Same information, as a distance |
+
+```powershell
+uv run judge_tools.py FILE_A FILE_B     # JSON: levenshtein_sim, cosine_sim, cosine_dist
+uv run judge_tools.py --selftest
+```
+
+### Instructor self-test (actual computed results)
+| Pair | Levenshtein sim. | Cosine sim. | Cosine dist. | Instructor reference (L / cos / dist) |
+|------|-----------------:|------------:|-------------:|----------------------------------------|
+| ORIG vs R1 | 0.7342 | 0.9838 | 0.0162 | 0.73 / 0.98 / 0.02 |
+| ORIG vs R3 | 0.7595 | 0.6845 | 0.3155 | 0.76 / 0.68 / 0.32 |
+
+Sentences (from [tests/selftest](tests/selftest/)): ORIG = "Dr. Cohen did not approve the budget for 2025, because the report arrived late." R1 = "…did not approve the 2025 budget because the report came late." R3 = "Dr. Kahn approved the budget for 2025, although the report arrived late." All six values match the instructor's approximate references after rounding; nothing is hard-coded.
+
+![Similarity self-test](screenshots/step06-similarity-selftest.png)
+
+Validation (95 lines ≤ 150; identical texts → sim ≈ 1, dist ≈ 0; dist = 1 − sim; order-independent; CLI returns valid JSON; local model, 384-dim) passed — [validation screenshot](screenshots/step06-validation.png), raw output in [results/evidence](results/evidence/step06-validation.txt).
+
+### The measurement paradox
+- **Levenshtein ranks the wrong sentence higher.** R3 scores 0.7595 vs R1's 0.7342 although R3 is the semantically wrong one. Levenshtein only counts character edits (19 for R3, 21 for R1): R1 reorders "the 2025 budget" and swaps "arrived" for "came", which costs many edits but keeps the meaning, while R3's meaning-changing edits are short ones.
+- **R1 is semantically closer.** It keeps "not approve", "Cohen" and the causal "because"; it only rephrases. Cosine similarity reflects that (0.9838).
+- **R3 changes the meaning in three ways.** Removing "not" reverses the decision (rejected → approved). Cohen → Kahn names a different person. "Because" (the lateness is the *reason* for the rejection) becomes "although" (the lateness is a *contrast*), so the logic flips.
+- **Cosine distance 0.3155 is a geometric distance in embedding space, not "32% of the meaning lost".** It is only meaningful relative to other pairs (here: clearly larger than R1's 0.0162).
+- **Cosine can still miss important changes.** Supplementary single-edit probe on ORIG ([tools/negation_probe.py](tools/negation_probe.py), local only):
+
+| Variant of ORIG | Levenshtein | Cosine sim. | Cosine dist. |
+|-----------------|------------:|------------:|-------------:|
+| "not" removed | 0.8861 | 0.8312 | 0.1688 |
+| Cohen → Kahn | 0.9620 | 0.8656 | 0.1344 |
+| because → although | 0.9125 | 0.9828 | 0.0172 |
+| 2025 → 2015 | 0.9873 | 0.8768 | 0.1232 |
+
+Removing "not" (a full reversal) stays at 0.83 and "because → although" at 0.98, i.e. as similar as the harmless paraphrase R1. So neither metric alone is a reliable meaning check; Levenshtein can reward surface similarity, cosine can ignore logical/connective changes. This motivates the LLM judge (Step 7). These probes are 4 sentences on one model and illustrate, not prove, the limitation.
+
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
 |------|----------|--------|
 | 4 | Context leakage experiment | ✅ Captured (see below) |
-| 6 | Semantic similarity self-test | ⏳ Pending |
+| 6 | Semantic similarity self-test | ✅ Captured (see below) |
 | 9 | Noise sensitivity graph | ⏳ Pending |
 | 10 | Confusion matrices | ⏳ Pending |
 | 11 | Statistical A/B test | ⏳ Pending |

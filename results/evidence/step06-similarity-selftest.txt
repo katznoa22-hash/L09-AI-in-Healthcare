@@ -1,0 +1,13 @@
+Model: paraphrase-multilingual-MiniLM-L12-v2 (local cache), dimension 384
+ORIG: Dr. Cohen did not approve the budget for 2025, because the report arrived late.
+R1:   Dr. Cohen did not approve the 2025 budget because the report came late.
+R3:   Dr. Kahn approved the budget for 2025, although the report arrived late.
+
+Pair          Levenshtein Similarity   Cosine Similarity   Cosine Distance
+--------------------------------------------------------------------------
+ORIG vs R1                    0.7342              0.9838            0.0162
+  reference                     0.73                0.98              0.02   (instructor ref.)
+ORIG vs R3                    0.7595              0.6845            0.3155
+  reference                     0.76                0.68              0.32   (instructor ref.)
+
+Values above are computed live; rounding is for display only.

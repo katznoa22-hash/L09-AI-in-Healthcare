@@ -1,0 +1,15 @@
+PASS tests/selftest/orig.txt matches the slide sentence exactly
+PASS tests/selftest/r1.txt matches the slide sentence exactly
+PASS tests/selftest/r3.txt matches the slide sentence exactly
+PASS identical texts: cosine_sim ~ 1, levenshtein_sim = 1
+PASS identical texts: cosine_dist ~ 0
+PASS cosine_dist == 1 - cosine_sim
+PASS levenshtein_sim('kitten','sitting') = 1 - 3/7
+PASS empty strings handled
+PASS input order does not matter
+PASS required model, 384-dim, local cache
+PASS CLI returns valid JSON with 3 keys: {"levenshtein_sim": 0.7342, "cosine_sim": 0.9838, "cosine_dist": 0.0162}
+PASS --selftest executes successfully
+PASS judge_tools.py: 95 lines (<=150), inline PEP 723 dependencies
+
+ALL VALID

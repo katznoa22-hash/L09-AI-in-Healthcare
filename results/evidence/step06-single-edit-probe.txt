@@ -1,0 +1,5 @@
+Variant of ORIG        Levenshtein  Cosine sim  Cosine dist
+'not' removed               0.8861      0.8312       0.1688
+Cohen -> Kahn               0.9620      0.8656       0.1344
+because -> although         0.9125      0.9828       0.0172
+2025 -> 2015                0.9873      0.8768       0.1232
