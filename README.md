@@ -71,6 +71,13 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 
 📸 = mandatory screenshot checkpoint. Setup (PRD, README, CLAUDE.md, repo, embedding model) is complete; Step 1 is done.
 
+## 🧪 Setup Evidence
+Real capture (via `tools/shot.py`) of the embedding model check — raw output in [results/evidence](results/evidence/setup-embedding-model-check.txt):
+
+![Embedding model verification](screenshots/setup-embedding-model-check.png)
+
+The model loads from the local cache and produces 384-dimensional embeddings.
+
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
 |------|----------|--------|

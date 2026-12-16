@@ -34,6 +34,16 @@ Chat with the user in Hebrew. Code and docs in professional English. UTF-8 every
 Keep `evals.md` updated (analysis, insights, tokens, cost). Final: personal PDF on instructor template (outside Git);
 verify instructor repo access before submission. Do not start a step until told.
 
+## Evidence automation (every stage)
+- Real screenshots only: `uv run --with pillow python tools/shot.py run --out screenshots/stepNN-name.png --title "L09 ..." -- "<cmd>"`
+  (runs cmd in a dedicated console, tees raw output to `results/evidence/`, captures that window only). Never fake or redraw output.
+- Capture from the cached/finished run (a cheap summary/print script); never rerun paid experiments just for a screenshot.
+- After each stage: view the PNG to verify readability, embed it in README with a relative path, add analysis, tick checklist,
+  update evals.md, verify links, commit and push. No personal data/credentials in captures. No invitations/visibility changes unasked.
+- Needed shots: s4 (3 agent calls, 5 versions, blind vs same-session) · s6 (judge_tools.py, Lev+cosine table) · s9 (graph + output) ·
+  s10 (both matrices, acc/prec/rec) · s11 (A vs B, permutation, p, effect size) · plus agents registered, 20 loops done, token/cost.
+  Graph PNGs are saved in `results/`; capture them in a viewer window or via the console output.
+
 ## Repo layout
 `.claude/agents/` agent definitions · `texts/` source texts · `versions/A|B/` prompts ·
 `evals.md` analysis/cost log · `runs/` raw run logs · `results/` metrics, graphs, tables · `screenshots/` instructor checkpoints.

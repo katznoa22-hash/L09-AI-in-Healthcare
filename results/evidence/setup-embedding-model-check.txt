@@ -1,0 +1,5 @@
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  21%|██        | 41/199 [00:00<00:00, 399.65it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1324.24it/s]
+MODEL READY, dim = 384

@@ -22,3 +22,8 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 10 Blind human labeling and confusion matrices | pending | — |
 | 11 Version B and paired permutation hypothesis testing | pending | — |
 | 12 Evaluation report, reflection and token cost audit | pending | — |
+
+## Evidence log
+| File | Description | Raw output |
+|------|-------------|-----------|
+| screenshots/setup-embedding-model-check.png | Embedding model verification (384-dim) | results/evidence/setup-embedding-model-check.txt |
