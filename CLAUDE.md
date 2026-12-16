@@ -26,9 +26,17 @@ Chat with the user in Hebrew. Code and docs in professional English. UTF-8 every
 - Commit meaningfully after each completed stage.
 - NEVER fabricate data, results, screenshots or evidence. Unfinished work stays marked "pending".
 
+## Stages (official)
+1 Setup+embedding · 2 Four texts · 3 Three sub-agents (A) · 4 First loop + context leakage 📸 ·
+5 Char/word noise · 6 Cosine+Levenshtein 📸 · 7 LLM judge rubric · 8 20 loops (A) ·
+9 Noise sensitivity graph 📸 · 10 Human labels + confusion matrices 📸 · 11 Version B + permutation test 📸 ·
+12 Report, reflection, token cost audit. Remind the user to take a real screenshot at each 📸 checkpoint.
+Keep `evals.md` updated (analysis, insights, tokens, cost). Final: personal PDF on instructor template (outside Git);
+verify instructor repo access before submission. Do not start a step until told.
+
 ## Repo layout
 `.claude/agents/` agent definitions · `texts/` source texts · `versions/A|B/` prompts ·
-`runs/` raw run logs · `results/` metrics, graphs, tables · `screenshots/` instructor checkpoints.
+`evals.md` analysis/cost log · `runs/` raw run logs · `results/` metrics, graphs, tables · `screenshots/` instructor checkpoints.
 
 ## Git / GitHub
 - Personal account only (verify with `gh auth status` before pushing). Never use another person's account.

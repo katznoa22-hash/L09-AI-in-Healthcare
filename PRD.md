@@ -79,3 +79,26 @@ Sampled outputs → Blind human labels → Confusion matrices → Permutation te
 
 ## 9. Deliverables
 `PRD.md`, `README.md`, `CLAUDE.md`, agent definitions (`.claude/agents/`), texts, prompt versions A/B, run logs, result tables and graphs, screenshots, and a private GitHub repository `L09-AI-in-Healthcare`.
+
+## 10. Classroom Stages and Submission Rules
+1. **Step 1:** Project setup and local embedding model.
+2. **Step 2:** Create four English evaluation texts.
+3. **Step 3:** Create three translation sub-agents, Version A.
+4. **Step 4:** First translation loop and context leakage experiment.
+5. **Step 5:** Controlled character and word noise injection.
+6. **Step 6:** Semantic similarity and Levenshtein evaluation.
+7. **Step 7:** Independent LLM judge with a structured rubric.
+8. **Step 8:** Automated execution of 20 translation loops, Version A.
+9. **Step 9:** Noise sensitivity visualization and analysis.
+10. **Step 10:** Blind human labeling and confusion matrices.
+11. **Step 11:** Version B and paired permutation hypothesis testing.
+12. **Step 12:** Evaluation report, reflection and token cost audit.
+
+Screenshot checkpoints (real captures only, stored in `screenshots/`): Step 4, 6, 9, 10, 11.
+
+Submission requirements:
+- Individual assignment, Lesson 09; all 12 stages; bonus and Homework 04 excluded.
+- Maintain `PRD.md`, `README.md` and `evals.md` (explanations, analysis, insights, token/cost tracking).
+- Personal submission documents stay outside Git. Instructor access to the repository must be verified before final submission.
+- Final submission: personal PDF report using the original instructor template.
+- No fabricated results or evidence.

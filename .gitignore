@@ -24,6 +24,8 @@ __pycache__/
 huggingface/
 # Personal submission forms
 submission*/
+*.pdf
+personal/
 *submission*form*
 *טופס*
 # OS / editor

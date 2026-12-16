@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **setup complete, experiments pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Step 1 complete, Steps 2–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -11,7 +11,7 @@ A multi-agent pipeline translates fictional healthcare texts **English → Frenc
 AI-assisted diagnosis increasingly crosses language boundaries. A mistranslated dosage, symptom or negation can change a clinical meaning, so faithfully measuring meaning preservation matters.
 
 ## ❓ Research Question
-Does a structured prompt design (Version B) preserve medical meaning across the translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect it? See [PRD.md](PRD.md).
+Does a structured prompt design (Version B) preserve medical meaning across the translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect it? See [PRD.md](PRD.md). Evaluation log: [evals.md](evals.md).
 
 ## 🧰 Technology Stack
 Python 3.13 · uv · sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`) · Claude Haiku (translators) · Claude Sonnet (judge) · Claude Code · Git/GitHub · matplotlib
@@ -45,7 +45,7 @@ versions/A, B/    prompt versions
 runs/             raw run logs
 results/          metrics, tables, graphs
 screenshots/      instructor checkpoints
-PRD.md  README.md  CLAUDE.md
+PRD.md  README.md  evals.md  CLAUDE.md
 ```
 
 ## ⚙️ Installation
@@ -56,20 +56,20 @@ uv run --with sentence-transformers python -c "from sentence_transformers import
 Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the default local cache and are not committed.
 
 ## ✅ Progress (12 classroom steps)
-The exact step titles follow the instructor's handout; update names as needed.
-- [x] Setup: environment, repository, PRD, README, CLAUDE.md
-- [ ] Step 1 — pending
-- [ ] Step 2 — pending
-- [ ] Step 3 — pending
-- [ ] Step 4 — Context leakage experiment
-- [ ] Step 5 — pending
-- [ ] Step 6 — Semantic similarity self-test
-- [ ] Step 7 — pending
-- [ ] Step 8 — pending
-- [ ] Step 9 — Noise sensitivity graph
-- [ ] Step 10 — Confusion matrices
-- [ ] Step 11 — Statistical A/B test
-- [ ] Step 12 — pending
+- [x] Step 1 — Project setup and local embedding model
+- [ ] Step 2 — Create four English evaluation texts
+- [ ] Step 3 — Create three translation sub-agents, Version A
+- [ ] Step 4 — First translation loop and context leakage experiment 📸
+- [ ] Step 5 — Controlled character and word noise injection
+- [ ] Step 6 — Semantic similarity and Levenshtein evaluation 📸
+- [ ] Step 7 — Independent LLM judge with a structured rubric
+- [ ] Step 8 — Automated execution of 20 translation loops, Version A
+- [ ] Step 9 — Noise sensitivity visualization and analysis 📸
+- [ ] Step 10 — Blind human labeling and confusion matrices 📸
+- [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
+- [ ] Step 12 — Evaluation report, reflection and token cost audit
+
+📸 = mandatory screenshot checkpoint. Setup (PRD, README, CLAUDE.md, repo, embedding model) is complete; Step 1 is done.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
