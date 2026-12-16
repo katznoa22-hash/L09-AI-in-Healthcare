@@ -1,0 +1,21 @@
+id,text,noise,level,technically_completed,genuine_translation,provider_blocked,non_translation_response,hop_deviation,status,note
+t1-none00,t1,none,0.0,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t1-char20,t1,char,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t1-char40,t1,char,0.4,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t1-word20,t1,word,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t1-word40,t1,word,0.4,False,False,True,False,False,provider_blocked,"refused at hop 1 (EN->FR) by provider safeguard [bio]; retried once, same result; no tokens recorded"
+t2-none00,t2,none,0.0,True,False,False,False,True,completed_hop_deviation,hop he: long non-Hebrew (Latin) text before the Hebrew translation (mixed-language output)
+t2-char20,t2,char,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t2-char40,t2,char,0.4,False,False,True,False,False,provider_blocked,"refused at hop 1 (EN->FR) by provider safeguard [bio]; retried once, same result; no tokens recorded"
+t2-word20,t2,word,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t2-word40,t2,word,0.4,False,False,True,False,False,provider_blocked,"refused at hop 1 (EN->FR) by provider safeguard [bio]; retried once, same result; no tokens recorded"
+t3-none00,t3,none,0.0,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t3-char20,t3,char,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t3-char40,t3,char,0.4,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t3-word20,t3,word,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t3-word40,t3,word,0.4,False,False,True,False,False,provider_blocked,"refused at hop 1 (EN->FR) by provider safeguard [bio]; retried once, same result; no tokens recorded"
+t4-none00,t4,none,0.0,True,False,False,True,False,completed_non_translation,hop en: not an English translation (wrong language or meta reply); later hops processed that output as-is
+t4-char20,t4,char,0.2,True,False,False,True,False,completed_non_translation,hop he: output has no Hebrew (echo/wrong language); later hops processed that output as-is
+t4-char40,t4,char,0.4,True,False,False,True,False,completed_non_translation,hop he: output has no Hebrew (echo/wrong language); later hops processed that output as-is
+t4-word20,t4,word,0.2,True,True,False,False,False,completed_genuine,all three hops passed the structural language/meta checks
+t4-word40,t4,word,0.4,True,False,False,True,False,completed_non_translation,hop fr: meta/refusal reply; hop en: not an English translation (wrong language or meta reply); later hops processed that output as-is

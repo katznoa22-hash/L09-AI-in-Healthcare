@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–8 complete (Step 8: 16/20 loops, 4 documented refusals), Steps 9–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 complete; Step 8 executed with incomplete coverage (see audit); Steps 9–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -69,7 +69,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 5 — Controlled character and word noise injection
 - [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
 - [x] Step 7 — Independent LLM judge with a structured rubric
-- [x] Step 8 — Automated execution of 20 translation loops, Version A — **completed with 16/20 conditions** (4 refused by the provider at the first hop; documented limitation)
+- [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
 - [ ] Step 9 — Noise sensitivity visualization and analysis 📸
 - [ ] Step 10 — Blind human labeling and confusion matrices 📸
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
@@ -301,8 +301,8 @@ Summary data: [results/step7_judge_run.json](results/step7_judge_run.json); raw 
 
 **How the call was made (limitation).** Agents created during a session are not available to its Agent tool until the next turn, so the call was made from a separate headless Claude Code session in which a Haiku orchestrator relayed the fixed prompt to the registered `judge` sub-agent. The judge's own transcript confirms its input (only the two paths), Sonnet model, Bash/Read use and bare-JSON reply (a ```json fence seen in the orchestrator's relay was added by the orchestrator, not the judge). The Step 6 screenshots are of a live console; this evidence is a screenshot of a script reading those transcripts.
 
-## 🏭 Step 8 — Automated Loops, Version A (completed: 16/20 conditions)
-**Status: 8A (preparation) done; 8B (real run) executed — 16 of 20 conditions complete, 4 incomplete (see below). Decision: Step 8 is closed with 16/20 conditions; the 4 refused conditions stay excluded and are reported as a limitation.**
+## 🏭 Step 8 — Automated Loops, Version A (executed, incomplete coverage)
+**Status: 8A (preparation) done; 8B (real run) executed — 16 of 20 conditions complete, 4 incomplete (see below). Decision: no further runs; the 4 provider-blocked conditions stay excluded. A local audit (below) separates technical completion from genuine translations.**
 
 [run_loop.py](run_loop.py) (127 lines) is a deterministic Python orchestrator; helpers live in [loop_core.py](loop_core.py) and the local validator in [loop_dryrun.py](loop_dryrun.py). No extra LLM orchestration is used.
 
@@ -329,7 +329,7 @@ Passed: 20 unique stable conditions · 80 planned calls (60 Haiku + 20 Sonnet) �
 ### 8B — Real Version A run
 **Configuration.** `uv run run_loop.py --version A --workers 2` with the existing subscription login (no API key, no extra usage). Free RAM at start was ~1.1 GB, so the built-in memory protection **reduced the run to 1 worker** (the 2-worker request needs ≈1.5 GB free). One embedding model instance was loaded once (phase 2) and released. The first real call succeeded, so the CLI flags needed no changes; no successful call was repeated.
 
-**Result: 16 of 20 conditions completed** (64 successful calls: 48 Haiku translations + 16 Sonnet judgments). **4 conditions could not start**: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`. The Haiku API refused the very first call (EN→FR) with "API Error: Haiku 5.5 can't help with this … Details: `[bio]`" — a provider content safeguard, apparently a false positive on heavily garbled medical text. The refusal repeated on a second attempt (8 failed calls in total, no tokens recorded for them), so it is deterministic for these inputs. The prompts and noisy inputs were deliberately not altered to avoid the safeguard; the four conditions are **kept excluded (decision: stay at 16/20)** and all later analyses use the 16 completed loops (details in [results/A-incomplete.md](results/A-incomplete.md)); the 40% noise levels are therefore under-represented (only 3 of 8 loops at 40% completed). Progress was logged per call; the staged pipeline reached 16/16 translated, measured and judged loops without interruption.
+**Result: 16 of 20 conditions technically completed** (64 successful calls: 48 Haiku translations + 16 Sonnet judgments). **4 conditions could not start**: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`. The Haiku API refused the very first call (EN→FR) with "API Error: Haiku 5.5 can't help with this … Details: `[bio]`" — a provider content safeguard, apparently a false positive on heavily garbled medical text. The refusal repeated on a second attempt (8 failed calls in total, no tokens recorded for them), so it is deterministic for these inputs. The prompts and noisy inputs were deliberately not altered to avoid the safeguard; the four conditions are **kept excluded (decision: stay at 16/20)** and all later analyses use the 16 completed loops (details in [results/A-incomplete.md](results/A-incomplete.md)); the 40% noise level is therefore under-represented (4 of 8 loops technically completed, only 2 of 8 genuine translations). Progress was logged per call; the staged pipeline reached 16/16 translated, measured and judged loops without interruption.
 
 **Outputs:** [results/A.csv](results/A.csv) and [runs/log-A.jsonl](runs/log-A.jsonl) (16 rows each; checkpoints in [runs/ckpt-A](runs/ckpt-A/)), usage summary [results/A-usage-summary.json](results/A-usage-summary.json). Validation passed: required columns, no duplicates, valid metrics, judge scores 1–5, real Boolean fields, all intermediate translations, original and noisy texts preserved, tokens and times recorded.
 *Individual judge scores and translations are intentionally not shown here: they are kept for the blind human evaluation (Step 10).*
@@ -344,6 +344,35 @@ Passed: 20 unique stable conditions · 80 planned calls (60 Haiku + 20 Sonnet) �
 | judge | sonnet | 16 | 32 | 21,927 | 11,805 | 3,139 | 0.1203 |
 
 Totals: 64 calls, 132 input + 81,323 cache-write + 12,976 cache-read tokens, 40,984 output tokens; summed call time 383 s (whole run ≈ 9 min wall-clock with 1 worker). Cost values are the CLI's own estimates (≈ $0.15 in total), **not** subscription billing.
+
+### Coverage audit (local, no model calls)
+[tools/audit_status.py](tools/audit_status.py) classifies all 20 planned conditions from the saved records into [results/A-condition-status.csv](results/A-condition-status.csv). "Technically completed" only means that the four calls succeeded and metrics exist; it does not mean the pipeline translated. Genuine = every hop passed structural checks (target-language script, no meta/refusal reply, no long untranslated prefix); these are rule-based checks, not a quality judgement, and no translation or score is shown.
+
+| Status | Count | Conditions |
+|--------|------:|-----------|
+| Technically completed | 16 | |
+| ↳ genuine translations | 11 | |
+| ↳ non-translation reply (meta reply or wrong-language/echo hop) | 4 | `t4-none00`, `t4-char20`, `t4-char40`, `t4-word40` |
+| ↳ mixed-language hop deviation | 1 | `t2-none00` |
+| Provider-blocked at hop 1 (not executed) | 4 | `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40` |
+
+| Condition | Technically completed | Genuine | Provider-blocked |
+|-----------|----------------------:|--------:|-----------------:|
+| none 0% | 4/4 | 2/4 | 0/4 |
+| char 20% | 4/4 | 3/4 | 0/4 |
+| char 40% | 3/4 | 2/4 | 1/4 |
+| word 20% | 4/4 | 4/4 | 0/4 |
+| word 40% | 1/4 | 0/4 | 3/4 |
+| **By noise type** | none 4/4 · char 7/8 · word 5/8 | none 2/4 · char 5/8 · word 4/8 | char 1/8 · word 3/8 |
+| **By level** | 0%: 4/4 · 20%: 8/8 · 40%: **4/8** | 0%: 2/4 · 20%: 7/8 · 40%: **2/8** | 40%: **4/8** |
+
+*Correction:* an earlier summary mentioned "3 of 8" loops at 40%; the saved records show **4/8 technically completed** and **2/8 genuine** (the non-translation replies at 40% are `t4-word40` and `t4-char40`). The audit also shows non-translation replies are not limited to heavy noise: all four loops of `t4` (factual medical report) except `t4-word20` returned a non-translation at some hop (including the noise-free one), and `t2-none00` had a mixed-language hop.
+
+![Coverage audit](screenshots/step08-coverage-audit.png)
+
+**Limitations and selection bias.** (1) All blocked conditions are 40%-noise loops (3 word, 1 char), i.e. the most corrupted inputs; they are missing *because* of the input, not at random, so 40% results describe a self-selected, probably easier subset and likely understate degradation (direction not certain). (2) Blocking hit `t1`–`t3` only and 3 of the 4 word-noise texts, so word-noise and text genre are confounded with missingness. (3) The 11 genuine loops are the only ones whose scores reflect translation quality; the 5 other completed loops contain real outputs (kept with their real judge scores, never zero-imputed or deleted) but measure pipeline failure. (4) The structural checks are heuristics and may misclassify borderline cases. (5) Missing values are not imputed anywhere.
+
+**Impact on later steps.** *Step 9 graphs:* each point is plotted with its n (technical and genuine) and word-40% has n=1 technical, 0 genuine; no value is invented, and results at 40% are discussed only as descriptive and biased. *Step 10 human evaluation:* the 10 samples (seed 1) can only come from loops that have outputs (the 16 completed); the sampling pool (all 16 vs. the 11 genuine) must be decided and recorded before sampling — non-translation loops are legitimate negative cases but are not typical translation errors. *Step 11 paired permutation test:* pairs are matched by condition ID and only conditions completed in both versions are used (at most 16; fewer if Version B is also blocked on the same inputs — not verified), with a sensitivity analysis on genuine-only pairs; no zero scores are assigned, and low n limits power and generality.
 
 **Inspection of a 40% word-noise loop.** Saved for the final report in `results/word40-inspection.md` and deliberately not linked or summarised here until the blind labeling is done.
 

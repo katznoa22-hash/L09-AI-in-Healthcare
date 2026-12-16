@@ -17,3 +17,5 @@ The only completed 40%-word-noise loop is `t4-word40` (the other three, t1/t2/t3
 2. Anchors such as numbers and negations can survive noise yet be meaningless; metric scores should therefore be read together with the judge's reasoning.
 3. Three of the four word-40% loops and one char-40% loop (4 of 20 conditions in total) were refused by the provider at hop 1; only t4-word40 completed. Heavy noise on medical text interacts with the model provider's content safeguards. This is a limitation of the experiment and a finding in itself.
 4. Version B can address (1) with explicit instructions for degraded input; that is a Step 11 question and was not tested here.
+
+**Audit note.** The later local coverage audit (`results/A-condition-status.csv`) found that non-translation replies also occurred in `t4-none00`, `t4-char20` and `t4-char40` (hop 2 or 3 returned the wrong language), so this failure mode is not specific to 40% word noise.

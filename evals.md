@@ -25,7 +25,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 5 Controlled character and word noise injection | done | noise.py (102 lines, stdlib). Seed 42 reproducible, seed 7 differs, level 0 identity, punctuation preserved. t4: char 83/414 letters (20%), word 18/88 words (20%). |
 | 6 Semantic similarity and Levenshtein evaluation | done | Self-test matches instructor refs: ORIG/R1 L=0.7342 cos=0.9838; ORIG/R3 L=0.7595 cos=0.6845 (dist 0.3155). Levenshtein ranks wrong R3 higher; cosine does not, but still gives 0.83 when "not" is removed and 0.98 for because→although. |
 | 7 Independent LLM judge with a structured rubric | done | Sonnet judge on ORIG vs R3: score 1, negation lost, name changed, numbers ok; metrics equal Step 6. Valid bare JSON. n=1 test. |
-| 8 Automated execution of 20 translation loops, Version A | done (16/20) | 16/20 loops complete (64 calls OK). 4 loops (t1-word40, t2-char40, t2-word40, t3-word40) refused by the Haiku API at hop 1 (`[bio]` safeguard), repeated on retry; decision: keep 16/20, report as limitation. Scores withheld until blind labeling. |
+| 8 Automated execution of 20 translation loops, Version A | executed, INCOMPLETE | 16/20 technically completed (11 genuine, 4 non-translation replies, 1 mixed-language hop); 4 provider-blocked at hop 1 (t1-word40, t2-char40, t2-word40, t3-word40). 40%: 4/8 technical, 2/8 genuine. Selection bias: missing loops are all 40% noise. No imputation. See results/A-condition-status.csv. |
 | 9 Noise sensitivity visualization and analysis | pending | — |
 | 10 Blind human labeling and confusion matrices | pending | — |
 | 11 Version B and paired permutation hypothesis testing | pending | — |
@@ -50,3 +50,4 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | screenshots/step08a-dry-run.png | Dry-run validation | results/evidence/step08a-dry-run.txt |
 | screenshots/step08a-precheck.png | RAM/auth/estimate precheck | results/evidence/step08a-precheck.txt |
 | screenshots/step08b-*.png | Real run end states, progress log, validation | results/evidence/step08b-*.txt |
+| screenshots/step08-coverage-audit.png | Coverage audit (aggregate) | results/evidence/step08-coverage-audit.txt |

@@ -67,7 +67,7 @@ Sampled outputs → Blind human labels → Confusion matrices → Permutation te
 ## 8. Acceptance Criteria
 - [ ] Environment, repo and embedding model (384-dim) verified.
 - [ ] Four texts meet word-count and genre requirements.
-- [ ] 20 loops per version completed and logged.
+- [ ] 20 loops per version completed and logged. *Version A: 16/20 technically completed (11 genuine); 4 provider-blocked, documented in README and `results/A-condition-status.csv`.*
 - [ ] All five noise conditions evaluated with seed 42.
 - [ ] Metrics reproducible by re-running scripts.
 - [ ] Human evaluation of exactly 10 blind samples (seed 1) recorded.
