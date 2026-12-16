@@ -1,0 +1,81 @@
+# Product Requirements Document — L09-AI-in-Healthcare
+
+**Course:** Generative AI — Lesson 09, *Evals: Evaluating AI Agents with the Translation Loop*
+**Scope:** Classroom exercise, Part B only (bonus assignment and Homework 04 are out of scope)
+**Topic:** Artificial Intelligence in Healthcare — AI-assisted medical diagnosis and preserving medical meaning across translations
+**Status:** Draft v1.0 (setup stage)
+
+## 1. Objectives
+1. Build a multi-agent translation loop and measure how faithfully meaning survives round-trip translation.
+2. Compare two prompt designs (A: simple, B: structured) with rigorous, reproducible evaluation.
+3. Study robustness to noise and the effect of context leakage between agents.
+4. Validate automatic metrics (LLM judge, cosine similarity) against blind human labels.
+
+## 2. Research Question
+> Does a structured, role-specific prompt design (Version B) preserve medical meaning across the English → French → Hebrew → English translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect that preservation?
+
+Null hypothesis H0: no difference in mean meaning-preservation between A and B. Alternative H1: B > A (one-sided).
+
+## 3. Scope
+**In scope:** four fictional healthcare texts; three Haiku translation sub-agents; Sonnet judge; noise injection; Levenshtein/cosine metrics; human evaluation; permutation test; cost analysis; graphs; conclusions.
+**Out of scope:** bonus assignment, Homework 04, real patient data, clinical validation.
+All texts are fictional and contain no real patient information.
+
+## 4. Functional Requirements
+| ID | Requirement |
+|----|-------------|
+| FR1 | Three independent translation sub-agents (Haiku): EN→FR, FR→HE, HE→EN, each with isolated context. |
+| FR2 | Independent QA judge (Sonnet) scoring semantic fidelity 1–5 against the original. |
+| FR3 | Four fictional English texts of 60–100 words: academic, news, informal, factual. |
+| FR4 | Context leakage experiment: compare isolated agents with agents that see prior hops' output/original. |
+| FR5 | Noise injector: character noise and word noise; seed 42. |
+| FR6 | Five conditions: none, char 20%, char 40%, word 20%, word 40%. |
+| FR7 | Normalized Levenshtein similarity between original and back-translation. |
+| FR8 | Cosine similarity and cosine distance using the local multilingual embedding model. |
+| FR9 | Version A (simple prompts) and Version B (improved structured prompts), 20 loops each. |
+| FR10 | Blind human evaluation of 10 samples (sampling seed 1). |
+| FR11 | Confusion matrices: human vs. judge; human vs. cosine ≥ 0.85; with accuracy, precision, recall. |
+| FR12 | Paired permutation test: 10,000 random sign flips, seed 0, one-sided p-value and effect size. |
+| FR13 | Token usage and cost analysis per version and agent. |
+| FR14 | Graphs (noise sensitivity, confusion matrices, A/B comparison) and written conclusions. |
+
+## 5. Technical Requirements
+- Python 3.13 managed with `uv`; UTF-8 throughout; Windows paths with Hebrew and spaces supported.
+- Embeddings: `paraphrase-multilingual-MiniLM-L12-v2` (sentence-transformers), 384 dimensions, default local cache, never committed.
+- Translation agents: Claude Haiku; judge: Claude Sonnet; agents defined under `.claude/agents/`.
+- Deterministic computations (metrics, noise, statistics, plots) in Python, with fixed seeds (noise 42, human sample 1, permutation 0).
+- All raw runs logged under `runs/`; aggregated outputs under `results/`.
+- Secrets, caches, virtual environments and model weights excluded from Git.
+
+## 6. Architecture
+```
+Original text → [Noise injector] → Haiku EN→FR → Haiku FR→HE → Haiku HE→EN → Back-translation
+Original + Back-translation → Levenshtein · Cosine (local model) · Sonnet judge (1–5)
+Sampled outputs → Blind human labels → Confusion matrices → Permutation test (A vs. B)
+```
+
+## 7. Methodology
+1. **Data:** write four fictional texts (60–100 words) in the four genres.
+2. **Leakage experiment (Step 4):** run the loop with isolated vs. leaked context; compare outcomes.
+3. **Similarity self-test (Step 6):** verify the metric implementations on known pairs.
+4. **Noise sensitivity (Step 9):** apply the five conditions (seed 42); plot score vs. noise level.
+5. **A/B runs:** 20 loops per version across texts/conditions; record outputs, tokens, cost.
+6. **Human evaluation (Step 10):** blind-label 10 samples drawn with seed 1; build confusion matrices against judge and cosine ≥ 0.85.
+7. **Statistics (Step 11):** paired permutation test, 10,000 sign flips, seed 0, one-sided; report p-value and effect size.
+8. **Cost and conclusions:** tabulate tokens/cost; interpret results honestly, including limitations.
+
+## 8. Acceptance Criteria
+- [ ] Environment, repo and embedding model (384-dim) verified.
+- [ ] Four texts meet word-count and genre requirements.
+- [ ] 20 loops per version completed and logged.
+- [ ] All five noise conditions evaluated with seed 42.
+- [ ] Metrics reproducible by re-running scripts.
+- [ ] Human evaluation of exactly 10 blind samples (seed 1) recorded.
+- [ ] Confusion matrices with accuracy, precision, recall produced.
+- [ ] Permutation test: 10,000 flips, seed 0, one-sided p-value and effect size reported.
+- [ ] Token/cost analysis completed.
+- [ ] Five mandatory screenshots captured (Steps 4, 6, 9, 10, 11).
+- [ ] README updated with real results only; no fabricated data.
+
+## 9. Deliverables
+`PRD.md`, `README.md`, `CLAUDE.md`, agent definitions (`.claude/agents/`), texts, prompt versions A/B, run logs, result tables and graphs, screenshots, and a private GitHub repository `L09-AI-in-Healthcare`.
