@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Step 10 complete; Step 11 in progress (11A prepared, B not run); Step 12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 1–11 complete (Step 8 with incomplete coverage); Step 12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -76,7 +76,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
 - [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
 - [x] Step 10 — Human labels and confusion matrices 📸 — done on 10 samples (judge acc 1.00, cosine≥0.85 acc 0.70; labels not fully independent: AI suggestions were consulted)
-- [~] Step 11 — Version B and paired permutation test 📸 — **IN PROGRESS** (11A: Version B prompts, dry-run, `ab_test.py` prepared and validated; real Version B run and test pending)
+- [x] Step 11 — Version B and paired permutation test 📸 — done: B completed 15/20 (5 provider-blocked); 15 matched pairs; no statistically demonstrated improvement (judge p=0.43, cosine p=0.22)
 - [ ] Step 12 — Evaluation report, reflection and token cost audit
 
 📸 = mandatory screenshot checkpoint. Setup (PRD, README, CLAUDE.md, repo, embedding model) is complete; Step 1 is done.
@@ -484,9 +484,9 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 - *Healthcare implications of false positives:* a false positive means the system certifies a translation as faithful when its meaning changed. In medicine such changes (a dropped negation, a changed dose, value or name) can lead to wrong decisions without anyone noticing, so false positives are the costlier error, and a cosine threshold alone (2 FP here, precision 0.33) is not safe as a gate. A false negative merely sends a good translation to review.
 - *Limitations:* only 10 samples; 8 of 10 labels are "no", so accuracy is dominated by the negative class and the positive class has only 2 examples (precision/recall rest on 2 and 3 predictions); one sample moves a metric by 0.1–0.5. The sample mixes real translation errors with pipeline failures (non-translation outputs), a single labeler with AI influence, one threshold (0.85) and one run per text. No confidence intervals or tests; conclusions are exploratory.
 
-## 🧪 Step 11 — Version B and Paired Hypothesis Testing 📸 (IN PROGRESS — 11A: preparation only)
+## 🧪 Step 11 — Version B and Paired Hypothesis Testing 📸
 
-**Status.** Prepared and validated locally. **No Version B model call has been made**; `results/B.csv` and `results/ab.md` do not exist yet.
+**Status.** Done. 11A (preparation, dry-run, synthetic validation) is described first, then the real Version B run and the statistical test (11B).
 
 **Version A vs. Version B prompts** (only the translator prompt changes; [versions/B/](versions/B/)):
 
@@ -510,7 +510,59 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 
 **Missing data and integrity.** Primary comparison: technically completed matched pairs with measured scores in **both** versions, including genuine non-translation outputs (end-to-end). Sensitivity: only pairs structurally valid in both versions (needs `results/B-condition-status.csv`, from `tools/audit_status.py B` after the run). Excluded pairs are listed with reasons (missing in A / missing in B). Missing measurements are never imputed or scored zero. Completion rates (technical and structural) are reported separately from quality. Prompts, seeds and inputs are never changed to get around provider blocks; A's four blocked conditions (`t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`) therefore cannot be paired.
 
-**Expected limitation.** At most 16 pairs, and fewer if Version B is also blocked on the same or other conditions; non-independent pairs from four texts, one run each. Conclusions will be exploratory.
+**Expected limitation.** At most 16 pairs; non-independent pairs from four texts, one run each; conclusions are exploratory.
+
+### 11B — Real Version B run and results
+**Execution.** `uv run run_loop.py --version B --workers 1` (1 worker, 1.4 GB RAM free at start, one embedding-model load; subscription authentication only, no API key, no extra usage). Outputs: [runs/log-B.jsonl](runs/log-B.jsonl), [results/B.csv](results/B.csv), [results/B-condition-status.csv](results/B-condition-status.csv), [results/B-usage-summary.json](results/B-usage-summary.json), separate checkpoints in `runs/ckpt-B/`. Version A files were not modified (git diff clean). Validation ([tools/validate_run.py](tools/validate_run.py) `B`): unique ids, complete intermediate translations, valid metrics and judge JSON, usage and times recorded — all PASS. The structural audit (`tools/audit_status.py B`, same criteria as A) was extended to classify a loop that is refused *after* some successful hops (`t1-word40`: hop 1 succeeded, hop 2 refused) as provider-blocked; the Version A table is unchanged.
+
+**Coverage and cost, A vs. B** ([results/ab.md](results/ab.md)):
+
+| | Version A | Version B |
+|---|--:|--:|
+| Planned loops | 20 | 20 |
+| Technically completed | 16 (80%) | 15 (75%) |
+| Structurally valid translations (heuristic) | 11 | 15 |
+| Non-translation responses / mixed-language | 4 / 1 | 0 / 0 |
+| Provider-blocked conditions | 4 | 5 |
+| Tokens in / out (+cache write / read) | 132 / 40,984 (+81,323 / 12,976) | 120 / 58,157 (+80,507 / 11,018) |
+| CLI cost estimate (not billing) | $0.1512 | $0.1561 |
+| Summed call time | 383 s | 457 s |
+
+Blocked conditions: A — `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40` (refused at hop 1); B — the same four plus `t1-char40` (the provider safeguard `[bio]` refused it; `t1-char40` had completed in A). As in Step 8, prompts, inputs and seeds were not changed to get around the refusals. Completion is not translation quality: B's structural-validity rate among completed loops is 15/15 versus 11/16 for A, but this is an automated heuristic.
+
+**Statistical test** ([ab_test.py](ab_test.py), [results/ab.md](results/ab.md)). H0: B is not better than A; H1: B is better. One-sided paired permutation test, 10,000 sign flips, seed 0, α = 0.05, pairs matched by (text, noise, level) with identical original/noisy-input hashes. Effect size = mean difference / SD of differences. Excluded: `t1-char40` (missing in B) and the four conditions missing in both versions; nothing imputed.
+
+| Analysis | Metric | Pairs | Mean A | Mean B | Mean diff | p | Effect size |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Primary (all technically completed pairs) | judge_score | 15 | 2.3333 | 2.4667 | +0.1333 | 0.4332 | 0.102 |
+| Primary | cosine_sim | 15 | 0.7508 | 0.7913 | +0.0406 | 0.2192 | 0.228 |
+| Sensitivity (structurally valid in both) | judge_score | 10 | 2.7000 | 2.4000 | −0.3000 | 1.0000 | −0.621 |
+| Sensitivity | cosine_sim | 10 | 0.7999 | 0.7641 | −0.0358 | 0.9233 | −0.518 |
+
+**Conclusion (one sentence).** On 15 matched pairs, Version B showed no statistically demonstrated improvement over Version A on judge_score (p = 0.43) or cosine_sim (p = 0.22) at α = 0.05; this means improvement was not statistically demonstrated, not that B is worse.
+
+![A/B comparison](results/ab-comparison.png)
+
+**Screenshots** (real captures; "saved log" views are labeled as such):
+
+| Screenshot | What it shows |
+|---|---|
+| ![progress](screenshots/step11b-progress-log.png) | Version B execution progress (view of the saved raw log `results/evidence/step11b-run-first.txt`; the live run window could not be captured, see below) |
+| ![summary](screenshots/step11b-run-summary.png) | Final run summary from the saved log: RAM/worker, 15/20 complete, five refused conditions |
+| ![validation](screenshots/step11b-validation.png) | Live `validate_run.py B`: validation PASS and actual token usage |
+| ![audit](screenshots/step11b-coverage-audit.png) | Live structural/coverage audit of Version B |
+| ![ab test](screenshots/step11b-ab-test.png) | Live `ab_test.py`: A/B results table, p-values, effect sizes, conclusion |
+| ![ab graph](screenshots/step11b-ab-graph.png) | The A/B comparison graph in a viewer window |
+
+*Note on evidence:* the screenshot taken during the live run captured a Windows lock screen (the PC locked while the job ran) and was **deleted** as unrelated personal content; the raw tee log of the real run is kept and the screenshots above show it.
+
+**Interpretation.**
+- *Did B improve quality?* Descriptively, on the primary end-to-end comparison B's means are slightly higher (judge +0.13 on the 1–5 scale, cosine +0.04), but **not statistically demonstrated** (p = 0.43 and 0.22; small effect sizes 0.10 and 0.23).
+- *Did the metrics agree?* Yes in direction in both analyses (primary slightly up, sensitivity down); neither reached significance.
+- *Structural failures:* B had no non-translation or mixed-language outputs among its 15 completed loops, against 5 of 16 in A, so the improved prompt may reduce structural failures; this is descriptive, heuristic and rests on one run per condition. This reduction likely drives the primary difference: on the 10 pairs that are structurally valid in both versions B is descriptively *lower* (judge −0.30, cosine −0.036, p ≈ 1, which gives no evidence that B is better; it is not a test that B is worse).
+- *Missing pairs:* 5 of 20 conditions are excluded, all with 40% noise, so the comparison says nothing about heavy noise, and the exclusions are outcome-related (selection bias). `t1-char40` completed in A but not in B, so B's blocking is not identical to A's.
+- *Was the extra token use justified?* B used about 51% more output tokens per completed loop (3,877 vs 2,561), about 27% more call time per loop (30.5 s vs 23.9 s) and about 10% more estimated cost per loop (the Sonnet judge dominates cost), without a demonstrated quality gain; so on this evidence the extra consumption is not justified, with the caveat that the test has little power.
+- *Limitations:* 15 (10) pairs from only 4 source texts, each text reused across noise levels, so pairs are not independent and the sign-flip test assumes exchangeability that is only approximate; one run per condition and one judge; p-values are coarse (limited sign patterns); non-significance is not evidence of equivalence. No data or seeds were altered to seek significance.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
@@ -519,7 +571,7 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 | 6 | Semantic similarity self-test | ✅ Captured (see below) |
 | 9 | Noise sensitivity graph | ✅ Captured (see Step 9 section) |
 | 10 | Confusion matrices | ✅ Captured (see Step 10 section) |
-| 11 | Statistical A/B test | ⏳ Pending |
+| 11 | Statistical A/B test | ✅ Captured (see Step 11 section) |
 
 ### Step 4 — Context leakage experiment
 _Pending — screenshot to be added in `screenshots/`._
@@ -530,7 +582,7 @@ See [Step 9](#-step-9--noise-sensitivity-visualization-) (screenshots `step09-*.
 ### Step 10 — Confusion matrices
 See the Step 10 section (screenshots `step10-*.png`, graph `results/confusion.png`).
 ### Step 11 — Statistical A/B test
-_Pending._
+See the Step 11 section (screenshots `step11b-*.png`, graph `results/ab-comparison.png`, table `results/ab.md`).
 
 ## 📊 Results & Analysis
 - Results summary: _pending_

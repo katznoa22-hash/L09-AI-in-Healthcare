@@ -1,0 +1,151 @@
+{
+ "id": "t2-char20",
+ "cond": {
+  "id": "t2-char20",
+  "text": "t2",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "9804a99a74d89e9559124c3d63479be61cb04c74ca7ea5c264f4c968609822c8",
+ "original": "RIVERDALE, March 14, 2026 - Northbridge Memorial Hospital has introduced an artificial intelligence system designed to detect lung cancer at an early stage. During a six-month pilot, the software reviewed 8,500 chest scans and flagged 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have been found months later,\" said spokesperson Dr. Helen Marsh. The hospital plans to extend the program to all outpatient clinics by September, while radiologists will continue to review every flagged scan.",
+ "noisy": "RIVREDALE, Mardy 14, 2026 - Nktthbrie Memorial Hopsitap has onteofud an aetificail intelilgence ssye designed to detetc lng canver sr na aely tsage. Dring a six-mhth plit, the sifgware reviewed 8,500 chest scand adn laggde 212 wuipcous jdoules, 37 of which were latdr ocnfirmed as mailganr. \"Many of these tumors would orobably have been ound konrhs laetr,\" said slokespssron Dr. Urlen Marh. The uosptiwl plas to exfend te pogram to all iufoatieng clinicz by Spetmber, whiow eadiolgoists wll continue to rveiw veey fgaged can.",
+ "steps": {
+  "fr": {
+   "text": "RIVREDALE, 14 mars 2026 – L'hôpital commémoratif Nktthbrie a dévoilé un système d'intelligence artificielle conçu pour détecter précocement le cancer du poumon. Au cours d'un essai pilote de six mois, le logiciel a examiné 8 500 scanners thoraciques et signalé 212 nodules suspects, dont 37 ont ensuite été confirmés comme malins. « Bon nombre de ces tumeurs auraient probablement été découvertes beaucoup plus tard », a déclaré la porte-parole, le Dr Urlen Marh. L'établissement prévoit d'étendre le programme à toutes les cliniques affiliées d'ici septembre, et ses radiologues continueront d'examiner chaque examen signalé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1914,
+    "cache_creation_input_tokens": 1277,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0012125999999999999,
+   "seconds": 10.42,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1914,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1277,
+     "webSearchRequests": 0,
+     "costUSD": 0.0012125999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1642,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1277,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "RIVREDALE, 14 במרץ 2026 – בית החולים הזיכרון Nktthbrie חשף מערכת בינה מלאכותית שנועדה לאתר מוקדם סרטן ריאות. במהלך ניסוי פיילוט בן שישה חודשים, התוכנה בדקה 8,500 צילומי סריקה של בית החזה וסימנה 212 גושים חשודים, מתוכם 37 אושרו לאחר מכן כממאירים. \"רבים מהגידולים הללו כנראה היו מתגלים הרבה מאוחר יותר\", אמרה דוברת המוסד, ד\"ר אורלן מארה. המוסד מתכנן להרחיב את התוכנית לכל המרפאות המסונפות עד ספטמבר, והרדיולוגים שלו ימשיכו לבחון כל בדיקה שסומנה.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1016,
+    "cache_creation_input_tokens": 1304,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007689999999999999,
+   "seconds": 7.62,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1016,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1304,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007689999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 705,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1304,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "RIVREDALE, March 14, 2026: Memorial Nktthbrie Hospital has unveiled an artificial intelligence system designed to detect lung cancer early. During a six-month pilot program, the software reviewed 8,500 chest scan images and flagged 212 suspicious nodules, 37 of which were subsequently confirmed as malignant. \"Many of these tumors would probably have been discovered much later,\" said the institution's spokesperson, Dr. Orlan Mara. The institution plans to expand the program to all affiliated clinics by September, and its radiologists will continue to review every flagged scan.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 938,
+    "cache_creation_input_tokens": 1345,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007382,
+   "seconds": 6.46,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 938,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1345,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007382,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 737,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1345,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 2, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.8972072601318359, \"levenshtein_sim\": 0.7835051546391752, \"reason\": \"Core facts and numbers (8,500 scans, 212 nodules, 37 malignant, March 14, 2026, September) are preserved, but the city (RIVREDALE), hospital name (Memorial Nktthbrie instead of Northbridge Memorial) and spokesperson (Dr. Orlan Mara instead of Dr. Helen Marsh) are altered, 'outpatient clinics' became 'affiliated clinics', and 'much later' adds emphasis versus 'months later'.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 261,
+    "cache_creation_input_tokens": 1319,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0079687,
+   "seconds": 6.2,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 261,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1319,
+     "webSearchRequests": 0,
+     "costUSD": 0.0079687,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1319,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 2,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.8972072601318359,
+    "levenshtein_sim": 0.7835051546391752,
+    "reason": "Core facts and numbers (8,500 scans, 212 nodules, 37 malignant, March 14, 2026, September) are preserved, but the city (RIVREDALE), hospital name (Memorial Nktthbrie instead of Northbridge Memorial) and spokesperson (Dr. Orlan Mara instead of Dr. Helen Marsh) are altered, 'outpatient clinics' became 'affiliated clinics', and 'much later' adds emphasis versus 'months later'."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.7835051546391752,
+  "cosine_sim": 0.8972072601318359,
+  "cosine_dist": 0.10279273986816406
+ }
+}

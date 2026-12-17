@@ -1,0 +1,151 @@
+{
+ "id": "t1-char20",
+ "cond": {
+  "id": "t1-char20",
+  "text": "t1",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "46a142a3da1022812d2c54e2f917a54f3c4580e7bb3ff97d8eee8bd3553991d8",
+ "original": "Background: Early detection of diabetic retinopathy depends on timely image interpretation. Methods: In this retrospective study of 1,240 fundus photographs, we compared a convolutional neural network with five board-certified ophthalmologists. Results: The algorithm achieved 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.03). Performance declined markedly in images of poor quality, and confidence intervals overlapped for mild disease. Conclusion: AI-assisted screening may reduce missed diagnoses, but its uncertainty in ambiguous cases suggests that physician oversight remains essential before clinical deployment.",
+ "noisy": "Backgrund: Early dtectih ov dzbtci rrinolathy dependx on timely imaeg interpretation. Methds: Im tihs reoslcetiv sthdy of 1,240 dudnya potogrphs, we compzer a covnolutjoanl neural entwrk iwth five board-cetifod oohthwmlologistx. Results: The algorirhm caiheevd 94.1% srnsfiivty and 89.7% speciicity, whereas physicians dached 90.3% a 92.5%, rdxpectively (l = 0.03). Performance delcned msrkedpy in mgaes lf poor qaulitu, snd clifednce inrvals oevrlaped for mild diseasr. Condlskon: AI-assisted scedening mya reudcr mjsrd dianosse, ut its unceetaintu in ambiguouw caes zuggests that physician orsight emais essetial befroe clinical ddpoyoment.",
+ "steps": {
+  "fr": {
+   "text": "**Contexte :** La détection précoce de la rétinopathie diabétique dépend d'une interprétation rapide des images.\n\n**Méthodes :** Dans cette étude rétrospective portant sur 1 240 photographies de patients diabétiques, nous avons comparé un réseau de neurones convolutif à cinq ophtalmologistes certifiés par un conseil.\n\n**Résultats :** L'algorithme a atteint une sensibilité de 94,1 % et une spécificité de 89,7 %, tandis que les médecins ont obtenu respectivement 90,3 % et 92,5 % (p = 0,03). Les performances ont nettement diminué pour les images de mauvaise qualité, et les intervalles de confiance se sont chevauchés pour les formes légères de la maladie.\n\n**Conclusion :** Le dépistage assisté par IA peut réduire les diagnostics manqués, mais son incertitude dans les cas ambigus indique que la supervision médicale reste essentielle avant tout déploiement clinique.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1469,
+    "cache_creation_input_tokens": 1348,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010043,
+   "seconds": 8.44,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1469,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1348,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010043,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1122,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1348,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "**הקשר:** האבחון המוקדם של רטינופתיה סוכרתית תלוי בפרשנות מהירה של התמונות.\n\n**שיטות:** במחקר רטרוספקטיבי זה, שכלל 1,240 צילומים של מטופלים סוכרתיים, השווינו רשת עצבים קונבולוציונית לחמישה רופאי עיניים שהוסמכו על ידי מועצה מקצועית.\n\n**תוצאות:** האלגוריתם הגיע לרגישות של 94.1% ולספציפיות של 89.7%, בעוד שהרופאים השיגו בהתאמה 90.3% ו-92.5% (p = 0.03). הביצועים ירדו באופן ניכר בתמונות באיכות ירודה, וטווחי הסמך חפפו במקרים של צורות קלות של המחלה.\n\n**מסקנה:** סקר בסיוע בינה מלאכותית עשוי להפחית אבחונים שהוחמצו, אך אי הוודאות שלו במקרים מעורפלים מלמדת שהפיקוח הרפואי נותר חיוני לפני כל יישום קליני.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1195,
+    "cache_creation_input_tokens": 1380,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008737,
+   "seconds": 8.77,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1195,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1380,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008737,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 788,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1380,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Background:** Early diagnosis of diabetic retinopathy depends on rapid interpretation of images.\n\n**Methods:** In this retrospective study of 1,240 images from diabetic patients, we compared a convolutional neural network with five ophthalmologists certified by a professional board.\n\n**Results:** The algorithm achieved a sensitivity of 94.1% and a specificity of 89.7%, while the physicians achieved 90.3% and 92.5%, respectively (p = 0.03). Performance declined markedly on poor-quality images, and confidence intervals overlapped in cases of mild forms of the disease.\n\n**Conclusion:** AI-assisted screening may reduce missed diagnoses, but its uncertainty in ambiguous cases shows that medical oversight remains essential before any clinical implementation.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 583,
+    "cache_creation_input_tokens": 1441,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0005799,
+   "seconds": 5.34,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 583,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1441,
+     "webSearchRequests": 0,
+     "costUSD": 0.0005799,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 315,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1441,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 4, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.9520378112792969, \"levenshtein_sim\": 0.7198952879581152, \"reason\": \"All numbers, comparisons and hedging are preserved, but 'from diabetic patients' is a minor added detail and 'fundus photographs' became 'images', with other small wording shifts ('medical oversight', 'any clinical implementation') that do not materially change the meaning.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 185,
+    "cache_creation_input_tokens": 1425,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007632700000000001,
+   "seconds": 6.85,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 185,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1425,
+     "webSearchRequests": 0,
+     "costUSD": 0.007632700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1425,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 4,
+    "meaning_preserved": true,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.9520378112792969,
+    "levenshtein_sim": 0.7198952879581152,
+    "reason": "All numbers, comparisons and hedging are preserved, but 'from diabetic patients' is a minor added detail and 'fundus photographs' became 'images', with other small wording shifts ('medical oversight', 'any clinical implementation') that do not materially change the meaning."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.7198952879581152,
+  "cosine_sim": 0.9520378112792969,
+  "cosine_dist": 0.047962188720703125
+ }
+}

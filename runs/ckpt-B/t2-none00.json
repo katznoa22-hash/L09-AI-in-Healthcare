@@ -1,0 +1,151 @@
+{
+ "id": "t2-none00",
+ "cond": {
+  "id": "t2-none00",
+  "text": "t2",
+  "noise": "none",
+  "level": 0.0
+ },
+ "fingerprint": "0d6a35d0c0cdd3f82ec8e565f37f529a8a7bfb2455dfe7c1cef88b79f29b0971",
+ "original": "RIVERDALE, March 14, 2026 - Northbridge Memorial Hospital has introduced an artificial intelligence system designed to detect lung cancer at an early stage. During a six-month pilot, the software reviewed 8,500 chest scans and flagged 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have been found months later,\" said spokesperson Dr. Helen Marsh. The hospital plans to extend the program to all outpatient clinics by September, while radiologists will continue to review every flagged scan.",
+ "noisy": "RIVERDALE, March 14, 2026 - Northbridge Memorial Hospital has introduced an artificial intelligence system designed to detect lung cancer at an early stage. During a six-month pilot, the software reviewed 8,500 chest scans and flagged 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have been found months later,\" said spokesperson Dr. Helen Marsh. The hospital plans to extend the program to all outpatient clinics by September, while radiologists will continue to review every flagged scan.",
+ "steps": {
+  "fr": {
+   "text": "RIVERDALE, le 14 mars 2026 – L'hôpital Northbridge Memorial a mis en place un système d'intelligence artificielle conçu pour détecter le cancer du poumon à un stade précoce. Pendant un projet pilote de six mois, le logiciel a examiné 8 500 scanners thoraciques et signalé 212 nodules suspects, dont 37 ont été confirmés par la suite comme étant malins. « Beaucoup de ces tumeurs auraient probablement été découvertes des mois plus tard », a déclaré la porte-parole, le Dr Helen Marsh. L'hôpital prévoit d'étendre le programme à toutes les cliniques ambulatoires d'ici septembre, tandis que les radiologues continueront d'examiner chaque scanner signalé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 895,
+    "cache_creation_input_tokens": 1224,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006925,
+   "seconds": 6.17,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 895,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1224,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006925,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 618,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1224,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "ריברדייל, 14 במרץ 2026 – בית החולים Northbridge Memorial הטמיע מערכת בינה מלאכותית שנועדה לזהות סרטן ריאות בשלב מוקדם. במהלך פרויקט פיילוט בן שישה חודשים, התוכנה בדקה 8,500 סריקות חזה וסימנה 212 נודולים חשודים, מתוכם 37 אושרו לאחר מכן כממאירים. \"רבים מהגידולים הללו כנראה היו מתגלים חודשים לאחר מכן\", אמרה דוברת בית החולים, ד\"ר הלן מארש. בית החולים מתכנן להרחיב את התוכנית לכל המרפאות האמבולטוריות עד ספטמבר, ובמקביל הרדיולוגים ימשיכו לבדוק כל סריקה שסומנה.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1031,
+    "cache_creation_input_tokens": 1310,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007777000000000001,
+   "seconds": 7.77,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1031,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1310,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007777000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 719,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1310,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Riverdale, March 14, 2026 – Northbridge Memorial Hospital has implemented an artificial intelligence system designed to detect early-stage lung cancer. During a six-month pilot project, the software scanned 8,500 chest scans and flagged 212 suspicious nodules, of which 37 were later confirmed as malignant. \"Many of these tumors would probably have been detected months later,\" said hospital spokeswoman Dr. Helen Marsh. The hospital plans to expand the program to all outpatient clinics by September, while radiologists will continue to review every scan that was flagged.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 516,
+    "cache_creation_input_tokens": 1342,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0005266,
+   "seconds": 4.77,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 516,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1342,
+     "webSearchRequests": 0,
+     "costUSD": 0.0005266,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 321,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1342,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 5, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.9889928102493286, \"levenshtein_sim\": 0.8240418118466899, \"reason\": \"All names, dates, numbers (8,500 scans, 212 nodules, 37 malignant, six months, September) and the radiologist review condition are preserved, with only minor wording changes such as 'introduced' to 'implemented', 'reviewed' to 'scanned', and 'spokeswoman'.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 195,
+    "cache_creation_input_tokens": 1311,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0072767000000000005,
+   "seconds": 8.74,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 195,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1311,
+     "webSearchRequests": 0,
+     "costUSD": 0.0072767000000000005,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1311,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 5,
+    "meaning_preserved": true,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": false,
+    "cosine_sim": 0.9889928102493286,
+    "levenshtein_sim": 0.8240418118466899,
+    "reason": "All names, dates, numbers (8,500 scans, 212 nodules, 37 malignant, six months, September) and the radiologist review condition are preserved, with only minor wording changes such as 'introduced' to 'implemented', 'reviewed' to 'scanned', and 'spokeswoman'."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.8240418118466899,
+  "cosine_sim": 0.9889928102493286,
+  "cosine_dist": 0.011007189750671387
+ }
+}

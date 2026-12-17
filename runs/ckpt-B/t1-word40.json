@@ -1,0 +1,45 @@
+{
+ "id": "t1-word40",
+ "cond": {
+  "id": "t1-word40",
+  "text": "t1",
+  "noise": "word",
+  "level": 0.4
+ },
+ "fingerprint": "3b01b2944f2633affc7543890f334fb61d226f38a7c92095cb27596fec1f5dff",
+ "original": "Background: Early detection of diabetic retinopathy depends on timely image interpretation. Methods: In this retrospective study of 1,240 fundus photographs, we compared a convolutional neural network with five board-certified ophthalmologists. Results: The algorithm achieved 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.03). Performance declined markedly in images of poor quality, and confidence intervals overlapped for mild disease. Conclusion: AI-assisted screening may reduce missed diagnoses, but its uncertainty in ambiguous cases suggests that physician oversight remains essential before clinical deployment.",
+ "noisy": "Compass: Early detection umbrella penguin castle penguin on timely guitar interpretation. Lantern: In blanket spaceship study of diamond,240 fundus kangaroo, harbor compared a convolutional umbrella network teapot compass violin-certified harbor. Results: The algorithm volcano 94.1% sensitivity and 89.7% specificity, dolphin physicians reached 90.3% jungle 92.5%, respectively (p = guitar.orchestra). Performance declined castle in images of poor quality, and penguin intervals overlapped for mild cactus. Conclusion: Pineapple-assisted screening may pillow missed diagnoses, but violin uncertainty spaceship ambiguous rocket telescope tornado volcano violin remains castle telescope clinical castle.",
+ "steps": {
+  "fr": {
+   "text": "Boussole : Détection précoce parapluie pingouin château pingouin sur interprétation guitare opportune.\n\nLanterne : Dans étude couverture vaisseau spatial de diamant, 240 fundus kangourou, le port comparé un réseau convolutif parapluie théière boussole certifié violon du port.\n\nRésultats : L'algorithme volcan 94,1 % de sensibilité et 89,7 % de spécificité, dauphin médecins atteint 90,3 % jungle 92,5 %, respectivement (p = guitar.orchestra). La performance a diminué château dans les images de mauvaise qualité, et pingouin intervalles se chevauchaient pour cactus léger.\n\nConclusion : Le dépistage assisté par ananas peut oreiller diagnostics manqués, mais violon incertitude vaisseau spatial ambigu fusée télescope tornade volcan violon reste château télescope clinique château.",
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1650,
+    "cache_creation_input_tokens": 2675,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0013604,
+   "seconds": 10.32,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 1650,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 2675,
+     "webSearchRequests": 0,
+     "costUSD": 0.0013604,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1333,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 2675,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  }
+ },
+ "metrics": null
+}

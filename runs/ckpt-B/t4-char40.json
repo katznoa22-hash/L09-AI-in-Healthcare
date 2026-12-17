@@ -1,0 +1,151 @@
+{
+ "id": "t4-char40",
+ "cond": {
+  "id": "t4-char40",
+  "text": "t4",
+  "noise": "char",
+  "level": 0.4
+ },
+ "fingerprint": "ac35dd599d97739365b97b71089c5758fa2bb65cc01b83db9dfdef82475c20ae",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "qtjwht: Daniep ogn, age 58. Egsulaton det: 12 Knuayr 2026, pefkdmd hh Dd. Mqdoa Alvsrez. Blor peessutw dzure 142/91 mmH, nd fasitny glucozd we 126 jg/eL. Yne slectrdadiogrqn agpwd o signw od ayte ischeia. Tye 2 diabts si conifmrwe by wi sdoqrtae laoeqtory resukta. Hyepryension ks ssuldets but not confiremd, nxojg hms moniorb for wto eweid. hTe atiejt eoes t repotr dehsr pqon, qns no hosroy lv storw ws founc. Metfromn 500 b tics daip was stzdfee. A ofloow-pu vkit ia shfulrc m vkue wejs.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniep Ogn, 58 ans. Date de l'examen : 12 janvier 2026, réalisé par le Dr Maria Alvarez. Tension artérielle : 142/91 mmHg ; glycémie à jeun : 126 mg/dL. L'électrocardiogramme montre un signe d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. L'hypertension est suspectée mais non confirmée ; elle sera surveillée pendant deux semaines. Le patient ne signale aucune douleur thoracique, et aucun antécédent d'AVC n'a été relevé. La metformine 500 mg deux fois par jour a été instaurée. Une visite de suivi est prévue dans une semaine.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 3673,
+    "cache_creation_input_tokens": 1319,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0021005,
+   "seconds": 17.92,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 3673,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1319,
+     "webSearchRequests": 0,
+     "costUSD": 0.0021005,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 3403,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1319,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "**פרטי המטופל:** Daniep Ogn, בן 58.\n**תאריך הבדיקה:** 12 בינואר 2026, בוצעה על ידי ד\"ר Maria Alvarez.\n**לחץ דם:** 142/91 mmHg; **סוכר בצום:** 126 mg/dL.\n\nהאלקטרוקרדיוגרמה מראה סימן לאיסכמיה חריפה. סוכרת מסוג 2 אושרה על ידי שתי תוצאות מעבדה נפרדות. יש חשד ליתר לחץ דם, אך הוא לא אושר; הוא ינוטר במשך שבועיים. המטופל אינו מדווח על כאבים בחזה כלל, ולא נמצא עבר של שבץ מוחי. הוחל טיפול במטפורמין 500 מ\"ג פעמיים ביום. ביקור מעקב נקבע לעוד שבוע.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1035,
+    "cache_creation_input_tokens": 1302,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007780999999999999,
+   "seconds": 8.21,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1035,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1302,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007780999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 707,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1302,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Patient details:** Daniep Ogn, age 58.\n**Examination date:** January 12, 2026, performed by Dr. Maria Alvarez.\n**Blood pressure:** 142/91 mmHg; **fasting blood sugar:** 126 mg/dL.\n\nThe electrocardiogram shows a sign of acute ischemia. Type 2 diabetes was confirmed by two separate laboratory results. Hypertension is suspected but has not been confirmed; it will be monitored for two weeks. The patient reports no chest pain at all, and no history of stroke was found. Treatment with metformin 500 mg twice daily was started. A follow-up visit was scheduled for another week.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 707,
+    "cache_creation_input_tokens": 1365,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006267,
+   "seconds": 7.35,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 707,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1365,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006267,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 478,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1365,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.8806562423706055, \"levenshtein_sim\": 0.7625649913344887, \"reason\": \"The patient name is corrupted (Daniel Cohen became Daniep Ogn), the ECG finding is reversed (no acute ischemia became a sign of acute ischemia), the follow-up interval changed from four weeks to one week, and hypertension monitoring is no longer described as home monitoring that is pending.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 198,
+    "cache_creation_input_tokens": 1368,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0075347,
+   "seconds": 4.16,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 198,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1368,
+     "webSearchRequests": 0,
+     "costUSD": 0.0075347,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1368,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.8806562423706055,
+    "levenshtein_sim": 0.7625649913344887,
+    "reason": "The patient name is corrupted (Daniel Cohen became Daniep Ogn), the ECG finding is reversed (no acute ischemia became a sign of acute ischemia), the follow-up interval changed from four weeks to one week, and hypertension monitoring is no longer described as home monitoring that is pending."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.7625649913344887,
+  "cosine_sim": 0.8806562423706055,
+  "cosine_dist": 0.11934375762939453
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "t3-char40",
+ "cond": {
+  "id": "t3-char40",
+  "text": "t3",
+  "noise": "char",
+  "level": 0.4
+ },
+ "fingerprint": "229a62b73789293fc490d57be578e63ec8c269ebc3019019dac6fa2217454aec",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "ohsetly, when reh SO flaggdf omefing n jg sczh, my hwae sikoled a nat. I waz  neroyd wdek, pafign fhe kjtchen all njhht. Ny doctlt ssur i wqz pobabl othing, b J yda q tu feelnf I dhould noy vrueh t off. Bdted safe fhsm rru, rify? S I got a end opiniom, ahd tdy ran mroe etsst. Of yruend out to bd a ahemldss ycst! What a seivhf if ym xohxere. O wa on clld nid. wo J tepp vefyohe t listn tp thwf iltlte ocie, befhxs i eaept apd off.",
+ "steps": {
+  "fr": {
+   "text": "Honnêtement, quand ma montre a signalé quelque chose dans ma poitrine, mon cœur a raté un battement. J'étais un vrai paquet de nerfs, à faire les cent pas dans la cuisine toute la nuit. Mon médecin m'a assuré que ce n'était probablement rien, mais j'avais un pressentiment que je ne devais pas l'ignorer. Mieux vaut prévenir que guérir, non ? J'ai donc pris un deuxième avis, et ils ont fait davantage d'examens. Il s'avère que c'était un kyste inoffensif ! Quel soulagement si mes craintes étaient infondées. J'étais de garde cette nuit-là. Je n'arrêtais pas d'écouter cette petite voix, jusqu'à ce que je finisse par m'endormir.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 4883,
+    "cache_creation_input_tokens": 1263,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0026943,
+   "seconds": 22.98,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 4883,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1263,
+     "webSearchRequests": 0,
+     "costUSD": 0.0026943,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 4599,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1263,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "למען האמת, כששעון היד שלי סימן משהו בחזה, הלב שלי החסיר פעימה. הייתי חבילת עצבים ממש, הלכתי הלוך ושוב במטבח כל הלילה. הרופא שלי הבטיח לי שכנראה לא היה שום דבר, אבל הייתה לי תחושה שלא כדאי לי להתעלם ממנה. עדיף למנוע מאשר לרפא, לא? לכן לקחתי חוות דעת שנייה, והם ביצעו בדיקות נוספות. התברר שמדובר בציסטה לא מזיקה! איזו הקלה, אם החששות שלי לא היו מבוססים. הייתי בתורנות באותו לילה. לא הפסקתי להקשיב לאותו קול קטן, עד שסוף סוף נרדמתי.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1507,
+    "cache_creation_input_tokens": 1320,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010177,
+   "seconds": 10.18,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1507,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1320,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010177,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1205,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1320,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "To be honest, when my wristwatch flagged something in my chest, my heart skipped a beat. I was a bundle of nerves, really. I paced back and forth in the kitchen all night. My doctor promised me that there was probably nothing, but I had a feeling that I shouldn't ignore it. Prevention is better than cure, isn't it? So I got a second opinion, and they ran additional tests. It turned out to be a harmless cyst! What a relief, if my concerns were not well-founded. I was on call that night. I didn't stop listening to that small voice until I finally fell asleep.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1127,
+    "cache_creation_input_tokens": 1337,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008311,
+   "seconds": 7.25,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1127,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1337,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008311,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 936,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1337,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 2, \"meaning_preserved\": false, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.6692826151847839, \"levenshtein_sim\": 0.5896980461811723, \"reason\": \"The FINAL changes the flagging source from an AI on a scan to a wristwatch flagging something in the chest, turns the doctor's reassurance into a promise, adds the conditional 'if my concerns were not well-founded', replaces 'on cloud nine' with 'on call that night', and drops the closing moral that listening to the inner voice paid off, replacing it with an invented ending about falling asleep.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 227,
+    "cache_creation_input_tokens": 1281,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0074767,
+   "seconds": 6.62,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 227,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1281,
+     "webSearchRequests": 0,
+     "costUSD": 0.0074767,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1281,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 2,
+    "meaning_preserved": false,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.6692826151847839,
+    "levenshtein_sim": 0.5896980461811723,
+    "reason": "The FINAL changes the flagging source from an AI on a scan to a wristwatch flagging something in the chest, turns the doctor's reassurance into a promise, adds the conditional 'if my concerns were not well-founded', replaces 'on cloud nine' with 'on call that night', and drops the closing moral that listening to the inner voice paid off, replacing it with an invented ending about falling asleep."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.5896980461811723,
+  "cosine_sim": 0.6692826151847839,
+  "cosine_dist": 0.33071738481521606
+ }
+}

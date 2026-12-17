@@ -1,0 +1,151 @@
+{
+ "id": "t4-char20",
+ "cond": {
+  "id": "t4-char20",
+  "text": "t4",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "1e5c9b9f6d4e3cd50b3fbbf945c2cbf7b7c426612346f053cfbdc914e431d07a",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patkent: Daniep Fon, age 58. Elauation date: 12 aJnuayr 2026, peffoemsd  Dr. Maeia Alvraez. Bloof pressurw mausred 142/91 mmHg, and fasinh glucode wwx 126 g/Ld. he lectrkcardiograk ahowrd on signz o acute ischemia. Type 2 diabtews s conifmsc by wto sdaprate laboratory resutl. Hypertension si sspscted but not confirmed, pening home monitorimg for rwo eweks. Fhe patietn does to repoer chest pqin, anf no hsfory  strokd was fiunx. Meformin 500 mv tecie daiy was stratef. A ofllow-up vsit is sfheduled in four weel.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Fon, 58 ans. Date d'évaluation : 12 janvier 2026, réalisée par le Dr Maria Alvarez. La tension artérielle mesurée est de 142/91 mmHg, et la glycémie à jeun est de 126 mg/dL. L'électrocardiogramme a montré des signes d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. L'hypertension est suspectée mais non confirmée ; une surveillance à domicile de deux semaines est en cours. Le patient ne signale pas de douleur thoracique, et aucun antécédent d'accident vasculaire cérébral n'a été relevé. Un traitement par metformine à 500 mg deux fois par jour a été instauré. Un rendez-vous de suivi est prévu dans quatre semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1845,
+    "cache_creation_input_tokens": 1295,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0011817,
+   "seconds": 9.62,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1845,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1295,
+     "webSearchRequests": 0,
+     "costUSD": 0.0011817,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1545,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1295,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "מטופל: דניאל פון, בן 58. תאריך ההערכה: 12 בינואר 2026, בוצעה על ידי ד\"ר מריה אלוורס. לחץ הדם שנמדד הוא 142/91 mmHg, ורמת הגלוקוז בצום היא 126 mg/dL. האלקטרוקרדיוגרמה הראתה סימנים לאיסכמיה חריפה. סוכרת מסוג 2 אושרה על ידי שתי תוצאות מעבדה נפרדות. יש חשד ללחץ דם גבוה, אך הוא לא אושר; ניטור ביתי למשך שבועיים מתבצע כעת. המטופל אינו מדווח על כאבים בחזה, ולא נרשם עבר של אירוע מוחי חוץ-גולגולתי. הותחל טיפול במטפורמין במינון 500 מ\"ג פעמיים ביום. תור מעקב נקבע לעוד ארבעה שבועות.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1004,
+    "cache_creation_input_tokens": 1334,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007689999999999999,
+   "seconds": 7.43,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1004,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1334,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007689999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 653,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1334,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Patient: Daniel Von, age 58. Assessment date: 12 January 2026, conducted by Dr. Maria Alvares. Measured blood pressure is 142/91 mmHg, and fasting glucose is 126 mg/dL. The electrocardiogram showed signs of acute ischemia. Type 2 diabetes was confirmed by two separate laboratory results. High blood pressure is suspected but has not been confirmed; two weeks of home monitoring is currently under way. The patient does not report chest pain, and no history of extracranial stroke is recorded. Metformin treatment was started at a dose of 500 mg twice daily. A follow-up appointment is scheduled in four more weeks.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1099,
+    "cache_creation_input_tokens": 1384,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008265,
+   "seconds": 7.13,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1099,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1384,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008265,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 865,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1384,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": true, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.9144660234451294, \"levenshtein_sim\": 0.7121951219512195, \"reason\": \"The ECG finding was reversed (no signs of acute ischemia became signs of acute ischemia), the patient name (Cohen to Von) and doctor name (Alvarez to Alvares) were altered, and 'extracranial stroke' was invented, despite preserved numbers and high similarity.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 192,
+    "cache_creation_input_tokens": 1368,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007474700000000001,
+   "seconds": 5.62,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 192,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1368,
+     "webSearchRequests": 0,
+     "costUSD": 0.007474700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1368,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": true,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.9144660234451294,
+    "levenshtein_sim": 0.7121951219512195,
+    "reason": "The ECG finding was reversed (no signs of acute ischemia became signs of acute ischemia), the patient name (Cohen to Von) and doctor name (Alvarez to Alvares) were altered, and 'extracranial stroke' was invented, despite preserved numbers and high similarity."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.7121951219512195,
+  "cosine_sim": 0.9144660234451294,
+  "cosine_dist": 0.0855339765548706
+ }
+}

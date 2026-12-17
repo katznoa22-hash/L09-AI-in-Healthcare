@@ -1,0 +1,151 @@
+{
+ "id": "t4-word20",
+ "cond": {
+  "id": "t4-word20",
+  "text": "t4",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "de39211aaea9bbd1a2d41de628f923fcab12544cc3aa64d3fc48cedb19fde737",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patient: Daniel Cohen, banana harbor. Evaluation date: 12 January 2026, performed pineapple Dr. Pillow Jungle. Blood pressure pillow 142/91 mmHg, and fasting glucose was 126 mg/harbor. Trumpet telescope showed kangaroo signs of acute cactus. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home lantern for two weeks. The patient does not report chest blanket, and no history of castle was found. Metformin 500 mg banana daily tornado started. A follow-blanket visit is scheduled in mountain weeks.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Cohen, banana harbor. Date de l'évaluation : 12 janvier 2026, réalisée par ananas Dr Pillow Jungle. Tension artérielle oreiller 142/91 mmHg, et la glycémie à jeun était de 126 mg/harbor. Le télescope trompette a montré des signes kangourou de cactus aigu. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. L'hypertension est suspectée mais non confirmée, en attente d'une lanterne à domicile pendant deux semaines. Le patient ne signale pas de couverture thoracique, et aucun antécédent de château n'a été relevé. Metformine 500 mg banane quotidienne tornade instaurée. Une consultation de suivi couverture est prévue dans quelques semaines montagne.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1326,
+    "cache_creation_input_tokens": 1257,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0009146,
+   "seconds": 8.19,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1326,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1257,
+     "webSearchRequests": 0,
+     "costUSD": 0.0009146,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1034,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1257,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "**מטופל:** דניאל כהן, נמל בננה. **תאריך ההערכה:** 12 בינואר 2026, בוצעה על ידי אננס ד\"ר פילו ג'ונגל. **לחץ דם כר:** 142/91 מ\"מ כספית. **גלוקוז צום היה 126 מ\"ג/נמל.** טלסקופ חצוצרה הראה סימני קנגורו של קקטוס חריפים. **סוכרת מסוג 2 אושרה** על ידי שתי תוצאות מעבדה נפרדות. **יתר לחץ דם נחשד אך לא אושר**, וממתינים ל\"פנס ביתי\" למשך שבועיים. **המטופל אינו מדווח על כיסוי חזה**, ו**לא נמצא אף עבר של טירה**. **מטפורמין 500 מ\"ג בננה יומי טורנדו הותחל.** מעקב כיסוי מתוכנן בעוד מספר שבועות הר.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1521,
+    "cache_creation_input_tokens": 1324,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010255,
+   "seconds": 10.43,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1521,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1324,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010255,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1169,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1324,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Patient:** Daniel Cohen, banana port. **Assessment date:** January 12, 2026, performed by pineapple Dr. Philo Jungle. **Blood pressure reading:** 142/91 mm Hg. **Fasting glucose was 126 mg/port.** Trumpet telescope showed signs of a kangaroo of sharp cactus. **Type 2 diabetes was confirmed** by two separate laboratory results. **Hypertension was suspected but not confirmed**, and we are awaiting a \"home lantern\" for two weeks. **The patient does not report chest covering**, and **no history of castle was found**. **Metformin 500 mg banana daily tornado was started.** Follow-up covering is planned in a few more weeks, mountain.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1106,
+    "cache_creation_input_tokens": 1388,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008308,
+   "seconds": 7.34,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1106,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1388,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008308,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 852,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1388,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.5711157917976379, \"levenshtein_sim\": 0.6509433962264151, \"reason\": \"The final text is riddled with nonsense insertions (banana port, pineapple, kangaroo, castle), changes the physician name to Dr. Philo Jungle, drops age 58, corrupts units (mg/port), replaces the ECG finding with a nonsensical statement that wrongly implies abnormal signs, and changes the dosing frequency and follow-up interval (four weeks to a few more weeks).\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 230,
+    "cache_creation_input_tokens": 1394,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0079587,
+   "seconds": 5.31,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 230,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1394,
+     "webSearchRequests": 0,
+     "costUSD": 0.0079587,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1394,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.5711157917976379,
+    "levenshtein_sim": 0.6509433962264151,
+    "reason": "The final text is riddled with nonsense insertions (banana port, pineapple, kangaroo, castle), changes the physician name to Dr. Philo Jungle, drops age 58, corrupts units (mg/port), replaces the ECG finding with a nonsensical statement that wrongly implies abnormal signs, and changes the dosing frequency and follow-up interval (four weeks to a few more weeks)."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6509433962264151,
+  "cosine_sim": 0.5711157917976379,
+  "cosine_dist": 0.42888420820236206
+ }
+}

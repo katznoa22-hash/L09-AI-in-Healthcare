@@ -1,0 +1,17 @@
+A/B paired permutation test: 15 matched pairs
+10,000 sign flips, seed 0, one-sided (H1: B > A), alpha 0.05
+Excluded pairs: t1-char40, t1-word40, t2-char40, t2-word40, t3-word40
+
+[primary]  all technically completed pairs
+  metric       pairs   mean A   mean B     diff        p   effect
+  judge_score     15   2.3333   2.4667   0.1333   0.4332    0.102
+  cosine_sim      15   0.7508   0.7913   0.0406   0.2192    0.228
+
+[sensitivity]  structurally valid in both versions
+  metric       pairs   mean A   mean B     diff        p   effect
+  judge_score     10   2.7000   2.4000  -0.3000   1.0000   -0.621
+  cosine_sim      10   0.7999   0.7641  -0.0358   0.9233   -0.518
+
+Conclusion (primary, 15 matched pairs): Version B showed no statistically demonstrated improvement on judge_score (p = 0.4332) and no statistically demonstrated improvement on cosine_sim (p = 0.2192) at alpha = 0.05; a non-significant result means improvement was not statistically demonstrated, not that B is worse.
+
+Files: results/ab.md, results/ab-comparison.png

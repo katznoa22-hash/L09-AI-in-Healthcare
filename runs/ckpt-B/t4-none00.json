@@ -1,0 +1,151 @@
+{
+ "id": "t4-none00",
+ "cond": {
+  "id": "t4-none00",
+  "text": "t4",
+  "noise": "none",
+  "level": 0.0
+ },
+ "fingerprint": "0937e4418a79a8a85c1f638d5f3fb901238f18d2505f84f6dd427579032c209a",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "steps": {
+  "fr": {
+   "text": "Patient : Daniel Cohen, 58 ans. Date de l'évaluation : 12 janvier 2026, réalisée par le Dr Maria Alvarez. La tension artérielle mesurée était de 142/91 mmHg, et la glycémie à jeun était de 126 mg/dL. L'électrocardiogramme ne montrait aucun signe d'ischémie aiguë. Le diabète de type 2 est confirmé par deux résultats de laboratoire distincts. L'hypertension est suspectée mais non confirmée, dans l'attente d'une surveillance à domicile de deux semaines. Le patient ne signale aucune douleur thoracique, et aucun antécédent d'AVC n'a été retrouvé. Metformine 500 mg deux fois par jour a été instaurée. Une visite de suivi est prévue dans quatre semaines.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 294,
+    "cache_creation_input_tokens": 1244,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.00039600000000000003,
+   "seconds": 4.2,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 294,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1244,
+     "webSearchRequests": 0,
+     "costUSD": 0.00039600000000000003,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1244,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "דניאל כהן, בן 58. תאריך ההערכה: 12 בינואר 2026, בוצעה על ידי ד\"ר מריה אלווארס. לחץ הדם שנמדד היה 142/91 mmHg, וסוכר הדם בצום היה 126 mg/dL. האלקטרוקרדיוגרמה לא הראתה שום סימן לאיסכמיה חריפה. סוכרת מסוג 2 מאושרת על ידי שתי תוצאות מעבדה נפרדות. יש חשד ליתר לחץ דם, אך היא לא אושרה, בהמתנה לניטור ביתי של שבועיים. המטופל אינו מדווח על כאבים בחזה, ולא נמצאה היסטוריה של שבץ מוחי. מטפורמין 500 מ\"ג פעמיים ביום הותחל. ביקור מעקב מתוכנן בעוד ארבעה שבועות.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 332,
+    "cache_creation_input_tokens": 1329,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.000432,
+   "seconds": 5.41,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 332,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1329,
+     "webSearchRequests": 0,
+     "costUSD": 0.000432,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1329,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Daniel Cohen, age 58. Assessment date: 12 January 2026, performed by Dr. Maria Alvarez. The measured blood pressure was 142/91 mmHg, and fasting blood glucose was 126 mg/dL. The electrocardiogram showed no sign of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but has not been confirmed, pending two weeks of home monitoring. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was initiated. A follow-up visit is planned in four weeks.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 591,
+    "cache_creation_input_tokens": 1364,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0005685,
+   "seconds": 4.98,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 591,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1364,
+     "webSearchRequests": 0,
+     "costUSD": 0.0005685,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 377,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1364,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 5, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.9749294519424438, \"levenshtein_sim\": 0.8327272727272728, \"reason\": \"All names, dates, values, negations, and hedging (hypertension suspected but not confirmed) are preserved, with only minor synonym changes such as 'Evaluation' to 'Assessment' and 'started' to 'initiated'; the 'Patient:' label was dropped without any loss of meaning.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_creation_input_tokens": 1350,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007422700000000001,
+   "seconds": 4.52,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 194,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1350,
+     "webSearchRequests": 0,
+     "costUSD": 0.007422700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1350,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 5,
+    "meaning_preserved": true,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": false,
+    "cosine_sim": 0.9749294519424438,
+    "levenshtein_sim": 0.8327272727272728,
+    "reason": "All names, dates, values, negations, and hedging (hypertension suspected but not confirmed) are preserved, with only minor synonym changes such as 'Evaluation' to 'Assessment' and 'started' to 'initiated'; the 'Patient:' label was dropped without any loss of meaning."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.8327272727272728,
+  "cosine_sim": 0.9749294519424438,
+  "cosine_dist": 0.025070548057556152
+ }
+}

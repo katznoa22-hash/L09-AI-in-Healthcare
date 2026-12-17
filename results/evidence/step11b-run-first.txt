@@ -1,0 +1,108 @@
+Version B: 1.4 GB RAM free -> 1 worker(s)
+[B] t1-none00  fr    ok 7.82s
+[B] t1-none00  he    ok 10.8s
+[B] t1-none00  en    ok 5.6s
+[B] t1-char20  fr    ok 8.44s
+[B] t1-char20  he    ok 8.77s
+[B] t1-char20  en    ok 5.34s
+[B] t1-word20  fr    ok 6.64s
+[B] t1-word20  he    ok 11.36s
+[B] t1-word20  en    ok 9.16s
+[B] t1-word40  fr    ok 10.32s
+[B] t2-none00  fr    ok 6.17s
+[B] t2-none00  he    ok 7.77s
+[B] t2-none00  en    ok 4.77s
+[B] t2-char20  fr    ok 10.42s
+[B] t2-char20  he    ok 7.62s
+[B] t2-char20  en    ok 6.46s
+[B] t2-word20  fr    ok 7.49s
+[B] t2-word20  he    ok 7.33s
+[B] t2-word20  en    ok 7.08s
+[B] t3-none00  fr    ok 6.44s
+[B] t3-none00  he    ok 9.29s
+[B] t3-none00  en    ok 6.33s
+[B] t3-char20  fr    ok 8.89s
+[B] t3-char20  he    ok 8.41s
+[B] t3-char20  en    ok 6.24s
+[B] t3-char40  fr    ok 22.98s
+[B] t3-char40  he    ok 10.18s
+[B] t3-char40  en    ok 7.25s
+[B] t3-word20  fr    ok 7.52s
+[B] t3-word20  he    ok 10.77s
+[B] t3-word20  en    ok 6.59s
+[B] t4-none00  fr    ok 4.2s
+[B] t4-none00  he    ok 5.41s
+[B] t4-none00  en    ok 4.98s
+[B] t4-char20  fr    ok 9.62s
+[B] t4-char20  he    ok 7.43s
+[B] t4-char20  en    ok 7.13s
+[B] t4-char40  fr    ok 17.92s
+[B] t4-char40  he    ok 8.21s
+[B] t4-char40  en    ok 7.35s
+[B] t4-word20  fr    ok 8.19s
+[B] t4-word20  he    ok 10.43s
+[B] t4-word20  en    ok 7.34s
+[B] t4-word40  fr    ok 7.25s
+[B] t4-word40  he    ok 9.88s
+[B] t4-word40  en    ok 7.12s
+[B] t1-none00  judge ok 5.39s
+[B] t1-char20  judge ok 6.85s
+[B] t1-word20  judge ok 6.65s
+[B] t2-none00  judge ok 8.74s
+[B] t2-char20  judge ok 6.2s
+[B] t2-word20  judge ok 5.7s
+[B] t3-none00  judge ok 4.61s
+[B] t3-char20  judge ok 4.44s
+[B] t3-char40  judge ok 6.62s
+[B] t3-word20  judge ok 5.09s
+[B] t4-none00  judge ok 4.52s
+[B] t4-char20  judge ok 5.62s
+[B] t4-char40  judge ok 4.16s
+[B] t4-word20  judge ok 5.31s
+[B] t4-word40  judge ok 5.09s
+complete loops: 15/20; embedding model loads: 1
+  t1-char40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci7QsfU9tio9yGx7EowRS
+
+Message ID: msg_011Ci7QsfXsUQefj7YREqJva
+  t1-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci7Qw1egZyHtmEFRsTwnn
+
+Message ID: msg_011Ci7Qw1ncp3sfzH6yEcwsi
+  t2-char40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci7QznY14kDLoaEuqJHfy
+
+Message ID: msg_011Ci7Qznbj4jLuLzhvkXPbC
+  t2-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci7R2q5bwtp7ywaP1iWCN
+
+Message ID: msg_011Ci7R2qEHKCVGUG6dHpxE7
+  t3-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011Ci7RBXKGeDzjAkcNa7nGj
+
+Message ID: msg_011Ci7RBXPynpyTw8G8aShh7

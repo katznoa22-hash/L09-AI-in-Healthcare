@@ -20,7 +20,7 @@ for c in lc.conditions():
     row = dict(id=c["id"], text=c["text"], noise=c["noise"], level=c["level"], technically_completed=done, genuine_translation=False,
                provider_blocked=False, non_translation_response=False, hop_deviation=False, status="", note="")
     if not st or not st["steps"]:
-        blocked = f"{c['id']}: claude call failed" in ev and "[bio]" in ev
+        blocked = re.search(rf"{c['id']}: claude call failed[^\[]*?\[bio\]", ev, re.S) is not None
         row.update(provider_blocked=blocked, status="provider_blocked" if blocked else "not_run", note="refused at hop 1 (EN->FR) by provider safeguard [bio]; retried once, same result; no tokens recorded" if blocked else "no record")
     elif done:
         s = st["steps"]; flags = []
@@ -36,7 +36,9 @@ for c in lc.conditions():
                    note="; ".join(flags) + ("; later hops processed that output as-is" if flags else "") if flags else
                         ("hop he: long non-Hebrew (Latin) text before the Hebrew translation (mixed-language output)" if dev else "all three hops passed the structural language/meta checks"))
     else:
-        row.update(status="partial", note="incomplete checkpoint")
+        blocked = re.search(rf"{c['id']}: claude call failed[^\[]*?\[bio\]", ev, re.S) is not None
+        row.update(provider_blocked=blocked, status="provider_blocked_after_partial" if blocked else "partial",
+                   note=f"refused by provider safeguard [bio] after {len(st['steps'])} successful hop(s); hop(s) done: {','.join(st['steps'])}; no complete loop, excluded" if blocked else "incomplete checkpoint")
     rows.append(row)
 cols = list(rows[0])
 with (ROOT / f"results/{V}-condition-status.csv").open("w", encoding="utf-8", newline="") as f:
@@ -47,7 +49,7 @@ print(f"Technically completed (4 calls ok + metrics): {n('technically_completed'
 print(f"  of which genuine translations:            {n('genuine_translation')}")
 print(f"  of which non-translation reply:           {n('non_translation_response')}  -> {' '.join(r['id'] for r in rows if r['non_translation_response'])}")
 print(f"  of which mixed-language deviation:       {n('hop_deviation')}  -> {' '.join(r['id'] for r in rows if r['hop_deviation'])}")
-print(f"Provider-blocked at hop 1:                  {n('provider_blocked')}  -> {' '.join(r['id'] for r in rows if r['provider_blocked'])}")
+print(f"Provider-blocked (any hop):                {n('provider_blocked')}  -> {' '.join(r['id'] for r in rows if r['provider_blocked'])}")
 print(f"Not run / partial:                          {sum(r['status'] in ('not_run', 'partial') for r in rows)}")
 assert n('genuine_translation') + n('non_translation_response') + n('hop_deviation') == n('technically_completed')
 ok = len(rows) == 20 and n("technically_completed") + n("provider_blocked") == 20 and csv_ids == jl_ids == {r["id"] for r in rows if r["technically_completed"]}

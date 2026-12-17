@@ -1,0 +1,7 @@
+Version B: 1.4 GB RAM free -> 1 worker(s)
+complete loops: 15/20; embedding model loads: 1
+  t1-char40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a 
+  t1-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a 
+  t2-char40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a 
+  t2-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a 
+  t3-word40: claude call failed (haiku): API Error: Haiku 5.5 can't help with this. Start a 

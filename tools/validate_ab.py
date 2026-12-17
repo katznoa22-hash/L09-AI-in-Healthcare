@@ -3,6 +3,7 @@ import sys, json, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT)); import ab_test as T
 ok = True
+AB = ROOT / "results" / "ab.md"; before = AB.read_bytes() if AB.exists() else None
 def chk(n, c):
     global ok; ok &= bool(c); print(f"  [{'PASS' if c else 'FAIL'}] {n}")
 def rows(scores, cos=None):
@@ -40,5 +41,5 @@ with tempfile.TemporaryDirectory() as d:
     except ValueError: bad = True
     chk("input-hash check passes for identical inputs and fails for different noisy input", bad)
 chk("render works on fixtures and writes nothing", "A/B test" in T.render(T.analyse(A, rows([4, 5, 3, 5, 4, 4])), 6, 6, (6, 6)))
-chk("results/ab.md not created by validation", not (ROOT / "results" / "ab.md").exists())
+chk("results/ab.md untouched by validation (fixtures never write it)", (AB.read_bytes() if AB.exists() else None) == before)
 print("VALIDATION PASSED" if ok else "VALIDATION FAILED"); sys.exit(0 if ok else 1)

@@ -1,0 +1,151 @@
+{
+ "id": "t2-word20",
+ "cond": {
+  "id": "t2-word20",
+  "text": "t2",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "a793e34c2c753201d194c414e26d104c1d875ac6a8e53657c9feb6bd2170d200",
+ "original": "RIVERDALE, March 14, 2026 - Northbridge Memorial Hospital has introduced an artificial intelligence system designed to detect lung cancer at an early stage. During a six-month pilot, the software reviewed 8,500 chest scans and flagged 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have been found months later,\" said spokesperson Dr. Helen Marsh. The hospital plans to extend the program to all outpatient clinics by September, while radiologists will continue to review every flagged scan.",
+ "noisy": "RIVERDALE, March 14, guitar - Banana Memorial Hospital has introduced an artificial harbor system pineapple pillow detect lung jungle at an early stage. During a six-month pilot, pillow harbor trumpet 8,telescope chest scans and kangaroo 212 suspicious nodules, 37 of which were later confirmed as malignant. \"Many of these tumors would probably have cactus found months later,\" said spokesperson Dr. Helen Marsh. The lantern plans to extend the blanket to all outpatient clinics by Castle, while radiologists will continue to banana tornado flagged scan.",
+ "steps": {
+  "fr": {
+   "text": "RIVERDALE, 14 mars, guitare - L'hôpital commémoratif Banana a introduit un système de port artificiel ananas oreiller détecter poumon jungle à un stade précoce. Lors d'un essai pilote de six mois, oreiller port trompette 8, télescope scanners thoraciques et kangourou 212 nodules suspects, dont 37 ont ensuite été confirmés comme malins. « Beaucoup de ces tumeurs auraient probablement pu être détectées des mois plus tard », a déclaré la porte-parole, Dr Helen Marsh. La lanterne prévoit d'étendre la couverture à toutes les cliniques ambulatoires d'ici Castle, tandis que les radiologues continueront à banane tornade signalé scanner.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1159,
+    "cache_creation_input_tokens": 1232,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008261000000000001,
+   "seconds": 7.49,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1159,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1232,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008261000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 891,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1232,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "RIVERDALE, 14 במרץ, גיטרה – בית החולים לזיכרון באנאנה הציג מערכת נמל מלאכותית אננס כרית לזיהוי ריאה ג'ונגל בשלב מוקדם. במהלך ניסוי פיילוט של שישה חודשים, כרית נמל חצוצרה 8, טלסקופ סורקים חזיים וקנגורו 212 נודולים חשודים, מתוכם 37 אושרו לאחר מכן כממאירים. \"רבים מהגידולים הללו כנראה יכלו להתגלות חודשים מאוחר יותר\", אמרה דוברת המשרד, ד\"ר הלן מארש. הפנס מתכנן להרחיב את הכיסוי לכל המרפאות האמבולטוריות עד Castle, בעוד הרדיולוגים ימשיכו לדווח על סורק בננה טורנדו.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 926,
+    "cache_creation_input_tokens": 1305,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007241999999999999,
+   "seconds": 7.33,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 926,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1305,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007241999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 597,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1305,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "RIVERDALE, March 14, Guitar – Bananana Memorial Hospital unveiled an artificial pineapple port system for early detection of jungle lung at an early stage. During a six-month pilot trial, the pillow port trumpet 8, chest-scanning telescope and kangaroo identified 212 suspicious nodules, of which 37 were later confirmed as malignant. \"Many of these tumors could likely have been detected months later,\" said the ministry spokeswoman, Dr. Helen Marsh. The lantern plans to expand coverage to all outpatient clinics by Castle, while radiologists will continue to report using a banana tornado scanner.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 837,
+    "cache_creation_input_tokens": 1357,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006900999999999999,
+   "seconds": 7.08,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 837,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1357,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006900999999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 620,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1357,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.6509537696838379, \"levenshtein_sim\": 0.6516666666666666, \"reason\": \"The FINAL text is riddled with nonsensical inserted words (Guitar, Bananana, pineapple port, jungle lung, kangaroo, Castle, banana tornado scanner), the hospital name, year, 8,500 scan count, and September date are corrupted or lost, and the AI system and radiologist review are garbled, though 212 and 37 and Dr. Helen Marsh survive.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 227,
+    "cache_creation_input_tokens": 1332,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0076807,
+   "seconds": 5.7,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 227,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1332,
+     "webSearchRequests": 0,
+     "costUSD": 0.0076807,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1332,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.6509537696838379,
+    "levenshtein_sim": 0.6516666666666666,
+    "reason": "The FINAL text is riddled with nonsensical inserted words (Guitar, Bananana, pineapple port, jungle lung, kangaroo, Castle, banana tornado scanner), the hospital name, year, 8,500 scan count, and September date are corrupted or lost, and the AI system and radiologist review are garbled, though 212 and 37 and Dr. Helen Marsh survive."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6516666666666666,
+  "cosine_sim": 0.6509537696838379,
+  "cosine_dist": 0.3490462303161621
+ }
+}

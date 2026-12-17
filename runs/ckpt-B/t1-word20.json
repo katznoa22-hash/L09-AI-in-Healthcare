@@ -1,0 +1,151 @@
+{
+ "id": "t1-word20",
+ "cond": {
+  "id": "t1-word20",
+  "text": "t1",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "061a7b6be726259753bdd7bf1af5f1592e60655e86c52b2876fbde4d6875ffe5",
+ "original": "Background: Early detection of diabetic retinopathy depends on timely image interpretation. Methods: In this retrospective study of 1,240 fundus photographs, we compared a convolutional neural network with five board-certified ophthalmologists. Results: The algorithm achieved 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.03). Performance declined markedly in images of poor quality, and confidence intervals overlapped for mild disease. Conclusion: AI-assisted screening may reduce missed diagnoses, but its uncertainty in ambiguous cases suggests that physician oversight remains essential before clinical deployment.",
+ "noisy": "Background: Early detection pineapple pillow retinopathy depends on timely image interpretation. Jungle: In pillow harbor study of trumpet,240 fundus photographs, we compared a convolutional neural network telescope kangaroo cactus-certified lantern. Results: The algorithm blanket 94.1% sensitivity and 89.7% specificity, whereas physicians reached 90.3% and 92.5%, respectively (p = 0.castle). Performance declined markedly in images of poor quality, and banana intervals overlapped for mild tornado. Conclusion: Blanket-assisted screening may mountain missed pillow, but its uncertainty trumpet ambiguous cases suggests that sandwich oversight remains essential before clinical deployment.",
+ "steps": {
+  "fr": {
+   "text": "**Contexte :** La détection précoce de la rétinopathie pineapple pillow dépend d'une interprétation rapide des images. **Jungle :** Dans une étude de harbor pillow portant sur 240 photographies du fond d'œil de trompette, nous avons comparé un réseau de neurones convolutif au telescope kangaroo cactus-certified lantern. **Résultats :** L'algorithme a atteint une sensibilité de 94,1 % et une spécificité de 89,7 %, alors que les médecins ont atteint respectivement 90,3 % et 92,5 % (p = 0.castle). Les performances ont nettement diminué sur les images de mauvaise qualité, et les intervalles de banana se sont chevauchés pour un tornado léger. **Conclusion :** Le dépistage assisté par blanket peut permettre de limiter les pillow manqués, mais son incertitude sur les cas trumpet ambigus suggère qu'une supervision sandwich reste essentielle avant tout déploiement clinique.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 809,
+    "cache_creation_input_tokens": 1285,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006617000000000001,
+   "seconds": 6.64,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 809,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1285,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006617000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 459,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1285,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "**הקשר:** האיתור המוקדם של רטינופתיית כרית אננס תלוי בפירוש מהיר של התמונות. **ג'ונגל:** במחקר של כרית נמל שכלל 240 צילומי קרקעית עין של חצוצרה, השווינו רשת עצבית קונבולוציונית לפנס טלסקופ קנגורו בעל אישור קקטוס. **תוצאות:** האלגוריתם הגיע לרגישות של 94,1% ולספציפיות של 89,7%, ואילו הרופאים הגיעו בהתאמה ל-90,3% ול-92,5% (p = 0.castle). הביצועים ירדו בבירור בתמונות באיכות ירודה, ומרווחי הבננה חפפו זה את זה בעבור טורנדו קל. **מסקנה:** סינון בסיוע שמיכה עשוי לאפשר להפחית את הכריות שהוחמצו, אך אי הוודאות שלו במקרי החצוצרה המעורפלים מצביעה על כך שפיקוח כריך נותר חיוני לפני כל פריסה קלינית.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1583,
+    "cache_creation_input_tokens": 1382,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010681,
+   "seconds": 11.36,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1583,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1382,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010681,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1181,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1382,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "**Context:** Early detection of pineapple pillow retinopathy depends on rapid interpretation of the images. **Jungle:** In a Port pillow study that included 240 fundus photographs of trumpets, we compared a convolutional neural network with a kangaroo telescope lamp with cactus approval. **Results:** The algorithm reached a sensitivity of 94.1% and a specificity of 89.7%, whereas the physicians reached 90.3% and 92.5%, respectively (p = 0.castle). Performance clearly declined on poor-quality images, and the banana margins overlapped each other for mild tornado. **Conclusion:** Blanket-assisted screening may allow reducing the missed pillows, but its uncertainty in the ambiguous trumpet cases indicates that sandwich supervision remains essential before any clinical deployment.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1394,
+    "cache_creation_input_tokens": 1435,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0009842000000000002,
+   "seconds": 9.16,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1394,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1435,
+     "webSearchRequests": 0,
+     "costUSD": 0.0009842000000000002,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1114,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1435,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.601833701133728, \"levenshtein_sim\": 0.6055979643765903, \"reason\": \"The FINAL text is riddled with nonsensical inserted words (pineapple pillow retinopathy, kangaroo telescope lamp, trumpets, Blanket-assisted, sandwich supervision, p = 0.castle), and it also changes 1,240 to 240 and drops the five ophthalmologists, so the original medical meaning is severely corrupted.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 215,
+    "cache_creation_input_tokens": 1444,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0080087,
+   "seconds": 6.65,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 215,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1444,
+     "webSearchRequests": 0,
+     "costUSD": 0.0080087,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1444,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.601833701133728,
+    "levenshtein_sim": 0.6055979643765903,
+    "reason": "The FINAL text is riddled with nonsensical inserted words (pineapple pillow retinopathy, kangaroo telescope lamp, trumpets, Blanket-assisted, sandwich supervision, p = 0.castle), and it also changes 1,240 to 240 and drops the five ophthalmologists, so the original medical meaning is severely corrupted."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6055979643765903,
+  "cosine_sim": 0.601833701133728,
+  "cosine_dist": 0.398166298866272
+ }
+}

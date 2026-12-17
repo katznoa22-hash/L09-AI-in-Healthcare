@@ -1,0 +1,19 @@
+Planned conditions: 20
+Technically completed (4 calls ok + metrics): 15
+  of which genuine translations:            15
+  of which non-translation reply:           0  -> 
+  of which mixed-language deviation:       0  -> 
+Provider-blocked (any hop):                5  -> t1-char40 t1-word40 t2-char40 t2-word40 t3-word40
+Not run / partial:                          0
+
+Completion by noise type and level (technical / genuine / blocked of 4 texts):
+  condition  technical  genuine  blocked
+  none 0%          4/4      4/4      0/4
+  char 20%         4/4      4/4      0/4
+  char 40%         2/4      2/4      2/4
+  word 20%         4/4      4/4      0/4
+  word 40%         1/4      1/4      3/4
+  40% overall (char+word): technical 3/8, genuine 3/8, blocked 5/8
+
+Cross-checks: CSV ids == JSONL ids == completed checkpoints: True
+AUDIT CONSISTENT

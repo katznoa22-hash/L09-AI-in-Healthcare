@@ -1,0 +1,151 @@
+{
+ "id": "t3-char20",
+ "cond": {
+  "id": "t3-char20",
+  "text": "t3",
+  "noise": "char",
+  "level": 0.2
+ },
+ "fingerprint": "266489bcdeaf4256af26ebed5d7841802e78c9bb6056d4af9880b08de5c4c5a8",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "Honsetly, when geh SU flagg something on ym scah, my haer sjioed a bat. I wad a nervouz wreck, paimg he kitchen all nihgt. y doctlr ssos i wsa pobabl nothing, bug U had q git feelniy I should not brush it off. Btett safe hna ror, rigbf? So I got a second opinioj, adn they ran more esrs. I turned out to be a harmless xyst! What a weight ovf my sohuders. K was on cluod nins. oNw I tepk everyoe to ljstej t that kittle oice, ecqusd it reallu psud off.",
+ "steps": {
+  "fr": {
+   "text": "Honnêtement, quand on a signalé quelque chose sur mon scanner, mon cœur a raté un battement. J'étais un vrai paquet de nerfs, à faire les cent pas dans la cuisine toute la nuit. Mon médecin m'a dit que ce n'était probablement rien, mais j'avais le pressentiment que je ne devais pas le prendre à la légère. Mieux vaut prévenir que guérir, non ? Alors j'ai demandé un deuxième avis, et ils ont fait davantage d'examens. Il s'est avéré que c'était un kyste inoffensif ! Quel poids en moins sur mes épaules. J'étais aux anges. Maintenant, j'ai envoyé un message à tout le monde pour leur dire d'écouter cette petite voix intérieure, parce que ça a vraiment payé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1381,
+    "cache_creation_input_tokens": 1236,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0009379,
+   "seconds": 8.89,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1381,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1236,
+     "webSearchRequests": 0,
+     "costUSD": 0.0009379,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1092,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1236,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "בכנות, כשסימנו משהו בסורק שלי, הלב שלי פספס פעימה. הייתי חבילה של עצבים, הלכתי הלוך ושוב במטבח כל הלילה. הרופא שלי אמר לי שכנראה לא היה כלום, אבל הרגשתי שאני צריך לא לקחת את זה בקלות. מניעה עדיפה על ריפוי, לא? אז ביקשתי חוות דעת שנייה, והם עשו בדיקות נוספות. התברר שזו ציסטה לא מזיקה! איזה משקל הוסר מכתפיי. הייתי מאושר. עכשיו שלחתי הודעה לכולם שיקשיבו לקול הפנימי הקטן הזה, כי זה באמת השתלם.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1183,
+    "cache_creation_input_tokens": 1328,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008573000000000001,
+   "seconds": 8.41,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1183,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1328,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008573000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 902,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1328,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Honestly, when they spotted something on my scan, my heart skipped a beat. I was a bundle of nerves, pacing back and forth in the kitchen all night. My doctor told me that there was probably nothing, but I felt I needed not to take it lightly. Prevention is better than cure, right? So I asked for a second opinion, and they ran additional tests. It turned out to be a cyst that is not harmful! What a weight lifted off my shoulders. I was overjoyed. Now I've sent a message to everyone to listen to that small inner voice, because it really paid off.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 787,
+    "cache_creation_input_tokens": 1314,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0006565000000000001,
+   "seconds": 6.24,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 787,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1314,
+     "webSearchRequests": 0,
+     "costUSD": 0.0006565000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 601,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1314,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 3, \"meaning_preserved\": false, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": true, \"cosine_sim\": 0.8050227165222168, \"levenshtein_sim\": 0.6569872958257713, \"reason\": \"The final replaces 'the AI flagged' with the vague 'they spotted', losing the AI element, and changes 'I tell everyone' to 'I've sent a message to everyone', which is an invented action; the rest (doctor's reassurance, second opinion, harmless cyst, relief) is preserved.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 195,
+    "cache_creation_input_tokens": 1278,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0071447,
+   "seconds": 4.44,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 195,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1278,
+     "webSearchRequests": 0,
+     "costUSD": 0.0071447,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1278,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 3,
+    "meaning_preserved": false,
+    "names_ok": true,
+    "numbers_ok": true,
+    "negation_ok": true,
+    "invented": true,
+    "cosine_sim": 0.8050227165222168,
+    "levenshtein_sim": 0.6569872958257713,
+    "reason": "The final replaces 'the AI flagged' with the vague 'they spotted', losing the AI element, and changes 'I tell everyone' to 'I've sent a message to everyone', which is an invented action; the rest (doctor's reassurance, second opinion, harmless cyst, relief) is preserved."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.6569872958257713,
+  "cosine_sim": 0.8050227165222168,
+  "cosine_dist": 0.1949772834777832
+ }
+}

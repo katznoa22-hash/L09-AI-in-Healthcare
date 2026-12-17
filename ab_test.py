@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["matplotlib"]
+# ///
 """Step 11: paired one-sided permutation test, Version B vs Version A (local only, no model calls).
 
     py ab_test.py          -> results/ab.md   (refuses to run until results/B.csv exists)
@@ -68,6 +72,45 @@ def analyse(rows_a, rows_b, valid_a=None, valid_b=None, planned=None, ckpts=None
 def fmt(v, d=4): return "N/A" if v is None else f"{v:.{d}f}"
 
 
+def conclusion(res):
+    r = res["primary"]; j, c = r["judge_score"], r["cosine_sim"]
+    sig = lambda x: x["p"] is not None and x["p"] < ALPHA
+    word = lambda x: "a statistically significant improvement" if sig(x) else "no statistically demonstrated improvement"
+    return (f"**Conclusion (primary, {res['n_pairs']} matched pairs):** Version B showed {word(j)} on judge_score (p = {fmt(j['p'])}) and "
+            f"{word(c)} on cosine_sim (p = {fmt(c['p'])}) at alpha = 0.05; "
+            + ("a non-significant result means improvement was not statistically demonstrated, not that B is worse." if not (sig(j) and sig(c)) else "") )
+
+
+def graph(res, out):
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
+    for ax, (name, title) in zip(axes, (("primary", "Primary: all technically completed pairs"), ("sensitivity", "Sensitivity: structurally valid in both"))):
+        j, c = res[name]["judge_score"], res[name]["cosine_sim"]
+        if j["n"] == 0: ax.text(0.5, 0.5, "N/A (no pairs)", ha="center", transform=ax.transAxes); ax.set_title(title); continue
+        vals = {"Judge score / 5": (j["mean_a"] / 5, j["mean_b"] / 5), "Cosine similarity": (c["mean_a"], c["mean_b"])}
+        for i, (lab, (a, b)) in enumerate(vals.items()):
+            for off, v, col, ver in ((-0.2, a, "#6c8ebf", "Version A"), (0.2, b, "#e07b39", "Version B")):
+                ax.bar(i + off, v, 0.38, color=col, label=ver if i == 0 else None); ax.text(i + off, v + 0.015, f"{v:.3f}", ha="center", fontsize=10)
+        ax.set_xticks(range(2), list(vals)); ax.set_ylim(0, 1.12); ax.grid(axis="y", alpha=0.3); ax.set_axisbelow(True)
+        ax.set_title(f"{title}\nn = {j['n']} matched pairs  (p judge {fmt(j['p'], 3)}, p cosine {fmt(c['p'], 3)})", fontsize=11)
+    axes[0].set_ylabel("Mean score (0-1; judge score normalized by /5)"); axes[1].legend(loc="upper right", ncol=2, fontsize=9, framealpha=0.95, bbox_to_anchor=(1.0, 1.0))
+    fig.suptitle("Version A vs Version B: matched-pair means (descriptive; one-sided paired permutation test, seed 0)", fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, 0.95)); fig.savefig(out, dpi=200, facecolor="white"); plt.close(fig)
+
+
+def coverage_md(rd, load_usage):
+    cols = ["Planned loops", "Technically completed", "Structurally valid translations", "Non-translation responses (incl. wrong-language hop)", "Mixed-language deviations", "Provider-blocked conditions",
+            "Completion %", "Tokens in/out (+cache write/read)", "CLI cost estimate (USD, not billing)", "Summed call time (s)"]
+    data = {}
+    for v in "AB":
+        s = rd(f"results/{v}-condition-status.csv"); u = load_usage(v)
+        ag = u["agents"].values(); t = lambda k: sum(a[k] for a in ag)
+        data[v] = [len(s), sum(r["technically_completed"] == "True" for r in s), sum(r["genuine_translation"] == "True" for r in s), sum(r["non_translation_response"] == "True" for r in s),
+                   sum(r["hop_deviation"] == "True" for r in s), sum(r["provider_blocked"] == "True" for r in s), f"{100 * sum(r['technically_completed'] == 'True' for r in s) / len(s):.0f}%",
+                   f"{t('input_tokens'):,} / {t('output_tokens'):,} (+{t('cache_creation_input_tokens'):,} / {t('cache_read_input_tokens'):,})", f"{t('cost_usd_estimate'):.4f}", f"{t('seconds'):.0f}"]
+    return "## Coverage comparison (completion reported separately from quality)\n\n| | Version A | Version B |\n|---|--:|--:|\n" + "\n".join(f"| {c} | {data['A'][i]} | {data['B'][i]} |" for i, c in enumerate(cols)) + "\n\n"
+
+
 def render(res, n_valid_a, n_valid_b, comp):
     L = ["# A/B test: Version B vs Version A (paired one-sided permutation test)", "",
          "H0: Version B is not better than Version A. H1: Version B is better (mean of B - A > 0). Alpha = 0.05. 10,000 random sign flips, seed 0.",
@@ -85,9 +128,24 @@ def render(res, n_valid_a, n_valid_b, comp):
             L.append(f"| {m} | {r['n']} | {fmt(r['mean_a'])} | {fmt(r['mean_b'])} | {fmt(r['mean_diff'])} | {fmt(r['p'])} | {fmt(r['p_plain'])} | {eff} | "
                      f"{'N/A' if r['p'] is None else 'yes' if r['p'] < ALPHA else 'no'} |")
         L.append("")
+    L += [conclusion(res), ""]
     L += ["Notes: descriptive small-sample analysis; with few pairs the number of distinct sign patterns (2^n) is limited, so p-values are coarse. "
           "Missing measurements are excluded, never imputed. Structural validity is an automated heuristic."]
     return "\n".join(L) + "\n"
+
+
+def console(res):
+    print(f"A/B paired permutation test: {res['n_pairs']} matched pairs")
+    print("10,000 sign flips, seed 0, one-sided (H1: B > A), alpha 0.05")
+    print(f"Excluded pairs: {', '.join(i for i, _ in res['excluded'])}\n")
+    for name in ("primary", "sensitivity"):
+        print(f"[{name}]" + ("  all technically completed pairs" if name == "primary" else "  structurally valid in both versions"))
+        print(f"  {'metric':<12}{'pairs':>6}{'mean A':>9}{'mean B':>9}{'diff':>9}{'p':>9}{'effect':>9}")
+        for m in METRICS:
+            r = res[name][m]; e = "undef." if r["effect"] is None else f"{r['effect']:.3f}"
+            print(f"  {m:<12}{r['n']:>6}{fmt(r['mean_a']):>9}{fmt(r['mean_b']):>9}{fmt(r['mean_diff']):>9}{fmt(r['p']):>9}{e:>9}")
+        print()
+    print(conclusion(res).replace("**", "")); print("\nFiles: results/ab.md, results/ab-comparison.png")
 
 
 def main():
@@ -100,8 +158,11 @@ def main():
     import loop_core as lc
     planned = [(c["text"], c["noise"], c["level"]) for c in lc.conditions()]
     res = analyse(a, b, valid(sa), valid(sb), planned, (ROOT / "runs/ckpt-A", ROOT / "runs/ckpt-B"))
+    res["excluded"] = [(i, f"{r}; A: {sa[i]['status']}, B: {sb[i]['status']}" if sa and sb and i in sa and i in sb else r) for i, r in res["excluded"]]
     md = render(res, len(valid(sa) or []), len(valid(sb)) if sb else "N/A (run tools/audit_status.py B)", (len(a), len(b)))
-    (ROOT / "results/ab.md").write_text(md, encoding="utf-8"); print(md)
+    load = lambda v: json.loads((ROOT / f"results/{v}-usage-summary.json").read_text(encoding="utf-8"))
+    md = md.replace("## Primary:", coverage_md(rd, load) + "## Primary:", 1)
+    (ROOT / "results/ab.md").write_text(md, encoding="utf-8"); graph(res, ROOT / "results/ab-comparison.png"); console(res)
 
 
 if __name__ == "__main__":

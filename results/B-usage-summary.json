@@ -1,0 +1,54 @@
+{
+ "version": "B",
+ "complete_loops": 15,
+ "missing": [
+  "t1-char40",
+  "t1-word40",
+  "t2-char40",
+  "t2-word40",
+  "t3-word40"
+ ],
+ "agents": {
+  "fr": {
+   "model": "haiku",
+   "calls": 15,
+   "input_tokens": 30,
+   "output_tokens": 23746,
+   "cache_creation_input_tokens": 18902,
+   "cache_read_input_tokens": 0,
+   "cost_usd_estimate": 0.015659,
+   "seconds": 139.99
+  },
+  "he": {
+   "model": "haiku",
+   "calls": 15,
+   "input_tokens": 30,
+   "output_tokens": 18313,
+   "cache_creation_input_tokens": 19950,
+   "cache_read_input_tokens": 0,
+   "cost_usd_estimate": 0.013149,
+   "seconds": 133.66
+  },
+  "en": {
+   "model": "haiku",
+   "calls": 15,
+   "input_tokens": 30,
+   "output_tokens": 12970,
+   "cache_creation_input_tokens": 20585,
+   "cache_read_input_tokens": 0,
+   "cost_usd_estimate": 0.010607,
+   "seconds": 98.74
+  },
+  "judge": {
+   "model": "sonnet",
+   "calls": 15,
+   "input_tokens": 30,
+   "output_tokens": 3128,
+   "cache_creation_input_tokens": 21070,
+   "cache_read_input_tokens": 11018,
+   "cost_usd_estimate": 0.116726,
+   "seconds": 84.99
+  }
+ },
+ "note": "cost = CLI-reported estimate, not subscription billing; completed loops only"
+}

@@ -1,0 +1,151 @@
+{
+ "id": "t3-word20",
+ "cond": {
+  "id": "t3-word20",
+  "text": "t3",
+  "noise": "word",
+  "level": 0.2
+ },
+ "fingerprint": "f1b5cac15839be0315f83ff44fccae0412969cd6cd36f03b0094f11ac23f8dce",
+ "original": "Honestly, when the AI flagged something on my scan, my heart skipped a beat. I was a nervous wreck, pacing the kitchen all night. My doctor said it was probably nothing, but I had a gut feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, and they ran more tests. It turned out to be a harmless cyst! What a weight off my shoulders. I was on cloud nine. Now I tell everyone to listen to that little voice, because it really paid off.",
+ "noisy": "Honestly, when the Pineapple pillow something on my scan, my heart jungle a pillow. Harbor was a trumpet wreck, pacing the kitchen all night. My doctor said telescope kangaroo cactus nothing, lantern I had a blanket feeling I should not brush it off. Better safe than sorry, right? So I got a second opinion, castle they ran more tests. It turned out to be banana harmless cyst! What a tornado off blanket shoulders. I was mountain cloud pillow. Now I tell trumpet to listen to that sandwich voice, because it really paid off.",
+ "steps": {
+  "fr": {
+   "text": "Franchement, quand l'oreiller Ananas a quelque chose sur mon scanner, mon cœur jungle un oreiller. Harbor était une épave de trompette, à faire les cent pas dans la cuisine toute la nuit. Mon médecin a dit télescope kangourou cactus rien, lanterne, j'avais un sentiment de couverture que je ne devais pas prendre à la légère. Mieux vaut prévenir que guérir, non ? Alors j'ai pris un deuxième avis, château ils ont fait plus d'examens. Il s'est avéré que c'était un kyste banane inoffensif ! Quelle tornade, des épaules débarrassées d'une couverture. J'étais montagne nuage oreiller. Maintenant, je dis à trompette d'écouter cette voix sandwich, parce que ça a vraiment payé.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1217,
+    "cache_creation_input_tokens": 1225,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008537,
+   "seconds": 7.52,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1217,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1225,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008537,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 925,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1225,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "בכנות, כשלכרית אננס יש משהו על הסורק שלי, הלב שלי ג'ונגל כרית. הארבור היה ספינה הרוסה של חצוצרה, שהלכה הלוך ושוב במטבח כל הלילה, מאה צעדים. הרופא שלי אמר טלסקופ, קנגורו, קקטוס, כלום, פנס. הייתה לי הרגשה של שמיכה שלא הייתי צריך לקחת בקלות. מניעה עדיפה על ריפוי, לא? אז לקחתי חוות דעת שנייה, טירה, והם עשו יותר בדיקות. התברר שזו הייתה ציסטה בננה לא מזיקה! איזו סופה, כתפיים שנפטרו משמיכה. הייתי הר ענן כרית. עכשיו, אני אומר לחצוצרה להקשיב לקול הזה, סנדוויץ', כי זה באמת השתלם.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1558,
+    "cache_creation_input_tokens": 1324,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.001044,
+   "seconds": 10.77,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1558,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1324,
+     "webSearchRequests": 0,
+     "costUSD": 0.001044,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1215,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1324,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Honestly, when a pineapple pillow is on my scanner, my heart is a pillow jungle. The arbor was a shipwrecked trumpet that paced the kitchen all night, a hundred steps. My doctor said telescope, kangaroo, cactus, nothing, flashlight. I had a feeling of a blanket that I shouldn't have taken lightly. Prevention is better than cure, no? So I got a second opinion, Tira, and they ran more tests. It turned out to be a harmless banana cyst! What a storm, shoulders rid of a blanket. I was a pillow cloud mountain. Now I'm telling the trumpet to listen to this voice, sandwich, because it really was worth it.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 895,
+    "cache_creation_input_tokens": 1379,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0007235,
+   "seconds": 6.59,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 895,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1379,
+     "webSearchRequests": 0,
+     "costUSD": 0.0007235,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 661,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1379,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.5831131935119629, \"levenshtein_sim\": 0.5480132450331126, \"reason\": \"The FINAL text is largely nonsensical, replacing the AI flag, doctor's reassurance and other key details with random words (pineapple pillow, trumpet, kangaroo, cactus, banana, Tira, sandwich), inventing a name and a '100 steps' number, and dropping the AI and the 'probably nothing' meaning.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 208,
+    "cache_creation_input_tokens": 1326,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.0074667,
+   "seconds": 5.09,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 208,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1326,
+     "webSearchRequests": 0,
+     "costUSD": 0.0074667,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1326,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.5831131935119629,
+    "levenshtein_sim": 0.5480132450331126,
+    "reason": "The FINAL text is largely nonsensical, replacing the AI flag, doctor's reassurance and other key details with random words (pineapple pillow, trumpet, kangaroo, cactus, banana, Tira, sandwich), inventing a name and a '100 steps' number, and dropping the AI and the 'probably nothing' meaning."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.5480132450331126,
+  "cosine_sim": 0.5831131935119629,
+  "cosine_dist": 0.4168868064880371
+ }
+}

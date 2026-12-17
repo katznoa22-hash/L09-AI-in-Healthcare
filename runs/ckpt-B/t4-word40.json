@@ -1,0 +1,151 @@
+{
+ "id": "t4-word40",
+ "cond": {
+  "id": "t4-word40",
+  "text": "t4",
+  "noise": "word",
+  "level": 0.4
+ },
+ "fingerprint": "5d817197eaa3c4179955e79e8ecaa8679b91a0840a80b75fdeec676d7f9f7f5c",
+ "original": "Patient: Daniel Cohen, age 58. Evaluation date: 12 January 2026, performed by Dr. Maria Alvarez. Blood pressure measured 142/91 mmHg, and fasting glucose was 126 mg/dL. The electrocardiogram showed no signs of acute ischemia. Type 2 diabetes is confirmed by two separate laboratory results. Hypertension is suspected but not confirmed, pending home monitoring for two weeks. The patient does not report chest pain, and no history of stroke was found. Metformin 500 mg twice daily was started. A follow-up visit is scheduled in four weeks.",
+ "noisy": "Sandwich: Daniel Cohen, umbrella violin. Evaluation date: 12 January compass, umbrella penguin Dr. Castle Penguin. Blood pressure guitar 142/91 mmHg, lantern fasting glucose was blanket mg/spaceship. Diamond kangaroo showed harbor signs of acute umbrella. Type 2 diabetes is confirmed by two separate teapot results. Hypertension is compass but not violin, pending harbor volcano for two dolphin. The patient does not jungle chest guitar, and no history of orchestra was found. Castle 500 penguin cactus daily was pineapple. A pillow-violin spaceship is rocket telescope four tornado.",
+ "steps": {
+  "fr": {
+   "text": "Sandwich : Daniel Cohen, violon parapluie.\n\nDate d'évaluation : 12 janvier boussole, pingouin parapluie Dr Castle Penguin.\n\nPression artérielle guitare 142/91 mmHg, la glycémie à jeun lanterne était couverture mg/vaisseau spatial.\n\nDiamant kangourou a montré des signes de port d'un parapluie aigu.\n\nLe diabète de type 2 est confirmé par deux résultats distincts de théière.\n\nL'hypertension est une boussole mais pas un violon, en attente du volcan du port pour deux dauphins.\n\nLe patient ne jungle pas coffre guitare, et aucun antécédent d'orchestre n'a été trouvé.\n\nCastle 500 pingouin cactus quotidien était ananas.\n\nUn vaisseau spatial violon-oreiller est télescope fusée quatre tornade.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1123,
+    "cache_creation_input_tokens": 1270,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008157000000000001,
+   "seconds": 7.25,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1123,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1270,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008157000000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 818,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1270,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "he": {
+   "text": "כריך: דניאל כהן, כינור מטרייה.\n\nתאריך ההערכה: 12 בינואר מצפן, פינגווין מטרייה ד\"ר קאסל פינגווין.\n\nלחץ דם גיטרה 142/91 mmHg, רמת הסוכר בצום פנס הייתה שמיכה mg/חללית.\n\nיהלום קנגורו הראה סימני נמל של מטרייה חריפה.\n\nסוכרת מסוג 2 מאושרת על ידי שתי תוצאות נפרדות של קומקום.\n\nיתר לחץ הדם הוא מצפן אבל לא כינור, בהמתנה להר הגעש של הנמל לשני דולפינים.\n\nהחולה לא ג'ונגל גיטרה ארגז, ולא נמצא שום עבר של תזמורת.\n\nקאסל 500 פינגווין קקטוס יומי היה אננס.\n\nחללית כינור-כרית היא טלסקופ רקטה ארבעה טורנדו.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1570,
+    "cache_creation_input_tokens": 1340,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0010532,
+   "seconds": 9.88,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1570,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1340,
+     "webSearchRequests": 0,
+     "costUSD": 0.0010532,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1220,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1340,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "en": {
+   "text": "Sandwich: Daniel Cohen, umbrella violin.\n\nDate of assessment: 12 January compass, umbrella penguin Dr. Kassel Penguin.\n\nBlood pressure guitar 142/91 mmHg, fasting blood sugar level lantern was blanket mg/spaceship.\n\nDiamond kangaroo showed signs of port of an acute umbrella.\n\nType 2 diabetes is confirmed by two separate kettle results.\n\nHypertension is a compass but not a violin, awaiting the volcano of the port for two dolphins.\n\nThe patient is not a jungle guitar crate, and no history of orchestra was found.\n\nKassel 500 penguin daily cactus was pineapple.\n\nSpaceship violin-pillow is telescope rocket four tornado.",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1046,
+    "cache_creation_input_tokens": 1385,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.0008002,
+   "seconds": 7.12,
+   "model": "haiku",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1046,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 1385,
+     "webSearchRequests": 0,
+     "costUSD": 0.0008002,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 787,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1385,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   }
+  },
+  "judge": {
+   "text": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": false, \"negation_ok\": false, \"invented\": true, \"cosine_sim\": 0.47035688161849976, \"levenshtein_sim\": 0.4839228295819936, \"reason\": \"The FINAL text is largely nonsensical, replacing key terms with random words (e.g., 'umbrella', 'penguin', 'kangaroo'), corrupting the doctor's name, glucose value, dates, medication and follow-up details, and distorting the negations and diagnoses, so the clinical meaning is lost.\"}",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 202,
+    "cache_creation_input_tokens": 1395,
+    "cache_read_input_tokens": 787
+   },
+   "cost_usd": 0.007682700000000001,
+   "seconds": 5.09,
+   "model": "sonnet",
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 202,
+     "cacheReadInputTokens": 787,
+     "cacheCreationInputTokens": 1395,
+     "webSearchRequests": 0,
+     "costUSD": 0.007682700000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 1395,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "parsed": {
+    "score": 1,
+    "meaning_preserved": false,
+    "names_ok": false,
+    "numbers_ok": false,
+    "negation_ok": false,
+    "invented": true,
+    "cosine_sim": 0.47035688161849976,
+    "levenshtein_sim": 0.4839228295819936,
+    "reason": "The FINAL text is largely nonsensical, replacing key terms with random words (e.g., 'umbrella', 'penguin', 'kangaroo'), corrupting the doctor's name, glucose value, dates, medication and follow-up details, and distorting the negations and diagnoses, so the clinical meaning is lost."
+   },
+   "attempts": 1
+  }
+ },
+ "metrics": {
+  "levenshtein_sim": 0.4839228295819936,
+  "cosine_sim": 0.47035688161849976,
+  "cosine_dist": 0.5296431183815002
+ }
+}
