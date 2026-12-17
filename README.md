@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 10–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Step 10 in progress (human labels pending); Steps 11–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -48,6 +48,7 @@ screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
 judge_tools.py    Levenshtein/cosine metrics (Step 6)
 plot.py           noise sensitivity + coverage graphs (Step 9)
+label_ui.py       blind human labeling interface (Step 10A)
 run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
 tests/selftest/   instructor self-test sentences
 versions/judge.md shared judge prompt (Step 7)
@@ -72,7 +73,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 7 — Independent LLM judge with a structured rubric
 - [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
 - [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
-- [ ] Step 10 — Blind human labeling and confusion matrices 📸
+- [~] Step 10 — Blind human labeling and confusion matrices 📸 — **IN PROGRESS** (10A: sample + interface ready, labels pending; matrices not computed)
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
 - [ ] Step 12 — Evaluation report, reflection and token cost audit
 
@@ -437,6 +438,20 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 - **Limitations.** n ≤ 4 per point; no confidence intervals or significance tests (the formal test comes in Step 11); judge scores are a single LLM judge's ordinal ratings averaged as if interval-scaled; values from the Word-40% loop are not interpreted, and nothing is generalized from a single observation.
 
 *Blind evaluation note:* individual loop scores, translations and judge decisions are not shown in this README; only group aggregates (n ≥ 2) are interpreted.
+
+## 🧑‍⚕️ Step 10 — Blind Human Evaluation 📸 (IN PROGRESS — 10A: labeling prepared)
+
+**Status.** Sampling and the labeling interface are ready; **all 10 human labels are pending** and must be entered by the student. Confusion matrices, accuracy/precision/recall are **not computed yet** (Step 10B).
+
+**Sampling method** ([tools/sample_human.py](tools/sample_human.py)). 10 of the **16 technically completed** Version A loops, drawn with `random.Random(1).sample` over the sorted id list. Selection reads only the id list: no judge score, cosine/Levenshtein value, text quality or expected human decision is used. The random order is kept as presentation order, so position carries no information. The sample happens to cover all five noise conditions and all four texts (checked after sampling, not used for selection).
+
+**Why all 16, not only the 11 structurally valid ones.** The study is an end-to-end evaluation of the whole pipeline, and a human should also see outputs where the pipeline failed (non-translations, language mix-ups): those are exactly the cases where a judge or cosine threshold might be wrong. Restricting to heuristically "valid" outputs would hide failure modes and depend on the automated classifier that is itself under test. The cost is that the sample mixes translation errors with pipeline failures; this is documented as a limitation. Blocked conditions have no outputs and cannot be sampled.
+
+**Files.** [results/human.csv](results/human.csv) with exactly `id,original,final,human_kept` (original = clean source text, final = actual third-hop English output, uncorrected; `human_kept` empty until labeled, then `yes`/`no`). The `id` column is the join key to `results/A.csv`; **do not open the file in an editor before labeling** (ids reveal text and noise condition).
+
+**Interface** ([label_ui.py](label_ui.py), Tkinter, Hebrew UI, English texts left-to-right). One pair at a time with an anonymous counter (`שאלה 3/10`), the question "האם המשמעות של הטקסט המקורי נשמרה בטקסט הסופי?", yes/no buttons, previous/next, answer revision, automatic save on every click, resume after closing, and a final confirmation (writes `results/human-submitted.txt`). It shows no ids, scores, metrics, noise information, hints or highlighted differences.
+
+**Validation** ([tools/validate_label_ui.py](tools/validate_label_ui.py), temporary fixtures only, real labels never written): 10 unique samples, all labels empty, exactly four columns, no score/ID terms in any widget, anonymous progress, immediate save, revision and resume all PASS.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
