@@ -22,7 +22,7 @@ Files: [A.csv](results/A.csv) · [B.csv](results/B.csv) · [noise-A.png](results
 ## 3. Metric limitations
 - **Levenshtein:** misleading when a faithful paraphrase changes many characters (low score) or when a dropped "not" leaves most characters intact (high score).
 - **Cosine:** misleading because embeddings stay close for sentences that differ by a negation, name or number (two loops had cosine > 0.9 yet were labeled "meaning changed").
-- **LLM judge:** one model with one rubric and an ordinal scale; it can be prompt-sensitive, share biases with the translators and cannot check ground truth (its agreement here may be inflated by AI-assisted labels).
+- **LLM judge:** one model with one rubric and an ordinal scale; it can be prompt-sensitive, share biases with the translators and cannot check ground truth (its agreement here may be influenced by AI assistance consulted during labeling).
 
 ## 4. The 10/90 audit (recorded usage; CLI estimates, not billing; [details](results/token-audit.md))
 | Category | Calls | Input | Cache write | Cache read | Output | Total tokens | Est. cost† |
@@ -33,7 +33,7 @@ Files: [A.csv](results/A.csv) · [B.csv](results/B.csv) · [noise-A.png](results
 †Only for the A/B loop runs (Step 4/7 cost not computed). **Measured, not assumed:** by total tokens 35/65, by output tokens 39/61, by cache reads 12/88; the 10/90 cost split mainly reflects Sonnet judge pricing and is not evidence for the principle. Not recorded: Step 4 same-session translation, Step 7 orchestrator, failed calls, the main coding conversation. B vs A per completed loop: +51% output tokens, +27% call time, +10% cost est. (total recorded cost difference +$0.006, incl. one partial blocked loop).
 
 ## 5. Limitations
-Only 4 source texts (reused across noise levels, so observations are dependent); 1 run per condition; 10 human labels, with AI assistance during labeling; incomplete coverage (A 16/20, B 15/20) and provider-blocked conditions, all at 40% noise (selection bias); structural validity is a heuristic; limited statistical power and coarse p-values.
+Only 4 source texts (reused across noise levels, so observations are dependent); 1 run per condition; 10 human labels (made manually by the student without judge scores or similarity metrics; AI assistance was consulted for comparison; final labels chosen by the student); incomplete coverage (A 16/20, B 15/20) and provider-blocked conditions, all at 40% noise (selection bias); structural validity is a heuristic; limited statistical power and coarse p-values.
 
 ## 6. Future work
-More source texts and ≥ 3 repetitions per condition; independent, multi-rater human labeling without AI hints; a stricter judge (second model, calibration against humans) and a named-entity/negation check beside cosine; test B-style prompts at heavier noise once provider refusals are handled; track costs from billing data.
+More source texts and ≥ 3 repetitions per condition; independent, multi-rater human labeling without AI consultation; a stricter judge (second model, calibration against humans) and a named-entity/negation check beside cosine; test B-style prompts at heavier noise once provider refusals are handled; track costs from billing data.
