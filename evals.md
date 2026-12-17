@@ -28,7 +28,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 8 Automated execution of 20 translation loops, Version A | executed, INCOMPLETE | 16/20 technically completed (11 genuine, 4 non-translation replies, 1 mixed-language hop); 4 provider-blocked at hop 1 (t1-word40, t2-char40, t2-word40, t3-word40). 40%: 4/8 technical, 2/8 genuine. Selection bias: missing loops are all 40% noise. No imputation. See results/A-condition-status.csv. |
 | 9 Noise sensitivity visualization and analysis | done | Word noise at 20% lowers cosine/judge more than char noise at 20%; Levenshtein flat -> metrics disagree. Cosine>=0.85 yet judge rejects: seen at 0% and char 20%. Baseline depressed by non-translations; 40% too incomplete/biased (4/8, blocked) for conclusions; no significance claimed. No model calls, 0 tokens. |
 | 10 Blind human labeling and confusion matrices | done | n=10 labels (2 yes, 8 no; AI suggestions were consulted, so not fully independent). Judge TP2 FP0 TN8 FN0 (acc 1.0); cosine>=0.85 TP1 FP2 TN6 FN1 (acc 0.70, prec 0.33, rec 0.50). Cosine high but meaning broken: 2 cases (char20). Tiny n, no significance. 0 tokens. |
-| 11 Version B and paired permutation hypothesis testing | pending | — |
+| 11 Version B and paired permutation hypothesis testing | IN PROGRESS | 11A: B prompts, dry-run (80 calls planned), ab_test.py validated on synthetic fixtures; no B calls yet, 0 tokens. |
 | 12 Evaluation report, reflection and token cost audit | pending | — |
 
 ## Evidence log

@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 10 complete; Steps 11–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Step 10 complete; Step 11 in progress (11A prepared, B not run); Step 12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -50,6 +50,7 @@ judge_tools.py    Levenshtein/cosine metrics (Step 6)
 plot.py           noise sensitivity + coverage graphs (Step 9)
 label_ui.py       human labeling interface (Step 10A)
 confusion.py      confusion matrices vs human labels (Step 10B)
+ab_test.py        paired permutation test A vs B (Step 11)
 run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
 tests/selftest/   instructor self-test sentences
 versions/judge.md shared judge prompt (Step 7)
@@ -75,7 +76,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
 - [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
 - [x] Step 10 — Human labels and confusion matrices 📸 — done on 10 samples (judge acc 1.00, cosine≥0.85 acc 0.70; labels not fully independent: AI suggestions were consulted)
-- [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
+- [~] Step 11 — Version B and paired permutation test 📸 — **IN PROGRESS** (11A: Version B prompts, dry-run, `ab_test.py` prepared and validated; real Version B run and test pending)
 - [ ] Step 12 — Evaluation report, reflection and token cost audit
 
 📸 = mandatory screenshot checkpoint. Setup (PRD, README, CLAUDE.md, repo, embedding model) is complete; Step 1 is done.
@@ -482,6 +483,34 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 - *High cosine but meaning broken:* yes, two cases, both with character noise at 20%: `t2-char20` (cosine 0.909) and `t4-char20` (0.923), both labeled "meaning changed" (the judge also marked them as changed). The opposite error also occurs: `t3-char20` was labeled "kept" with cosine 0.772, below the threshold.
 - *Healthcare implications of false positives:* a false positive means the system certifies a translation as faithful when its meaning changed. In medicine such changes (a dropped negation, a changed dose, value or name) can lead to wrong decisions without anyone noticing, so false positives are the costlier error, and a cosine threshold alone (2 FP here, precision 0.33) is not safe as a gate. A false negative merely sends a good translation to review.
 - *Limitations:* only 10 samples; 8 of 10 labels are "no", so accuracy is dominated by the negative class and the positive class has only 2 examples (precision/recall rest on 2 and 3 predictions); one sample moves a metric by 0.1–0.5. The sample mixes real translation errors with pipeline failures (non-translation outputs), a single labeler with AI influence, one threshold (0.85) and one run per text. No confidence intervals or tests; conclusions are exploratory.
+
+## 🧪 Step 11 — Version B and Paired Hypothesis Testing 📸 (IN PROGRESS — 11A: preparation only)
+
+**Status.** Prepared and validated locally. **No Version B model call has been made**; `results/B.csv` and `results/ab.md` do not exist yet.
+
+**Version A vs. Version B prompts** (only the translator prompt changes; [versions/B/](versions/B/)):
+
+| | Version A (unchanged) | Version B |
+|---|---|---|
+| Prompt | one line: "Translate the text you receive from X to Y. Output only the translation." | structured, per direction: **ROLE** (professional translator from X to Y), **TASK** (identify every name, number, date and negation before translating; translate faithfully; check that every identified item is preserved), **FORMAT** (output only the final translation; no notes, lists or commentary) |
+| Directions | EN→FR, FR→HE, HE→EN | same (files `translator-fr.md`, `translator-he.md`, `translator-en.md`) |
+
+**Experimental controls** (verified by [tools/validate_versionB.py](tools/validate_versionB.py), all PASS): same four texts, five noise conditions, seed 42 and one shared noisy-input cache (hashes of the 20 recomputed inputs match the cache and the 16 Version A checkpoints); same hop order, Haiku translators, Sonnet judge with the identical judge prompt (same hash), same embedding model, metrics and rubric. Version A prompts and data are unchanged (git diff clean). Version B uses separate `runs/ckpt-B/`, `runs/log-B.jsonl`, `results/B.csv`; checkpoint fingerprints include the version and prompts, so A and B cannot overwrite or mix.
+
+**Dry run** (`py run_loop.py --version B --dry-run`, local fixtures): 20 unique stable conditions, 80 planned calls (60 Haiku + 20 Sonnet), interrupted run resumes making only the 47 missing calls, no duplicates, changed prompt or tampered input detected, no fixture leaks into real folders: PASS. Memory protection unchanged: currently ~0.65 GB free RAM, so the recommended setting is **1 worker** (the same formula as Step 8).
+
+**Hypotheses.** H0: Version B is not better than Version A. H1: Version B is better (mean of B − A > 0). α = 0.05.
+
+**Planned statistical analysis** ([ab_test.py](ab_test.py), validated on synthetic fixtures only by [tools/validate_ab.py](tools/validate_ab.py): identical versions, improvement, deterioration, missing pairs, zero variance, condition matching, input-hash mismatch, seed-0 reproducibility — all PASS; `ab_test.py` refuses to run until `results/B.csv` exists).
+- Pair A and B by (text, noise, level); the ids and the hashes of the original and noisy inputs must match, otherwise the run stops.
+- For each complete pair: difference = B − A, separately for `judge_score` and `cosine_sim`.
+- **One-sided paired permutation test:** under H0 the sign of each difference is arbitrary, so the observed mean difference is compared with the means obtained from 10,000 random sign flips (`random.Random(0)`). p = (1 + number of flips with mean ≥ observed) / (1 + 10,000); the plain proportion is also reported.
+- **Effect size** = mean(difference) / sample standard deviation of the differences (ddof = 1). It is reported as *undefined* when fewer than 2 pairs exist or the differences have zero variance (e.g., identical versions, or a constant shift); p is still reported. With very few pairs the p-value is coarse (only 2^n sign patterns).
+- Per metric: number of pairs, mean A, mean B, mean difference, p, effect size, decision at α = 0.05.
+
+**Missing data and integrity.** Primary comparison: technically completed matched pairs with measured scores in **both** versions, including genuine non-translation outputs (end-to-end). Sensitivity: only pairs structurally valid in both versions (needs `results/B-condition-status.csv`, from `tools/audit_status.py B` after the run). Excluded pairs are listed with reasons (missing in A / missing in B). Missing measurements are never imputed or scored zero. Completion rates (technical and structural) are reported separately from quality. Prompts, seeds and inputs are never changed to get around provider blocks; A's four blocked conditions (`t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`) therefore cannot be paired.
+
+**Expected limitation.** At most 16 pairs, and fewer if Version B is also blocked on the same or other conditions; non-independent pairs from four texts, one run each. Conclusions will be exploratory.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |

@@ -4,12 +4,12 @@ import csv, glob, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT)); import loop_core as lc
-V = "A"
+V = sys.argv[1] if len(sys.argv) > 1 else "A"
 META = re.compile(r"traduction|traduire|je ne (peux|vais)|texte anglais|can't help|cannot (help|translate)|I will not|I won't|I can'?t|unable to translate|new english text", re.I)
 HEB = re.compile(r"[֐-׿]")
 FR_WORDS = re.compile(r"\b(le|la|les|de|des|du|et|est|un|une|dans|pour|que|sur)\b", re.I)
 EN_WORDS = re.compile(r"\b(the|of|and|is|in|to|was|with|for|that)\b", re.I)
-ev = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "results/evidence").glob("step08b-*run*.txt"))
+ev = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "results/evidence").glob("step08b-*run*.txt" if V == "A" else "step11b-*run*.txt"))
 csv_ids = {r["id"] for r in csv.DictReader((ROOT / f"results/{V}.csv").open(encoding="utf-8", newline=""))}
 jl_ids = {json.loads(l)["id"] for l in (ROOT / f"runs/log-{V}.jsonl").read_text(encoding="utf-8").splitlines()}
 rows = []
@@ -39,7 +39,7 @@ for c in lc.conditions():
         row.update(status="partial", note="incomplete checkpoint")
     rows.append(row)
 cols = list(rows[0])
-with (ROOT / "results/A-condition-status.csv").open("w", encoding="utf-8", newline="") as f:
+with (ROOT / f"results/{V}-condition-status.csv").open("w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, cols, lineterminator="\n"); w.writeheader(); w.writerows(rows)
 n = lambda k: sum(1 for r in rows if r[k])
 print(f"Planned conditions: {len(rows)}")
