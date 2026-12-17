@@ -1,0 +1,8 @@
+# Confusion matrices vs. submitted human labels (Version A, n = 10)
+
+Positive class = *meaning preserved*. Human labels: yes = positive. Predictions: judge `meaning_preserved`; cosine >= 0.85. Human label counts: 2 yes, 8 no. Descriptive only; no significance claimed.
+
+| Method | TP | FP | TN | FN | Accuracy | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| LLM judge (meaning_preserved) | 2 | 0 | 8 | 0 | 1.000 | 1.000 | 1.000 |
+| Cosine similarity >= 0.85 | 1 | 2 | 6 | 1 | 0.700 | 0.333 | 0.500 |

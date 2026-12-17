@@ -2,7 +2,7 @@
 
 **Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Step 10 in progress (human labels pending); Steps 11–12 pending**
+> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 10 complete; Steps 11–12 pending**
 
 ## 📖 Description
 A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
@@ -48,7 +48,8 @@ screenshots/      instructor checkpoints
 noise.py          controlled noise injection (Step 5)
 judge_tools.py    Levenshtein/cosine metrics (Step 6)
 plot.py           noise sensitivity + coverage graphs (Step 9)
-label_ui.py       blind human labeling interface (Step 10A)
+label_ui.py       human labeling interface (Step 10A)
+confusion.py      confusion matrices vs human labels (Step 10B)
 run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
 tests/selftest/   instructor self-test sentences
 versions/judge.md shared judge prompt (Step 7)
@@ -73,7 +74,7 @@ Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the defau
 - [x] Step 7 — Independent LLM judge with a structured rubric
 - [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
 - [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
-- [~] Step 10 — Blind human labeling and confusion matrices 📸 — **IN PROGRESS** (10A: sample + interface ready, labels pending; matrices not computed)
+- [x] Step 10 — Human labels and confusion matrices 📸 — done on 10 samples (judge acc 1.00, cosine≥0.85 acc 0.70; labels not fully independent: AI suggestions were consulted)
 - [ ] Step 11 — Version B and paired permutation hypothesis testing 📸
 - [ ] Step 12 — Evaluation report, reflection and token cost audit
 
@@ -439,19 +440,48 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 
 *Blind evaluation note:* individual loop scores, translations and judge decisions are not shown in this README; only group aggregates (n ≥ 2) are interpreted.
 
-## 🧑‍⚕️ Step 10 — Blind Human Evaluation 📸 (IN PROGRESS — 10A: labeling prepared)
+## 🧑‍⚕️ Step 10 — Human Labels and Confusion Matrices 📸
 
-**Status.** Sampling and the labeling interface are ready; **all 10 human labels are pending** and must be entered by the student. Confusion matrices, accuracy/precision/recall are **not computed yet** (Step 10B).
+**Status.** Done: sampling (10A) and confusion analysis (10B) are complete. The 10 labels were entered by the student through the interface below.
 
 **Sampling method** ([tools/sample_human.py](tools/sample_human.py)). 10 of the **16 technically completed** Version A loops, drawn with `random.Random(1).sample` over the sorted id list. Selection reads only the id list: no judge score, cosine/Levenshtein value, text quality or expected human decision is used. The random order is kept as presentation order, so position carries no information. The sample happens to cover all five noise conditions and all four texts (checked after sampling, not used for selection).
 
 **Why all 16, not only the 11 structurally valid ones.** The study is an end-to-end evaluation of the whole pipeline, and a human should also see outputs where the pipeline failed (non-translations, language mix-ups): those are exactly the cases where a judge or cosine threshold might be wrong. Restricting to heuristically "valid" outputs would hide failure modes and depend on the automated classifier that is itself under test. The cost is that the sample mixes translation errors with pipeline failures; this is documented as a limitation. Blocked conditions have no outputs and cannot be sampled.
 
-**Files.** [results/human.csv](results/human.csv) with exactly `id,original,final,human_kept` (original = clean source text, final = actual third-hop English output, uncorrected; `human_kept` empty until labeled, then `yes`/`no`). The `id` column is the join key to `results/A.csv`; **do not open the file in an editor before labeling** (ids reveal text and noise condition).
+**Files.** [results/human.csv](results/human.csv) with exactly `id,original,final,human_kept` (original = clean source text, final = actual third-hop English output, uncorrected; `human_kept` empty until labeled, then `yes`/`no`). The `id` column is the join key to `results/A.csv`. Labeling is finished, so the ids can now be used for joining with `results/A.csv`.
 
 **Interface** ([label_ui.py](label_ui.py), Tkinter, Hebrew UI, English texts left-to-right). One pair at a time with an anonymous counter (`שאלה 3/10`), the question "האם המשמעות של הטקסט המקורי נשמרה בטקסט הסופי?", yes/no buttons, previous/next, answer revision, automatic save on every click, resume after closing, and a final confirmation (writes `results/human-submitted.txt`). It shows no ids, scores, metrics, noise information, hints or highlighted differences.
 
 **Validation** ([tools/validate_label_ui.py](tools/validate_label_ui.py), temporary fixtures only, real labels never written): 10 unique samples, all labels empty, exactly four columns, no score/ID terms in any widget, anonymous progress, immediate save, revision and resume all PASS.
+
+### 10B — Results (10 submitted labels)
+**Labels, described accurately.** [results/human.csv](results/human.csv) was validated (10 unique ids, all `yes`/`no`, unmodified): **2 yes, 8 no**. The interface itself hid all scores, but the student reports that **AI suggestions were consulted while labeling**, so these labels are **not fully independent human validation**; agreement between labels and the LLM judge in particular may be inflated by that influence.
+
+**Method.** [confusion.py](confusion.py) joins `human.csv` with `results/A.csv` by id (local Python only). Positive = meaning preserved. Predictors: (A) judge `meaning_preserved`; (B) cosine similarity ≥ 0.85. Output: [results/confusion.md](results/confusion.md) (matrices, metrics and a per-sample table) and [results/confusion.png](results/confusion.png). Undefined metrics would be reported as undefined (none occurred).
+
+| Method | TP | FP | TN | FN | Accuracy | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| LLM judge | 2 | 0 | 8 | 0 | 1.000 | 1.000 | 1.000 |
+| Cosine ≥ 0.85 | 1 | 2 | 6 | 1 | 0.700 | 0.333 | 0.500 |
+
+**Generated graph** (rows = prediction, columns = human label):
+
+![Confusion matrices](results/confusion.png)
+
+**Screenshots** (real captures):
+
+| Screenshot | What it shows |
+|---|---|
+| ![confusion.py run](screenshots/step10-confusion-run.png) | Real execution of `confusion.py` |
+| ![Matrices viewer](screenshots/step10-confusion-matrices.png) | The finished matrices graph in a viewer window |
+| ![Metrics table](screenshots/step10-metrics-table.png) | Classification metrics table (from `results/confusion.md`) |
+
+**Analysis (descriptive; no significance claimed).**
+- *Agreement:* the judge agrees with all 10 labels (accuracy 1.0); cosine ≥ 0.85 agrees with 7 of 10 (0.70). Given the AI-suggestion caveat, the judge's perfect score must not be read as independent confirmation.
+- *False positives:* judge 0, cosine 2. *False negatives:* judge 0, cosine 1.
+- *High cosine but meaning broken:* yes, two cases, both with character noise at 20%: `t2-char20` (cosine 0.909) and `t4-char20` (0.923), both labeled "meaning changed" (the judge also marked them as changed). The opposite error also occurs: `t3-char20` was labeled "kept" with cosine 0.772, below the threshold.
+- *Healthcare implications of false positives:* a false positive means the system certifies a translation as faithful when its meaning changed. In medicine such changes (a dropped negation, a changed dose, value or name) can lead to wrong decisions without anyone noticing, so false positives are the costlier error, and a cosine threshold alone (2 FP here, precision 0.33) is not safe as a gate. A false negative merely sends a good translation to review.
+- *Limitations:* only 10 samples; 8 of 10 labels are "no", so accuracy is dominated by the negative class and the positive class has only 2 examples (precision/recall rest on 2 and 3 predictions); one sample moves a metric by 0.1–0.5. The sample mixes real translation errors with pipeline failures (non-translation outputs), a single labeler with AI influence, one threshold (0.85) and one run per text. No confidence intervals or tests; conclusions are exploratory.
 
 ## 📸 Mandatory Instructor Checkpoints
 | Step | Evidence | Status |
@@ -459,7 +489,7 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 | 4 | Context leakage experiment | ✅ Captured (see below) |
 | 6 | Semantic similarity self-test | ✅ Captured (see below) |
 | 9 | Noise sensitivity graph | ✅ Captured (see Step 9 section) |
-| 10 | Confusion matrices | ⏳ Pending |
+| 10 | Confusion matrices | ✅ Captured (see Step 10 section) |
 | 11 | Statistical A/B test | ⏳ Pending |
 
 ### Step 4 — Context leakage experiment
@@ -469,7 +499,7 @@ _Pending._
 ### Step 9 — Noise sensitivity graph
 See [Step 9](#-step-9--noise-sensitivity-visualization-) (screenshots `step09-*.png`, graphs `results/noise-A.png`, `results/coverage-A.png`).
 ### Step 10 — Confusion matrices
-_Pending._
+See the Step 10 section (screenshots `step10-*.png`, graph `results/confusion.png`).
 ### Step 11 — Statistical A/B test
 _Pending._
 

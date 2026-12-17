@@ -1,0 +1,8 @@
+Confusion matrices vs submitted human labels (n=10, positive = meaning preserved)
+human labels: yes=2 no=8
+
+method                           TP FP TN FN    acc            prec             rec
+LLM judge (meaning_preserved)     2  0  8  0  1.000           1.000           1.000
+Cosine similarity >= 0.85         1  2  6  1  0.700           0.333           0.500
+
+Files: results/confusion.md, results/confusion.png

@@ -27,7 +27,7 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | 7 Independent LLM judge with a structured rubric | done | Sonnet judge on ORIG vs R3: score 1, negation lost, name changed, numbers ok; metrics equal Step 6. Valid bare JSON. n=1 test. |
 | 8 Automated execution of 20 translation loops, Version A | executed, INCOMPLETE | 16/20 technically completed (11 genuine, 4 non-translation replies, 1 mixed-language hop); 4 provider-blocked at hop 1 (t1-word40, t2-char40, t2-word40, t3-word40). 40%: 4/8 technical, 2/8 genuine. Selection bias: missing loops are all 40% noise. No imputation. See results/A-condition-status.csv. |
 | 9 Noise sensitivity visualization and analysis | done | Word noise at 20% lowers cosine/judge more than char noise at 20%; Levenshtein flat -> metrics disagree. Cosine>=0.85 yet judge rejects: seen at 0% and char 20%. Baseline depressed by non-translations; 40% too incomplete/biased (4/8, blocked) for conclusions; no significance claimed. No model calls, 0 tokens. |
-| 10 Blind human labeling and confusion matrices | IN PROGRESS | 10A: 10 of 16 completed loops sampled (seed 1, id-only selection); Tk interface ready; labels pending; no matrices yet. 0 tokens. |
+| 10 Blind human labeling and confusion matrices | done | n=10 labels (2 yes, 8 no; AI suggestions were consulted, so not fully independent). Judge TP2 FP0 TN8 FN0 (acc 1.0); cosine>=0.85 TP1 FP2 TN6 FN1 (acc 0.70, prec 0.33, rec 0.50). Cosine high but meaning broken: 2 cases (char20). Tiny n, no significance. 0 tokens. |
 | 11 Version B and paired permutation hypothesis testing | pending | — |
 | 12 Evaluation report, reflection and token cost audit | pending | — |
 
@@ -52,3 +52,4 @@ Running log of experiments, analysis, insights and token/cost tracking. Only rea
 | screenshots/step08b-*.png | Real run end states, progress log, validation | results/evidence/step08b-*.txt |
 | screenshots/step08-coverage-audit.png | Coverage audit (aggregate) | results/evidence/step08-coverage-audit.txt |
 | screenshots/step09-plot-run.png, step09-noise-figure.png, step09-coverage-figure.png, step09-validation.png | plot.py run (real), graph viewers, aggregate validation | results/evidence/step09-plot-run.txt, step09-validation.txt (viewer shots have no text log) |
+| screenshots/step10-confusion-run.png, step10-metrics-table.png, step10-confusion-matrices.png | confusion.py run, metrics table, matrices graph viewer | results/evidence/step10-*.txt |
