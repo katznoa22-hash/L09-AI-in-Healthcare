@@ -13,6 +13,8 @@ Three independent Haiku sub-agents translate four fictional healthcare texts thr
 - **Version B vs. A:** on 15 matched pairs no statistically demonstrated improvement (judge p = 0.43, cosine p = 0.22); on the 10 pairs valid in both versions B was descriptively lower. B produced no structural failures (0/15 vs. 5/16 for A) but used ~51% more output tokens per loop.
 - **Cost audit:** measured product/evaluation split of recorded tokens is 35% / 65% (CLI estimates, not billing); see below.
 
+> **Data notice:** all source texts are synthetic and fictional (see [texts/README.md](texts/README.md)); no real patient information is used, and nothing here is medical advice.
+
 ## Research question
 Does a structured prompt design (Version B) preserve medical meaning across the translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect it? (H0: B is not better than A; H1: B is better.)
 
