@@ -3,7 +3,7 @@
 **Course:** Generative AI — Lesson 09, *Evals: Evaluating AI Agents with the Translation Loop*
 **Scope:** Classroom exercise, Part B only (bonus assignment and Homework 04 are out of scope)
 **Topic:** Artificial Intelligence in Healthcare — AI-assisted medical diagnosis and preserving medical meaning across translations
-**Status:** Draft v1.0 (setup stage)
+**Status:** Final audit (Step 12). Acceptance criteria below keep their original wording; each is annotated with its measured status.
 
 ## 1. Objectives
 1. Build a multi-agent translation loop and measure how faithfully meaning survives round-trip translation.
@@ -65,17 +65,17 @@ Sampled outputs → Blind human labels → Confusion matrices → Permutation te
 8. **Cost and conclusions:** tabulate tokens/cost; interpret results honestly, including limitations.
 
 ## 8. Acceptance Criteria
-- [ ] Environment, repo and embedding model (384-dim) verified.
-- [ ] Four texts meet word-count and genre requirements.
-- [ ] 20 loops per version completed and logged. *Version A: 16/20 technically completed (11 genuine); 4 provider-blocked, documented in README and `results/A-condition-status.csv`.*
-- [ ] All five noise conditions evaluated with seed 42.
-- [ ] Metrics reproducible by re-running scripts.
-- [ ] Human evaluation of exactly 10 blind samples (seed 1) recorded.
-- [ ] Confusion matrices with accuracy, precision, recall produced.
-- [ ] Permutation test: 10,000 flips, seed 0, one-sided p-value and effect size reported.
-- [ ] Token/cost analysis completed.
-- [ ] Five mandatory screenshots captured (Steps 4, 6, 9, 10, 11).
-- [ ] README updated with real results only; no fabricated data.
+- [x] Environment, repo and embedding model (384-dim) verified.
+- [x] Four texts meet word-count and genre requirements (84–93 words by whitespace split).
+- [ ] 20 loops per version completed and logged. **UNMET:** Version A 16/20 technically completed (11 structurally valid), Version B 15/20 (15 valid); the remaining conditions were refused by the provider safety filter and are documented in `results/A-condition-status.csv` / `B-condition-status.csv`.
+- [~] All five noise conditions evaluated with seed 42. **PARTIAL:** all five were attempted; the 40% conditions are incomplete (A 4/8, B 3/8 technically completed).
+- [x] Metrics reproducible by re-running scripts (`tools/verify_final.py` recomputes every reported number; LLM outputs themselves are not deterministic).
+- [~] Human evaluation of exactly 10 blind samples (seed 1) recorded. **PARTIAL:** 10 samples, seed 1, scores hidden in the interface, but AI suggestions were consulted during labeling, so the labels are not independent.
+- [x] Confusion matrices with accuracy, precision, recall produced.
+- [x] Permutation test: 10,000 flips, seed 0, one-sided p-value and effect size reported (15 primary and 10 sensitivity pairs; no significant improvement).
+- [x] Token/cost analysis completed (CLI estimates only; some usage not recorded, see `results/token-audit.md`).
+- [x] Five mandatory screenshots captured (Steps 4, 6, 9, 10, 11). Some are labeled saved-log or rendered views; the live Version B run capture was deleted (lock screen).
+- [x] README updated with real results only; no fabricated data.
 
 ## 9. Deliverables
 `PRD.md`, `README.md`, `CLAUDE.md`, agent definitions (`.claude/agents/`), texts, prompt versions A/B, run logs, result tables and graphs, screenshots, and a private GitHub repository `L09-AI-in-Healthcare`.

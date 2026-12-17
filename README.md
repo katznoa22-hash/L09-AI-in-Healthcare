@@ -1,85 +1,92 @@
 # 🩺 L09-AI-in-Healthcare
 
-**Evaluating AI agents with the Translation Loop — preserving medical meaning across languages.**
+**Evaluating AI agents with the Translation Loop — does medical meaning survive English → French → Hebrew → English?**
 
-> Lesson 09 — *Evals* · Individual assignment · Status: **Steps 1–7 and 9 complete; Step 8 executed with incomplete coverage (see audit); Steps 1–11 complete (Step 8 with incomplete coverage); Step 12 pending**
+> Lesson 09 (*Evals*) · individual assignment, Part B · classroom stages 1–12 · documents: [PRD.md](PRD.md) · [evals.md](evals.md) (one-page report) · [results/final-audit.md](results/final-audit.md)
 
-## 📖 Description
-A multi-agent pipeline translates fictional healthcare texts **English → French → Hebrew → English** using three independent Haiku sub-agents. A separate Sonnet judge, string/embedding metrics and blind human labels measure how much medical meaning survives. Two prompt designs (A: simple, B: structured) are compared statistically.
+## Executive summary
+Three independent Haiku sub-agents translate four fictional healthcare texts through a three-hop loop; an independent Sonnet judge, Levenshtein and cosine similarity, ten human labels and a paired permutation test measure how much meaning survives. Everything below comes from saved run files and local Python.
 
-## 🏥 Motivation
-AI-assisted diagnosis increasingly crosses language boundaries. A mistranslated dosage, symptom or negation can change a clinical meaning, so faithfully measuring meaning preservation matters.
+- **Coverage is incomplete.** Version A completed 16 of 20 planned loops and Version B 15 of 20; the missing loops were refused by the provider's safety filter and are all 40%-noise conditions (selection bias).
+- **Noise:** word noise at 20% lowered cosine and judge scores more than character noise at 20%, while Levenshtein barely moved (descriptive, n ≤ 4).
+- **Metrics vs. humans (n = 10, AI-assisted labels):** judge accuracy 1.00; cosine ≥ 0.85 accuracy 0.70 with 2 false positives — a high cosine did not guarantee preserved meaning.
+- **Version B vs. A:** on 15 matched pairs no statistically demonstrated improvement (judge p = 0.43, cosine p = 0.22); on the 10 pairs valid in both versions B was descriptively lower. B produced no structural failures (0/15 vs. 5/16 for A) but used ~51% more output tokens per loop.
+- **Cost audit:** measured product/evaluation split of recorded tokens is 35% / 65% (CLI estimates, not billing); see below.
 
-## ❓ Research Question
-Does a structured prompt design (Version B) preserve medical meaning across the translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect it? See [PRD.md](PRD.md). Evaluation log: [evals.md](evals.md).
+## Research question
+Does a structured prompt design (Version B) preserve medical meaning across the translation loop significantly better than simple prompts (Version A), and how do noise and context leakage affect it? (H0: B is not better than A; H1: B is better.)
 
-## 🧰 Technology Stack
-Python 3.13 · uv · sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`) · Claude Haiku (translators) · Claude Sonnet (judge) · Claude Code · Git/GitHub · matplotlib
+## Motivation
+AI-assisted diagnosis increasingly crosses language boundaries. A mistranslated dosage, symptom or negation can change a clinical meaning, so a translation pipeline must be evaluated on meaning, not only on surface similarity. All texts are fictional; no patient data is used.
 
-## 🏗️ Architecture
+## Technology stack
+Python 3.13 · `uv` · sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`, 384-d, local cache, never committed) · rapidfuzz · matplotlib · Claude Code sub-agents (Haiku translators, Sonnet judge) · Tkinter (labeling UI) · Git/GitHub.
+
+## System architecture
 ```mermaid
 flowchart LR
-    T[Original EN text] --> N[Noise injector<br/>seed 42]
-    N --> A1[Haiku EN→FR]
-    A1 --> A2[Haiku FR→HE]
-    A2 --> A3[Haiku HE→EN]
-    A3 --> B[Back-translation]
-    T --> M
-    B --> M[Metrics]
+    T[Original EN text] --> N[Noise injector<br/>char/word, seed 42]
+    N --> A1[Haiku EN to FR]
+    A1 --> A2[Haiku FR to HE]
+    A2 --> A3[Haiku HE to EN]
+    A3 --> F[Final English text]
+    T --> M[Metrics]
+    F --> M
     M --> L[Levenshtein]
     M --> C[Cosine sim/dist]
-    M --> J[Sonnet judge 1–5]
-    B --> H[Blind human eval<br/>10 samples, seed 1]
-    H --> CM[Confusion matrices]
+    M --> J[Sonnet judge 1-5]
+    F --> H[Human labels<br/>10 samples, seed 1]
+    H --> CM[Confusion matrices<br/>judge and cosine >= 0.85]
     J --> CM
     C --> CM
-    L --> S[Permutation test A vs B<br/>10,000 flips, seed 0]
-    J --> S
+    J --> S[Paired permutation test A vs B<br/>10,000 flips, seed 0]
+    C --> S
 ```
 
-## 📁 Project Structure
-```
-.claude/agents/   agent definitions
-texts/            four fictional source texts
-versions/A, B/    prompt versions
-runs/             raw run logs
-results/          metrics, tables, graphs
-screenshots/      instructor checkpoints
-noise.py          controlled noise injection (Step 5)
-judge_tools.py    Levenshtein/cosine metrics (Step 6)
-plot.py           noise sensitivity + coverage graphs (Step 9)
-label_ui.py       human labeling interface (Step 10A)
-confusion.py      confusion matrices vs human labels (Step 10B)
-ab_test.py        paired permutation test A vs B (Step 11)
-run_loop.py       experiment orchestrator (+ loop_core.py, loop_dryrun.py)
-tests/selftest/   instructor self-test sentences
-versions/judge.md shared judge prompt (Step 7)
-tools/            validation and screenshot utilities
-PRD.md  README.md  evals.md  CLAUDE.md
-```
-
-## ⚙️ Installation
+## Installation and reproduction
+Requirements: Windows, Python 3.13, [`uv`](https://docs.astral.sh/uv/), Git, Claude Code (only for the paid model runs). Model weights live in the default Hugging Face cache and are not committed.
 ```powershell
-winget install --id GitHub.cli -e      # GitHub CLI
-uv run --with sentence-transformers python -c "from sentence_transformers import SentenceTransformer as S; S('paraphrase-multilingual-MiniLM-L12-v2'); print('MODEL READY')"
+git clone https://github.com/katznoa22-hash/L09-AI-in-Healthcare.git ; cd L09-AI-in-Healthcare
+uv run run_loop.py --version B --dry-run     # local fixtures only, no model calls
+uv run plot.py                               # results/noise-A.png, coverage-A.png, noise-summary-A.csv
+uv run confusion.py                          # results/confusion.md / .png from human.csv + A.csv
+uv run ab_test.py                            # results/ab.md, ab-comparison.png (10,000 flips, seed 0)
+py tools/verify_final.py                     # independent recomputation of all reported numbers
+py tools/token_audit.py                      # results/token-audit.md
+py tools/audit_repo.py                       # links, images, files, line limits, secrets scan
+uv run judge_tools.py --selftest             # instructor self-test (loads the local embedding model)
 ```
-Requires Python 3.13, `uv`, Git and Claude Code. Model weights stay in the default local cache and are not committed.
+None of these starts a paid model call. The experiments themselves were run once with `uv run run_loop.py --version A|B --workers 1` (resumable checkpoints under `runs/ckpt-*`; they need an authenticated Claude Code session and are **not** needed to reproduce the analysis, which reads the saved `runs/` and `results/` files). The labeling interface is `py label_ui.py`.
 
-## ✅ Progress (12 classroom steps)
-- [x] Step 1 — Project setup and local embedding model
-- [x] Step 2 — Create four English evaluation texts
-- [x] Step 3 — Create three translation sub-agents, Version A
-- [x] Step 4 — First translation loop and context leakage experiment 📸
-- [x] Step 5 — Controlled character and word noise injection
-- [x] Step 6 — Semantic similarity and Levenshtein evaluation 📸
-- [x] Step 7 — Independent LLM judge with a structured rubric
-- [~] Step 8 — Automated execution of 20 translation loops, Version A — **executed with INCOMPLETE coverage**: 16/20 technically completed (11 genuine translations, 4 non-translation replies, 1 mixed-language deviation); **4 provider-blocked, not executed: `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40`**
-- [x] Step 9 — Noise sensitivity visualization and analysis 📸 — done on the 16 technically completed loops (n=4/4/3/4/1; see Step 8 audit)
-- [x] Step 10 — Human labels and confusion matrices 📸 — done on 10 samples (judge acc 1.00, cosine≥0.85 acc 0.70; labels not fully independent: AI suggestions were consulted)
-- [x] Step 11 — Version B and paired permutation test 📸 — done: B completed 15/20 (5 provider-blocked); 15 matched pairs; no statistically demonstrated improvement (judge p=0.43, cosine p=0.22)
-- [ ] Step 12 — Evaluation report, reflection and token cost audit
+## Repository structure
+```
+.claude/agents/   translator-fr/he/en (Haiku) and judge (Sonnet) definitions
+texts/            four fictional source texts (t1-t4)
+versions/A, B/    prompt versions (A simple; B structured); versions/judge.md shared judge prompt
+runs/             raw run logs, per-loop checkpoints (ckpt-A, ckpt-B), noisy inputs
+results/          A.csv, B.csv, status tables, human.csv, confusion/ab reports, graphs, evidence, audits
+screenshots/      real captures for the instructor checkpoints
+noise.py judge_tools.py run_loop.py (+ loop_core.py, loop_dryrun.py)   core pipeline (each <= 150 lines for the first three)
+plot.py confusion.py ab_test.py label_ui.py                             analysis and labeling
+tools/            validators, screenshot automation, audits
+PRD.md README.md evals.md CLAUDE.md
+```
 
-📸 = mandatory screenshot checkpoint. Setup (PRD, README, CLAUDE.md, repo, embedding model) is complete; Step 1 is done.
+## The 12 classroom stages
+- [x] 1 Project setup and local embedding model
+- [x] 2 Four English evaluation texts
+- [x] 3 Three translation sub-agents (Version A)
+- [x] 4 First loop and context leakage experiment 📸
+- [x] 5 Controlled character and word noise
+- [x] 6 Semantic similarity and Levenshtein evaluation 📸
+- [x] 7 Independent LLM judge with a structured rubric
+- [~] 8 20 loops, Version A — **executed with incomplete coverage: 16/20** (4 provider-blocked)
+- [x] 9 Noise sensitivity visualization and analysis 📸
+- [x] 10 Human labels and confusion matrices 📸 (labels AI-assisted, n = 10)
+- [~] 11 Version B and paired permutation test 📸 — **executed: B completed 15/20** (5 provider-blocked); 15 matched pairs
+- [x] 12 Evaluation report, reflection and token cost audit ([evals.md](evals.md), [final audit](results/final-audit.md))
+
+📸 = mandatory screenshot checkpoint. Still outside this repository: the personal PDF on the instructor template (not created yet) and the instructor-access check before submission.
 
 ## 🧪 Setup Evidence
 Real capture (via `tools/shot.py`) of the embedding model check — raw output in [results/evidence](results/evidence/setup-embedding-model-check.txt):
@@ -254,6 +261,8 @@ Sentences (from [tests/selftest](tests/selftest/)): ORIG = "Dr. Cohen did not ap
 
 ![Similarity self-test](screenshots/step06-similarity-selftest.png)
 
+![judge_tools validation](screenshots/step06-validation.png)
+
 Validation (95 lines ≤ 150; identical texts → sim ≈ 1, dist ≈ 0; dist = 1 − sim; order-independent; CLI returns valid JSON; local model, 384-dim) passed — [validation screenshot](screenshots/step06-validation.png), raw output in [results/evidence](results/evidence/step06-validation.txt).
 
 ### The measurement paradox
@@ -311,7 +320,7 @@ Summary data: [results/step7_judge_run.json](results/step7_judge_run.json); raw 
 [run_loop.py](run_loop.py) (127 lines) is a deterministic Python orchestrator; helpers live in [loop_core.py](loop_core.py) and the local validator in [loop_dryrun.py](loop_dryrun.py). No extra LLM orchestration is used.
 
 ```powershell
-uv run run_loop.py --version A [--workers 4]   # real run, resumes automatically (not yet executed)
+uv run run_loop.py --version A [--workers 4]   # real run, resumes automatically (executed in Step 8B)
 uv run run_loop.py --version A --dry-run       # local validation, no model calls
 ```
 **Grid.** 4 texts × {none, char 20%, char 40%, word 20%, word 40%} = **20 loops** (IDs such as `t1-none00`, `t3-char40`, stable across versions). Noise (seed 42) is applied only to the input of the first translator; the noisy texts are cached in `runs/noisy/` so Versions A and B receive identical inputs.
@@ -384,6 +393,8 @@ Totals: 64 calls, 132 input + 81,323 cache-write + 12,976 cache-read tokens, 40,
 ![First attempt end state (live console)](screenshots/step08b-first-attempt.png)
 ![Resume attempt end state (live console)](screenshots/step08b-resume-run.png)
 ![Output validation](screenshots/step08b-validation.png)
+
+![End state of the Version A run window (live console, bottom part)](screenshots/step08b-experiment-run.png)
 
 The first and third images are live consoles at the end of each real run (showing the provider refusals); the progress log image is a view of the saved run log; the validation image is a live run of `tools/validate_run.py`.
 
@@ -564,30 +575,38 @@ Blocked conditions: A — `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40` (re
 - *Was the extra token use justified?* B used about 51% more output tokens per completed loop (3,877 vs 2,561), about 27% more call time per loop (30.5 s vs 23.9 s) and about 10% more estimated cost per loop (the Sonnet judge dominates cost), without a demonstrated quality gain; so on this evidence the extra consumption is not justified, with the caveat that the test has little power.
 - *Limitations:* 15 (10) pairs from only 4 source texts, each text reused across noise levels, so pairs are not independent and the sign-flip test assumes exchangeability that is only approximate; one run per condition and one judge; p-values are coarse (limited sign patterns); non-significance is not evidence of equivalence. No data or seeds were altered to seek significance.
 
-## 📸 Mandatory Instructor Checkpoints
-| Step | Evidence | Status |
-|------|----------|--------|
-| 4 | Context leakage experiment | ✅ Captured (see below) |
-| 6 | Semantic similarity self-test | ✅ Captured (see below) |
-| 9 | Noise sensitivity graph | ✅ Captured (see Step 9 section) |
-| 10 | Confusion matrices | ✅ Captured (see Step 10 section) |
-| 11 | Statistical A/B test | ✅ Captured (see Step 11 section) |
+## 💰 Token and cost audit (10/90)
+Measured from recorded usage ([results/token-audit.md](results/token-audit.md), [results/verification.md](results/verification.md)); costs are Claude Code CLI estimates, not billing.
 
-### Step 4 — Context leakage experiment
-_Pending — screenshot to be added in `screenshots/`._
-### Step 6 — Semantic similarity self-test
-_Pending._
-### Step 9 — Noise sensitivity graph
-See [Step 9](#-step-9--noise-sensitivity-visualization-) (screenshots `step09-*.png`, graphs `results/noise-A.png`, `results/coverage-A.png`).
-### Step 10 — Confusion matrices
-See the Step 10 section (screenshots `step10-*.png`, graph `results/confusion.png`).
-### Step 11 — Statistical A/B test
-See the Step 11 section (screenshots `step11b-*.png`, graph `results/ab-comparison.png`, table `results/ab.md`).
+| Category | Calls | Input | Cache write | Cache read | Output | Total tokens | Est. cost |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Product: baseline A translators (+ Step 4 loop) | 51 | 106 | 65,910 | 3,935 | 40,886 | 110,837 (34.8%) | $0.031 (10.0%) |
+| Evaluation: judges + Version B translators | 78 | 160 | 113,907 | 30,241 | 63,532 | 207,840 (65.2%) | $0.278 (90.0%) |
 
-## 📊 Results & Analysis
-- Results summary: _pending_
-- Version A vs. B: _pending_
-- Token usage and cost: _pending_
-- Conclusions and limitations: _pending_
+The measured split is 35/65 by total tokens, 39/61 by output tokens and 12/88 by cache reads. The 10/90 *cost* split mostly reflects the higher Sonnet price of the judge and is not evidence for the conceptual 10/90 principle (about 10% of effort on the product, 90% on evaluation). Not recorded: the Step 4 same-session translation, the Step 7 orchestrator session, failed (refused) calls and the main coding conversation. One successful hop inside a blocked Version B loop (`t1-word40`) is included here and in `B-usage-summary.json` (`partial_blocked_loops_usage`). B vs. A: total recorded cost +$0.006; per completed loop +10% cost, +51% output tokens, +27% call time.
 
-No results are reported until they are produced by real experiment runs.
+## 🔎 Main findings
+1. Word noise at 20% damaged semantic similarity and judge scores more than character noise at 20%; Levenshtein was nearly flat — the three metrics disagree (Step 9).
+2. A cosine threshold of 0.85 is not a safe meaning check: two of ten labeled samples had cosine > 0.9 but changed meaning (Step 10).
+3. The judge matched all ten labels, but the labels were produced with AI suggestions, so this is not independent validation.
+4. Version B did not show a statistically demonstrated improvement (Step 11); non-significance is not evidence that B is worse, and the study has little power.
+5. Provider refusals at 40% noise made the heaviest-noise results unobservable and biased.
+
+## 🪞 Limitations and reflection
+- **Data:** four source texts reused across noise levels (dependent observations), one run per condition, ten human labels.
+- **Coverage:** A 16/20 and B 15/20 technically completed; blocked conditions are all at 40% noise; structural validity is an automated heuristic.
+- **Human labels:** the interface hid every score, but AI suggestions were consulted during labeling, so the labels are not independent ground truth.
+- **Evidence:** the screenshot taken during the live Version B run captured a Windows lock screen and was deleted; the run is documented by its raw log and labeled saved-log views. Several Step 4 images are rendered views of saved results and are labeled as such.
+- **Process:** the Step 7 judge test was invoked through a headless session with a Haiku orchestrator because a freshly created agent was not callable in the same turn; a cache clean in Step 6 (uv cache only) was disclosed and then forbidden.
+- **Reflection:** building the evaluation harness took far more effort than the translators themselves, which matches the 10/90 idea qualitatively. Surface metrics were easy to compute and easy to misread, the judge looked best but was checked only against assisted labels, and provider safety filters can silently shape which conditions are observable. A stronger design would use more texts and repetitions, independent human raters and a negation/entity check beside cosine.
+
+## ✅ Mandatory screenshot checkpoints (audit)
+| Step | Evidence in this README | Kind |
+|---|---|---|
+| 4 | [agent invocations](screenshots/step04-agent-invocations.png) (live console report from real transcripts), five versions ([1](screenshots/step04-translation-loop-1.jpg), [2](screenshots/step04-translation-loop-2.jpg)) and [comparison](screenshots/step04-context-comparison.jpg) | console capture + rendered views of saved results |
+| 6 | [self-test](screenshots/step06-similarity-selftest.png): Levenshtein, cosine similarity, cosine distance | live console |
+| 9 | [graph viewer](screenshots/step09-noise-figure.png), [plot.py run](screenshots/step09-plot-run.png), analysis of metric disagreements | live console + viewer |
+| 10 | [matrices viewer](screenshots/step10-confusion-matrices.png), [confusion.py run](screenshots/step10-confusion-run.png), [metrics table](screenshots/step10-metrics-table.png) | live console + viewer |
+| 11 | [ab_test.py run](screenshots/step11b-ab-test.png), [A/B graph](screenshots/step11b-ab-graph.png), [validation](screenshots/step11b-validation.png), run log views | live console + saved-log views |
+
+Documents: [PRD.md](PRD.md) · [evals.md](evals.md) · [results/final-audit.md](results/final-audit.md) · [results/evals-tracker.md](results/evals-tracker.md) (archived per-step tracker).

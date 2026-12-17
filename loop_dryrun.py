@@ -44,7 +44,14 @@ def stub_metrics(pairs):  # used only when RAM is too low to load the real embed
     return [{"cosine_sim": 0.9, "levenshtein_sim": 0.8, "cosine_dist": 0.1} for _ in pairs], 1
 
 
+def _snap(version):
+    """Fingerprint of the real outputs of a version (files, sizes, mtimes) so a dry run can prove it touched nothing."""
+    files = sorted((lc.ROOT / "runs" / f"ckpt-{version}").glob("*.json")) + [lc.ROOT / "results" / f"{version}.csv", lc.ROOT / "runs" / f"log-{version}.jsonl"]
+    return [(f.name, f.stat().st_size, f.stat().st_mtime_ns) for f in files if f.exists()]
+
+
 def main(version):
+    real_before = _snap(version)
     import run_loop
     prompts = lc.load_prompts("A")  # fixture prompts (Version A files) so Version B can be dry-run before it exists
     conds = lc.conditions()
@@ -104,8 +111,7 @@ def main(version):
           "checkpoint compatibility: changed prompt is detected and refused")
     (tmp / "runs" / "noisy" / "t1-char20.txt").write_text("tampered", encoding="utf-8")
     check(_raises(lambda: run_loop.run(version, tmp, 4, FakeClaude(sample), metrics, quiet, prompts), lc.IncompatibleCheckpoint), "tampered cached noisy input is detected")
-    check(not (lc.ROOT / "runs" / f"ckpt-{version}").exists() and not (lc.ROOT / "results" / f"{version}.csv").exists(),
-          "no fixtures leaked into real runs/ or results/ (production checkpoints untouched)")
+    check(_snap(version) == real_before, "no fixtures leaked into real runs/ or results/ (real checkpoints, CSV and log unchanged)")
     shutil.rmtree(tmp, ignore_errors=True)
     n = (lc.ROOT / "run_loop.py").read_text(encoding="utf-8").count("\n")
     check(n <= 150, f"run_loop.py has {n} lines (<= 150); loop_core.py {(lc.ROOT / 'loop_core.py').read_text(encoding='utf-8').count(chr(10))}, loop_dryrun.py (helper)")

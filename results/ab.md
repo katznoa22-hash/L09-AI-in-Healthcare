@@ -35,6 +35,8 @@ Matched pairs with scores in both versions: **15**. Excluded: 5.
 | CLI cost estimate (USD, not billing) | 0.1512 | 0.1561 |
 | Summed call time (s) | 383 | 457 |
 
+Version B totals above cover completed loops only. Additional recorded usage in blocked loops t1-word40: 1 successful call(s), 4 in / 1,650 out (+2,675 cache write), $0.0014 estimate. Failed calls have no usage record.
+
 ## Primary: all technically completed matched pairs (end-to-end, incl. non-translation outputs)
 
 | Metric | Pairs | Mean A | Mean B | Mean diff (B-A) | p (one-sided) | p (plain) | Effect size | p < 0.05 |

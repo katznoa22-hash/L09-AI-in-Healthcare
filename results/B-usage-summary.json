@@ -1,5 +1,16 @@
 {
  "version": "B",
+ "partial_blocked_loops_usage": {
+  "loops": [
+   "t1-word40"
+  ],
+  "input_tokens": 4,
+  "output_tokens": 1650,
+  "cache_creation_input_tokens": 2675,
+  "cache_read_input_tokens": 0,
+  "cost_usd_estimate": 0.00136,
+  "calls": 1
+ },
  "complete_loops": 15,
  "missing": [
   "t1-char40",

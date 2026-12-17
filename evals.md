@@ -1,57 +1,39 @@
-# evals.md — Evaluation Log
+# Evals Report — AI in Healthcare: Preserving Medical Meaning Across Translations
 
-Running log of experiments, analysis, insights and token/cost tracking. Only real results are recorded.
+## 1. Experimental setup
+- **Loop:** English → French → Hebrew → English with three independent Haiku sub-agents (one per hop). **Judge:** independent Sonnet agent, 1–5 rubric, never sees translator reasoning.
+- **Data:** 4 fictional healthcare texts (academic, news, informal, factual; 84–93 words) × 5 conditions (none, char 20/40%, word 20/40%), noise seed 42 = 20 planned loops per version.
+- **Versions:** A = one-line prompts; B = structured ROLE/TASK/FORMAT prompts (identify names, numbers, dates, negations, verify). Same texts, inputs, models, judge prompt, metrics.
+- **Metrics:** normalized Levenshtein, cosine (`paraphrase-multilingual-MiniLM-L12-v2`, 384-d; threshold 0.85), judge score. Human check: 10 samples (seed 1).
 
-## Token and cost tracker
-| Step | Model | Input tokens | Output tokens | Cost (USD) | Notes |
-|------|-------|--------------|---------------|-----------|-------|
-| 1 | — | 0 | 0 | 0.00 | Setup only; no paid experiment calls |
-| 2 | — | 0 | 0 | 0.00 | Texts written and validated locally with Python |
-| 3 | — | 0 | 0 | 0.00 | Agents defined; registration check made no model reply |
-| 4 | Haiku x3 | 6 (+6,514 cache-write, +2,764 cache-read) | 3,041 | n/a | From real transcripts; price not verified, so cost not computed. Same-session translation by main session: usage not separately available |
-| 5 | — | 0 | 0 | 0.00 | Deterministic Python only; no model calls |
-| 6 | — | 0 | 0 | 0.00 | Local embedding model only; no API calls |
-| 8A | — | 0 | 0 | 0.00 | Local dry run with fixtures only; no model calls |
-| 11B | Haiku x45, Sonnet x15 | 120 (+80,507 cache-write, +11,018 cache-read) | 58,157 | 0.1561 (CLI estimate, not billing) | Version B, 15/20 loops; ~3,877 out tokens/loop vs A 2,561; 5 refused conditions recorded no usage |
-| 8B | Haiku x48, Sonnet x16 | 132 (+81,323 cache-write, +12,976 cache-read) | 40,984 | 0.1512 (CLI estimate, not billing) | 16 loops; failed refused calls recorded no usage |
-| 7 | Sonnet (judge) | 4 (+8,798 cache-write, +7,418 cache-read) | 586 | 0.0389 (CLI-reported, whole headless session incl. Haiku orchestrator) | Judge-only cost not separable |
+## 2. Results
+| | Version A | Version B |
+|---|--:|--:|
+| Technically completed loops (of 20) | 16 | 15 |
+| Structurally valid translations (heuristic) | 11 | 15 |
+| Provider-blocked conditions | 4 | 5 |
+| **Primary: 15 matched pairs** — mean judge (1–5) | 2.333 | 2.467 (p = 0.433, d = 0.10) |
+| **Primary: 15 matched pairs** — mean cosine | 0.751 | 0.791 (p = 0.219, d = 0.23) |
+| Sensitivity: 10 valid-in-both pairs — judge / cosine | 2.700 / 0.800 | 2.400 / 0.764 (p = 1.00 / 0.92) |
 
-## Per-step analysis
-| Step | Status | Findings / insights |
-|------|--------|---------------------|
-| 1 Project setup and local embedding model | done | Embedding model verified: 384 dimensions. |
-| 2 Create four English evaluation texts | done | All four texts pass validation (60–100 words; t4 has 2 names, 7 numbers, 1 date, 4 negations). Synthetic data only. |
-| 3 Create three translation sub-agents, Version A | done | 3 Haiku agents (Read only), one-line prompts; registration verified from a fresh session. |
-| 4 First translation loop and context leakage experiment | done | Blind vs same-session outputs nearly identical (9/12 items equal); same-session marginally closer. Numbers and hedge preserved; "suggests" became "shows" in blind (potential semantic shift). Differences descriptively small; significance not tested (n=1); no causal claim. |
-| 5 Controlled character and word noise injection | done | noise.py (102 lines, stdlib). Seed 42 reproducible, seed 7 differs, level 0 identity, punctuation preserved. t4: char 83/414 letters (20%), word 18/88 words (20%). |
-| 6 Semantic similarity and Levenshtein evaluation | done | Self-test matches instructor refs: ORIG/R1 L=0.7342 cos=0.9838; ORIG/R3 L=0.7595 cos=0.6845 (dist 0.3155). Levenshtein ranks wrong R3 higher; cosine does not, but still gives 0.83 when "not" is removed and 0.98 for because→although. |
-| 7 Independent LLM judge with a structured rubric | done | Sonnet judge on ORIG vs R3: score 1, negation lost, name changed, numbers ok; metrics equal Step 6. Valid bare JSON. n=1 test. |
-| 8 Automated execution of 20 translation loops, Version A | executed, INCOMPLETE | 16/20 technically completed (11 genuine, 4 non-translation replies, 1 mixed-language hop); 4 provider-blocked at hop 1 (t1-word40, t2-char40, t2-word40, t3-word40). 40%: 4/8 technical, 2/8 genuine. Selection bias: missing loops are all 40% noise. No imputation. See results/A-condition-status.csv. |
-| 9 Noise sensitivity visualization and analysis | done | Word noise at 20% lowers cosine/judge more than char noise at 20%; Levenshtein flat -> metrics disagree. Cosine>=0.85 yet judge rejects: seen at 0% and char 20%. Baseline depressed by non-translations; 40% too incomplete/biased (4/8, blocked) for conclusions; no significance claimed. No model calls, 0 tokens. |
-| 10 Blind human labeling and confusion matrices | done | n=10 labels (2 yes, 8 no; AI suggestions were consulted, so not fully independent). Judge TP2 FP0 TN8 FN0 (acc 1.0); cosine>=0.85 TP1 FP2 TN6 FN1 (acc 0.70, prec 0.33, rec 0.50). Cosine high but meaning broken: 2 cases (char20). Tiny n, no significance. 0 tokens. |
-| 11 Version B and paired permutation hypothesis testing | done | B completed 15/20 (5 blocked; A 16/20). 15 pairs: judge A 2.33 B 2.47 p=0.433 d=0.10; cosine A 0.751 B 0.791 p=0.219 d=0.23 -> improvement NOT statistically demonstrated. Sensitivity (10 valid-in-both pairs): B lower, p>=0.92. B had 0 structural failures vs 5 in A (heuristic). Extra ~51% output tokens not justified. Small n, repeated texts. |
-| 12 Evaluation report, reflection and token cost audit | pending | — |
+**H0:** B is not better than A; **H1:** B is better (one-sided paired permutation, 10,000 sign flips, seed 0, α = 0.05). **Conclusion:** improvement was *not statistically demonstrated* (not evidence that B is worse). **Human labels (n = 10; 2 yes, 8 no):** judge TP 2 / FP 0 / TN 8 / FN 0 (acc 1.00); cosine ≥ 0.85 TP 1 / FP 2 / TN 6 / FN 1 (acc 0.70, precision 0.33, recall 0.50). **Noise:** word noise at 20% lowered cosine and judge more than character noise; Levenshtein barely moved (descriptive, n ≤ 4).
+Files: [A.csv](results/A.csv) · [B.csv](results/B.csv) · [noise-A.png](results/noise-A.png) · [confusion.md](results/confusion.md) · [confusion.png](results/confusion.png) · [ab.md](results/ab.md) · [verification](results/verification.md) · [README](README.md)
 
-## Evidence log
-| File | Description | Raw output |
-|------|-------------|-----------|
-| screenshots/setup-embedding-model-check.png | Embedding model verification (384-dim) | results/evidence/setup-embedding-model-check.txt |
-| screenshots/step02-dataset-validation.png | Dataset validation table | results/evidence/step02-dataset-validation.txt |
-| screenshots/step03-agents-registered.png | Agent registration | results/evidence/step03-agents-registered.txt |
-| screenshots/step03-agent-validation.png | Agent config validation | results/evidence/step03-agent-validation.txt |
-| screenshots/step04-agent-invocations.png | 3 real sub-agent calls (from transcripts) | results/evidence/step04-agent-invocations.txt |
-| screenshots/step04-translation-loop-1/2.jpg | Five versions (saved results) | runs/t1-loop.md |
-| screenshots/step04-context-comparison.jpg | Comparison table (saved results) | results/step4_comparison.md |
-| screenshots/step05-*.png | Noise demos (char, word) and validation | results/evidence/step05-*.txt |
-| screenshots/step06-similarity-selftest.png | Instructor self-test (mandatory) | results/evidence/step06-similarity-selftest.txt |
-| screenshots/step06-validation.png | judge_tools validation | results/evidence/step06-validation.txt |
-| screenshots/step07-judge-agent.png | Judge registered | results/evidence/step07-judge-agent.txt |
-| screenshots/step07-judge-validation.png | Judge config validation | results/evidence/step07-judge-validation.txt |
-| screenshots/step07-judge-result.png | Judge call + JSON | results/evidence/step07-judge-result.txt |
-| screenshots/step08a-dry-run.png | Dry-run validation | results/evidence/step08a-dry-run.txt |
-| screenshots/step08a-precheck.png | RAM/auth/estimate precheck | results/evidence/step08a-precheck.txt |
-| screenshots/step08b-*.png | Real run end states, progress log, validation | results/evidence/step08b-*.txt |
-| screenshots/step08-coverage-audit.png | Coverage audit (aggregate) | results/evidence/step08-coverage-audit.txt |
-| screenshots/step09-plot-run.png, step09-noise-figure.png, step09-coverage-figure.png, step09-validation.png | plot.py run (real), graph viewers, aggregate validation | results/evidence/step09-plot-run.txt, step09-validation.txt (viewer shots have no text log) |
-| screenshots/step10-confusion-run.png, step10-metrics-table.png, step10-confusion-matrices.png | confusion.py run, metrics table, matrices graph viewer | results/evidence/step10-*.txt |
-| screenshots/step11b-*.png | B run log views, live validation/audit/ab_test, A/B graph | results/evidence/step11b-*.txt |
+## 3. Metric limitations
+- **Levenshtein:** misleading when a faithful paraphrase changes many characters (low score) or when a dropped "not" leaves most characters intact (high score).
+- **Cosine:** misleading because embeddings stay close for sentences that differ by a negation, name or number (two loops had cosine > 0.9 yet were labeled "meaning changed").
+- **LLM judge:** one model with one rubric and an ordinal scale; it can be prompt-sensitive, share biases with the translators and cannot check ground truth (its agreement here may be inflated by AI-assisted labels).
+
+## 4. The 10/90 audit (recorded usage; CLI estimates, not billing; [details](results/token-audit.md))
+| Category | Calls | Input | Cache write | Cache read | Output | Total tokens | Est. cost† |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Product: baseline A translators (+ Step 4 loop) | 51 | 106 | 65,910 | 3,935 | 40,886 | 110,837 (34.8%) | $0.031 (10.0%) |
+| Evaluation: judges (A, B, test) + Version B translators | 78 | 160 | 113,907 | 30,241 | 63,532 | 207,840 (65.2%) | $0.278 (90.0%) |
+
+†Only for the A/B loop runs (Step 4/7 cost not computed). **Measured, not assumed:** by total tokens 35/65, by output tokens 39/61, by cache reads 12/88; the 10/90 cost split mainly reflects Sonnet judge pricing and is not evidence for the principle. Not recorded: Step 4 same-session translation, Step 7 orchestrator, failed calls, the main coding conversation. B vs A per completed loop: +51% output tokens, +27% call time, +10% cost est. (total recorded cost difference +$0.006, incl. one partial blocked loop).
+
+## 5. Limitations
+Only 4 source texts (reused across noise levels, so observations are dependent); 1 run per condition; 10 human labels, with AI assistance during labeling; incomplete coverage (A 16/20, B 15/20) and provider-blocked conditions, all at 40% noise (selection bias); structural validity is a heuristic; limited statistical power and coarse p-values.
+
+## 6. Future work
+More source texts and ≥ 3 repetitions per condition; independent, multi-rater human labeling without AI hints; a stricter judge (second model, calibration against humans) and a named-entity/negation check beside cosine; test B-style prompts at heavier noise once provider refusals are handled; track costs from billing data.

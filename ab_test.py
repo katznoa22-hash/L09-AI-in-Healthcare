@@ -108,7 +108,14 @@ def coverage_md(rd, load_usage):
         data[v] = [len(s), sum(r["technically_completed"] == "True" for r in s), sum(r["genuine_translation"] == "True" for r in s), sum(r["non_translation_response"] == "True" for r in s),
                    sum(r["hop_deviation"] == "True" for r in s), sum(r["provider_blocked"] == "True" for r in s), f"{100 * sum(r['technically_completed'] == 'True' for r in s) / len(s):.0f}%",
                    f"{t('input_tokens'):,} / {t('output_tokens'):,} (+{t('cache_creation_input_tokens'):,} / {t('cache_read_input_tokens'):,})", f"{t('cost_usd_estimate'):.4f}", f"{t('seconds'):.0f}"]
-    return "## Coverage comparison (completion reported separately from quality)\n\n| | Version A | Version B |\n|---|--:|--:|\n" + "\n".join(f"| {c} | {data['A'][i]} | {data['B'][i]} |" for i, c in enumerate(cols)) + "\n\n"
+    note = ""
+    for v in "AB":
+        u = load_usage(v)
+        if "partial_blocked_loops_usage" in u:
+            q = u["partial_blocked_loops_usage"]
+            note += (f"\nVersion {v} totals above cover completed loops only. Additional recorded usage in blocked loops {', '.join(q['loops'])}: {q['calls']} successful call(s), "
+                     f"{q['input_tokens']} in / {q['output_tokens']:,} out (+{q['cache_creation_input_tokens']:,} cache write), ${q['cost_usd_estimate']:.4f} estimate. Failed calls have no usage record.\n")
+    return ("## Coverage comparison (completion reported separately from quality)\n\n| | Version A | Version B |\n|---|--:|--:|\n" + "\n".join(f"| {c} | {data['A'][i]} | {data['B'][i]} |" for i, c in enumerate(cols)) + "\n" + note + "\n")
 
 
 def render(res, n_valid_a, n_valid_b, comp):

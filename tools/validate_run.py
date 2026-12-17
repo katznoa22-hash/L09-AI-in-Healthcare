@@ -36,5 +36,14 @@ for s, a in agents.items(): print(f"  {s:<6}{a['model']:<7}calls={a['calls']:<3}
 tot = {k: sum(a[k] for a in agents.values()) for k in lc.USAGE_KEYS}
 print(f"  TOTAL calls={sum(a['calls'] for a in agents.values())}  in={tot['input_tokens']}  cache_wr={tot['cache_creation_input_tokens']}  cache_rd={tot['cache_read_input_tokens']}  out={tot['output_tokens']}")
 print(f"  CLI cost estimate (not billing): ${sum(a['cost_usd_estimate'] for a in agents.values()):.4f}; summed call time {sum(a['seconds'] for a in agents.values()):.0f}s")
-(ROOT / "results" / f"{V}-usage-summary.json").write_text(json.dumps({"version": V, "complete_loops": len(rows), "missing": missing, "agents": agents, "note": "cost = CLI-reported estimate, not subscription billing; completed loops only"}, indent=1), encoding="utf-8")
+partial = {"loops": [], **{k: 0 for k in lc.USAGE_KEYS}, "cost_usd_estimate": 0.0, "calls": 0}
+for p_ in sorted((ROOT / "runs" / f"ckpt-{V}").glob("*.json")):
+    c_ = json.loads(p_.read_text(encoding="utf-8"))
+    if not c_["metrics"] and c_["steps"]:
+        partial["loops"].append(c_["id"])
+        for st_ in c_["steps"].values():
+            partial["calls"] += 1; partial["cost_usd_estimate"] = round(partial["cost_usd_estimate"] + (st_["cost_usd"] or 0), 6)
+            for k in lc.USAGE_KEYS: partial[k] += st_["usage"][k] or 0
+if partial["loops"]: print(f"  PLUS partial usage in blocked loops {partial['loops']}: calls={partial['calls']} in={partial['input_tokens']} cache_wr={partial['cache_creation_input_tokens']} out={partial['output_tokens']} est${partial['cost_usd_estimate']:.4f} (not in the totals above)")
+(ROOT / "results" / f"{V}-usage-summary.json").write_text(json.dumps({"version": V, **({"partial_blocked_loops_usage": partial} if partial["loops"] else {}), "complete_loops": len(rows), "missing": missing, "agents": agents, "note": "cost = CLI-reported estimate, not subscription billing; completed loops only"}, indent=1), encoding="utf-8")
 print("\nVALID (partial: %d/20)" % len(rows) if ok and missing else "\nALL VALID" if ok else "\nVALIDATION FAILED")
