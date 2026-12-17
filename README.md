@@ -88,7 +88,7 @@ PRD.md README.md evals.md CLAUDE.md
 - [~] 11 Version B and paired permutation test 📸 — **executed: B completed 15/20** (5 provider-blocked); 15 matched pairs
 - [x] 12 Evaluation report, reflection and token cost audit ([evals.md](evals.md), [final audit](results/final-audit.md))
 
-📸 = mandatory screenshot checkpoint. Still outside this repository: the personal PDF on the instructor template (not created yet) and the instructor-access check before submission.
+📸 = mandatory screenshot checkpoint. The repository is public, so the instructor can open it without an invitation. The personal submission form is maintained outside the repository and submitted separately through Moodle.
 
 ## 🧪 Setup Evidence
 Real capture (via `tools/shot.py`) of the embedding model check — raw output in [results/evidence](results/evidence/setup-embedding-model-check.txt):
@@ -381,13 +381,11 @@ Totals: 64 calls, 132 input + 81,323 cache-write + 12,976 cache-read tokens, 40,
 | **By noise type** | none 4/4 · char 7/8 · word 5/8 | none 2/4 · char 5/8 · word 4/8 | char 1/8 · word 3/8 |
 | **By level** | 0%: 4/4 · 20%: 8/8 · 40%: **4/8** | 0%: 2/4 · 20%: 7/8 · 40%: **2/8** | 40%: **4/8** |
 
-*Correction:* an earlier summary mentioned "3 of 8" loops at 40%; the saved records show **4/8 technically completed** and **2/8 genuine** (the non-translation replies at 40% are `t4-word40` and `t4-char40`). The audit also shows non-translation replies are not limited to heavy noise: all four loops of `t4` (factual medical report) except `t4-word20` returned a non-translation at some hop (including the noise-free one), and `t2-none00` had a mixed-language hop.
-
 ![Coverage audit](screenshots/step08-coverage-audit.png)
 
 **Limitations and selection bias.** (1) All blocked conditions are 40%-noise loops (3 word, 1 char), i.e. the most corrupted inputs; they are missing *because* of the input, not at random, so 40% results describe a self-selected, probably easier subset and likely understate degradation (direction not certain). (2) Blocking hit `t1`–`t3` only and 3 of the 4 word-noise texts, so word-noise and text genre are confounded with missingness. (3) The 11 genuine loops are the only ones whose scores reflect translation quality; the 5 other completed loops contain real outputs (kept with their real judge scores, never zero-imputed or deleted) but measure pipeline failure. (4) The structural checks are heuristics and may misclassify borderline cases. (5) Missing values are not imputed anywhere.
 
-**Impact on later steps.** *Step 9 graphs:* each point is plotted with its n (technical and genuine) and word-40% has n=1 technical, 0 genuine; no value is invented, and results at 40% are discussed only as descriptive and biased. *Step 10 human evaluation:* the 10 samples (seed 1) can only come from loops that have outputs (the 16 completed); the sampling pool (all 16 vs. the 11 genuine) must be decided and recorded before sampling — non-translation loops are legitimate negative cases but are not typical translation errors. *Step 11 paired permutation test:* pairs are matched by condition ID and only conditions completed in both versions are used (at most 16; fewer if Version B is also blocked on the same inputs — not verified), with a sensitivity analysis on genuine-only pairs; no zero scores are assigned, and low n limits power and generality.
+**Impact on later steps.** Step 9 plots every point with its n and invents no values; Step 10 samples only from the 16 loops that have outputs (pipeline failures included as negative cases, see Step 10); Step 11 pairs conditions by ID and uses only those completed in both versions, with a sensitivity analysis on structurally valid pairs and no zero-imputation.
 
 **Inspection of a 40% word-noise loop.** Saved for the final report in `results/word40-inspection.md` and deliberately not linked or summarised here until the blind labeling is done.
 
@@ -599,7 +597,7 @@ The measured split is 35/65 by total tokens, 39/61 by output tokens and 12/88 by
 ## 🪞 Limitations and reflection
 - **Data:** four source texts reused across noise levels (dependent observations), one run per condition, ten human labels.
 - **Coverage:** A 16/20 and B 15/20 technically completed; blocked conditions are all at 40% noise; structural validity is an automated heuristic.
-- **Human labels:** The labeling was performed manually by the student, without access to the LLM judge’s scores or similarity metrics. AI assistance was consulted during the labeling process for comparison. The final labels were selected and submitted by the student. The interface showed no scores or metrics, but because AI assistance was consulted, the labels are not fully independent ground truth.
+- **Human labels:** manual labels by the student, with AI assistance consulted for comparison (full statement in Step 10), so they are not fully independent ground truth; only ten.
 - **Evidence:** the screenshot taken during the live Version B run captured a Windows lock screen and was deleted; the run is documented by its raw log and labeled saved-log views. Several Step 4 images are rendered views of saved results and are labeled as such.
 - **Process:** the Step 7 judge test was invoked through a headless session with a Haiku orchestrator because a freshly created agent was not callable in the same turn; a cache clean in Step 6 (uv cache only) was disclosed and then forbidden.
 - **Reflection:** building the evaluation harness took far more effort than the translators themselves, which matches the 10/90 idea qualitatively. Surface metrics were easy to compute and easy to misread, the judge looked best but was checked only against labels made while AI assistance was consulted, and provider safety filters can silently shape which conditions are observable. A stronger design would use more texts and repetitions, independent human raters and a negation/entity check beside cosine.

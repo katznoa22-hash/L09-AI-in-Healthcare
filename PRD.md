@@ -78,7 +78,7 @@ Sampled outputs → Blind human labels → Confusion matrices → Permutation te
 - [x] README updated with real results only; no fabricated data.
 
 ## 9. Deliverables
-`PRD.md`, `README.md`, `CLAUDE.md`, agent definitions (`.claude/agents/`), texts, prompt versions A/B, run logs, result tables and graphs, screenshots, and a private GitHub repository `L09-AI-in-Healthcare`.
+`PRD.md`, `README.md`, `CLAUDE.md`, agent definitions (`.claude/agents/`), texts, prompt versions A/B, run logs, result tables and graphs, screenshots, and the public GitHub repository `L09-AI-in-Healthcare`.
 
 ## 10. Classroom Stages and Submission Rules
 1. **Step 1:** Project setup and local embedding model.
@@ -99,6 +99,6 @@ Screenshot checkpoints (real captures only, stored in `screenshots/`): Step 4, 6
 Submission requirements:
 - Individual assignment, Lesson 09; all 12 stages; bonus and Homework 04 excluded.
 - Maintain `PRD.md`, `README.md` and `evals.md` (explanations, analysis, insights, token/cost tracking).
-- Personal submission documents stay outside Git. Instructor access to the repository must be verified before final submission.
-- Final submission: personal PDF report using the original instructor template.
+- Personal submission documents stay outside Git. The repository is public; instructor access was verified (no invitation needed).
+- The personal submission form (original instructor template) is maintained outside the repository and submitted separately through Moodle.
 - No fabricated results or evidence.

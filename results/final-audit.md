@@ -1,4 +1,4 @@
-# Final project audit (Step 12) — strict-evaluator self-review
+# Final project audit (Step 12) — self-review
 
 Generated checks: `tools/verify_final.py` (numbers), `tools/audit_repo.py` (files, links, secrets), `tools/token_audit.py`. Severity: **Critical** (invalidates a result), **Major** (a required item not met), **Minor** (presentation or limited-scope issue), **Resolved**.
 
@@ -20,14 +20,14 @@ Generated checks: `tools/verify_final.py` (numbers), `tools/audit_repo.py` (file
 | Five mandatory screenshots | `screenshots/`, README table | Minor | live-run capture of Version B was a lock screen and was deleted; progress shown from saved raw log (labeled); title bars show faint translucency of the app behind (no personal data) |
 | Repository hygiene | `tools/audit_repo.py` | Resolved | no secrets, PDFs, caches or temp files tracked |
 | Reproducibility without paid runs | documented commands re-executed; outputs byte-identical | Resolved | model-run outputs themselves are non-deterministic and were run once |
-| Instructor access | `gh api` collaborators/invitations | **Major** | repository is private; only the owner has access and no invitation is pending (not changed at this stage by instruction) |
-| Personal PDF on instructor template | — | Pending | not created yet (outside Git, by instruction) |
+| Instructor access | unauthenticated checks of the repository page, README, images and files | Resolved | repository is public; no invitation is needed |
+| Personal submission form | — | n/a | maintained outside the repository and submitted separately through Moodle |
 | Process incidents | disclosed in conversation | Minor | Step 4: a Notepad window was possibly closed by an automation cleanup; Step 6: `uv cache clean` (uv cache only) — both disclosed, rules added afterwards |
 
 **Issues found and corrected in Step 12:** (1) the usage of one successful hop inside a blocked Version B loop (`t1-word40`) was missing from the usage summary and from `ab.md` — now included and noted (total B cost $0.1575 incl. partial, $0.1561 for completed loops); (2) the dry-run "no leakage" check assumed no real outputs existed and failed once real Version B files existed — it now compares file fingerprints before and after; (3) obsolete "Pending" placeholders and a duplicated checkpoint section in the README were removed; two unreferenced screenshots were embedded; (4) PRD acceptance criteria were annotated with measured status (original wording kept); (5) the per-step tracker was archived to `results/evals-tracker.md` so that `evals.md` is the required one-page report.
 
-## Recommended self-grade: about 80 / 100 (range 75–86)
-This is my own estimate, **not** an official rubric score. The instructor's rubric may weight items differently.
+## Overall assessment
+This is a preliminary AI-generated review. It is **not** based on the lecturer's official grading rubric and carries no numerical grade. The student's final self-assessment is provided separately in the official submission form.
 
-- **Strengths (most of the grade):** a complete, tested pipeline for all 12 stages; real screenshots for all five checkpoints; independent recomputation of every number; careful honesty about missing data and statistics (no significance claimed, no imputation); resumable, resource-aware execution; a one-page report with a measured 10/90 audit.
-- **Deductions:** the two 20-loop requirements were not met (16/20 and 15/20, about −6); the human labels were made while AI assistance was consulted and only 10 (about −5); the key hypothesis result is non-significant on a small, dependent sample (a legitimate finding, but limits the conclusions, about −3); some evidence is saved-log or rendered views and one live capture was lost (about −2); judge test via an orchestrator, estimates instead of billing data, and two process incidents (about −2); instructor access and the personal PDF are still open (not graded here, but required before submission).
+- **Strengths:** a complete, tested pipeline for all 12 stages; real screenshots for all five checkpoints; independent recomputation of every number; honest handling of missing data and statistics (no significance claimed, no imputation); resumable, resource-aware execution; a one-page report with a measured 10/90 audit.
+- **Limitations and critical findings (unchanged):** the two 20-loop requirements were not met (A 16/20, B 15/20, provider-blocked conditions); the human labels were made manually by the student while AI assistance was consulted for comparison, and there are only 10; the key hypothesis result is non-significant on a small, dependent sample; some evidence is saved-log or rendered views and one live capture was lost; the judge test went through an orchestrator; costs are CLI estimates, not billing data; two process incidents were disclosed.
