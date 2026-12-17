@@ -13,7 +13,7 @@ Generated checks: `tools/verify_final.py` (numbers), `tools/audit_repo.py` (file
 | 7 Independent judge, rubric | `.claude/agents/judge.md`, one required test | Minor | judge test went through a headless session with a Haiku orchestrator; one test only |
 | 8 20 loops, Version A | `results/A.csv`, status CSV, run logs | **Major** | 16/20 technically completed, 11 structurally valid; 4 provider-blocked (cannot be fixed without bypassing the safety filter, which is not allowed) |
 | 9 Noise graph + analysis 📸 | `results/noise-A.png`, README Step 9 | Minor | n ≤ 4 per point, depressed baseline from non-translations, 40% biased |
-| 10 Blind human labels, confusion matrices 📸 | `human.csv`, `confusion.md/png`, verified | **Major** | 10 labels (the required sample size), single annotator, AI consulted for comparison (not fully independent); only 2 positives |
+| 10 Blind human labels, confusion matrices 📸 | `human.csv`, `confusion.md/png`, verified | **Major** | 10 labels (the required sample size); the student reviewed all pairs and made every decision without judge scores or metrics; AI consulted for comparison (not fully independent); only 2 positives |
 | 11 Version B, paired permutation test 📸 | `B.csv`, `ab.md`, verified independently | **Major** | B completed 15/20; 15 pairs (10 valid in both); improvement not demonstrated (a valid outcome); dependent observations |
 | 12 evals.md one page | rendered to PDF with a browser print engine: 1 page (not committed) | Resolved | — |
 | 10/90 token audit | `results/token-audit.md`, README | Minor | CLI estimates, not billing; unrecorded: Step 4 same-session translation, Step 7 orchestrator, failed calls, main coding conversation |

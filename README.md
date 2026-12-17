@@ -467,11 +467,9 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 **Validation** ([tools/validate_label_ui.py](tools/validate_label_ui.py), temporary fixtures only, real labels never written): 10 unique samples, all labels empty, exactly four columns, no score/ID terms in any widget, anonymous progress, immediate save, revision and resume all PASS.
 
 ### 10B — Results (10 submitted labels)
-**Labeling process.** The labeling was performed manually by the student, without access to the LLM judge’s scores or similarity metrics. AI assistance was consulted during the labeling process for comparison. The final labels were selected and submitted by the student.
+**Labeling process.** I manually reviewed all ten text pairs and personally made every labeling decision, without access to the LLM judge’s scores or similarity metrics. I was the sole human annotator. The sample size of **10 labels is exactly the size required by the classroom exercise** (seed 1).
 
-The student was the **sole human annotator** and manually chose every final label; AI was consulted only for comparison. The sample size of **10 human labels is exactly the sample size required by the classroom exercise** (seed 1).
-
-[results/human.csv](results/human.csv) was validated (10 unique ids, all `yes`/`no`, unmodified): **2 yes, 8 no**. The interface itself displayed no judge scores or similarity metrics. Methodological limitation: because AI was consulted for comparison, the labels are not fully independent of AI, and agreement with the LLM judge may be influenced by that.
+[results/human.csv](results/human.csv) was validated (10 unique ids, all `yes`/`no`, unmodified): **2 yes, 8 no**. The interface itself displayed no judge scores or similarity metrics. Methodological limitation: I consulted AI for comparison while labeling, so the labels are not fully independent of AI, and agreement with the LLM judge may be influenced by that.
 
 **Method.** [confusion.py](confusion.py) joins `human.csv` with `results/A.csv` by id (local Python only). Positive = meaning preserved. Predictors: (A) judge `meaning_preserved`; (B) cosine similarity ≥ 0.85. Output: [results/confusion.md](results/confusion.md) (matrices, metrics and a per-sample table) and [results/confusion.png](results/confusion.png). Undefined metrics would be reported as undefined (none occurred).
 
@@ -599,7 +597,7 @@ The measured split is 35/65 by total tokens, 39/61 by output tokens and 12/88 by
 ## 🪞 Limitations and reflection
 - **Data:** four source texts reused across noise levels (dependent observations), one run per condition, ten human labels.
 - **Coverage:** A 16/20 and B 15/20 technically completed; blocked conditions are all at 40% noise; structural validity is an automated heuristic.
-- **Human labels:** a single annotator, ten labels (the required sample size); not fully independent of AI consultation (Step 10).
+- **Human labels:** a single annotator, ten labels (the required sample size); AI was consulted for comparison, so not fully independent (Step 10).
 - **Evidence:** the screenshot taken during the live Version B run captured a Windows lock screen and was deleted; the run is documented by its raw log and labeled saved-log views. Several Step 4 images are rendered views of saved results and are labeled as such.
 - **Process:** the Step 7 judge test was invoked through a headless session with a Haiku orchestrator because a freshly created agent was not callable in the same turn; a cache clean in Step 6 (uv cache only) was disclosed and then forbidden.
 - **Reflection:** building the evaluation harness took far more effort than the translators themselves, which matches the 10/90 idea qualitatively. Surface metrics were easy to compute and easy to misread, the judge looked best but was checked only against ten labels of limited independence, and provider safety filters can silently shape which conditions are observable. A stronger design would use more texts and repetitions, independent human raters and a negation/entity check beside cosine.

@@ -70,7 +70,7 @@ Sampled outputs → Blind human labels → Confusion matrices → Permutation te
 - [ ] 20 loops per version completed and logged. **UNMET:** Version A 16/20 technically completed (11 structurally valid), Version B 15/20 (15 valid); the remaining conditions were refused by the provider safety filter and are documented in `results/A-condition-status.csv` / `B-condition-status.csv`.
 - [~] All five noise conditions evaluated with seed 42. **PARTIAL:** all five were attempted; the 40% conditions are incomplete (A 4/8, B 3/8 technically completed).
 - [x] Metrics reproducible by re-running scripts (`tools/verify_final.py` recomputes every reported number; LLM outputs themselves are not deterministic).
-- [~] Human evaluation of exactly 10 blind samples (seed 1) recorded: the required sample size was met. **Limitation:** the labels were made manually by the student (sole annotator) without access to the judge's scores or similarity metrics; AI was consulted for comparison and the student chose the final labels, so they are not fully independent of AI.
+- [~] Human evaluation of exactly 10 blind samples (seed 1) recorded: the required sample size was met. **Limitation:** the student manually reviewed all ten pairs and personally made every labeling decision, without access to the judge's scores or similarity metrics (sole annotator); AI was consulted for comparison, so the labels are not fully independent of AI.
 - [x] Confusion matrices with accuracy, precision, recall produced.
 - [x] Permutation test: 10,000 flips, seed 0, one-sided p-value and effect size reported (15 primary and 10 sensitivity pairs; no significant improvement).
 - [x] Token/cost analysis completed (CLI estimates only; some usage not recorded, see `results/token-audit.md`).
