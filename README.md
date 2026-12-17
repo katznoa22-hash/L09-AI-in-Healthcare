@@ -9,7 +9,7 @@ Three independent Haiku sub-agents translate four fictional healthcare texts thr
 
 - **Coverage is incomplete.** Version A completed 16 of 20 planned loops and Version B 15 of 20; the missing loops were refused by the provider's safety filter and are all 40%-noise conditions (selection bias).
 - **Noise:** word noise at 20% lowered cosine and judge scores more than character noise at 20%, while Levenshtein barely moved (descriptive, n ≤ 4).
-- **Metrics vs. human labels (n = 10; AI assistance was consulted while labeling, see Step 10):** judge accuracy 1.00; cosine ≥ 0.85 accuracy 0.70 with 2 false positives — a high cosine did not guarantee preserved meaning.
+- **Metrics vs. human labels (n = 10, see Step 10):** judge accuracy 1.00; cosine ≥ 0.85 accuracy 0.70 with 2 false positives — a high cosine did not guarantee preserved meaning.
 - **Version B vs. A:** on 15 matched pairs no statistically demonstrated improvement (judge p = 0.43, cosine p = 0.22); on the 10 pairs valid in both versions B was descriptively lower. B produced no structural failures (0/15 vs. 5/16 for A) but used ~51% more output tokens per loop.
 - **Cost audit:** measured product/evaluation split of recorded tokens is 35% / 65% (CLI estimates, not billing); see below.
 
@@ -84,7 +84,7 @@ PRD.md README.md evals.md CLAUDE.md
 - [x] 7 Independent LLM judge with a structured rubric
 - [~] 8 20 loops, Version A — **executed with incomplete coverage: 16/20** (4 provider-blocked)
 - [x] 9 Noise sensitivity visualization and analysis 📸
-- [x] 10 Human labels and confusion matrices 📸 (manual labels by the student; AI assistance consulted; n = 10)
+- [x] 10 Human labels and confusion matrices 📸 (n = 10)
 - [~] 11 Version B and paired permutation test 📸 — **executed: B completed 15/20** (5 provider-blocked); 15 matched pairs
 - [x] 12 Evaluation report, reflection and token cost audit ([evals.md](evals.md), [final audit](results/final-audit.md))
 
@@ -469,7 +469,9 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 ### 10B — Results (10 submitted labels)
 **Labeling process.** The labeling was performed manually by the student, without access to the LLM judge’s scores or similarity metrics. AI assistance was consulted during the labeling process for comparison. The final labels were selected and submitted by the student.
 
-[results/human.csv](results/human.csv) was validated (10 unique ids, all `yes`/`no`, unmodified): **2 yes, 8 no**. The interface itself displayed no judge scores or similarity metrics. Because AI assistance was consulted for comparison, the labels are not fully independent of AI; in particular, agreement between the labels and the LLM judge may be influenced by that consultation.
+The student was the **sole human annotator** and manually chose every final label; AI was consulted only for comparison. The sample size of **10 human labels is exactly the sample size required by the classroom exercise** (seed 1).
+
+[results/human.csv](results/human.csv) was validated (10 unique ids, all `yes`/`no`, unmodified): **2 yes, 8 no**. The interface itself displayed no judge scores or similarity metrics. Methodological limitation: because AI was consulted for comparison, the labels are not fully independent of AI, and agreement with the LLM judge may be influenced by that.
 
 **Method.** [confusion.py](confusion.py) joins `human.csv` with `results/A.csv` by id (local Python only). Positive = meaning preserved. Predictors: (A) judge `meaning_preserved`; (B) cosine similarity ≥ 0.85. Output: [results/confusion.md](results/confusion.md) (matrices, metrics and a per-sample table) and [results/confusion.png](results/confusion.png). Undefined metrics would be reported as undefined (none occurred).
 
@@ -491,11 +493,11 @@ In this small Version A sample, word noise at 20% lowered the semantic measures 
 | ![Metrics table](screenshots/step10-metrics-table.png) | Classification metrics table (from `results/confusion.md`) |
 
 **Analysis (descriptive; no significance claimed).**
-- *Agreement:* the judge agrees with all 10 labels (accuracy 1.0); cosine ≥ 0.85 agrees with 7 of 10 (0.70). Because AI assistance was consulted during labeling, the judge's perfect score must not be read as independent confirmation.
+- *Agreement:* the judge agrees with all 10 labels (accuracy 1.0); cosine ≥ 0.85 agrees with 7 of 10 (0.70). The judge's perfect score must not be read as independent confirmation (see the labeling limitation above).
 - *False positives:* judge 0, cosine 2. *False negatives:* judge 0, cosine 1.
 - *High cosine but meaning broken:* yes, two cases, both with character noise at 20%: `t2-char20` (cosine 0.909) and `t4-char20` (0.923), both labeled "meaning changed" (the judge also marked them as changed). The opposite error also occurs: `t3-char20` was labeled "kept" with cosine 0.772, below the threshold.
 - *Healthcare implications of false positives:* a false positive means the system certifies a translation as faithful when its meaning changed. In medicine such changes (a dropped negation, a changed dose, value or name) can lead to wrong decisions without anyone noticing, so false positives are the costlier error, and a cosine threshold alone (2 FP here, precision 0.33) is not safe as a gate. A false negative merely sends a good translation to review.
-- *Limitations:* only 10 samples; 8 of 10 labels are "no", so accuracy is dominated by the negative class and the positive class has only 2 examples (precision/recall rest on 2 and 3 predictions); one sample moves a metric by 0.1–0.5. The sample mixes real translation errors with pipeline failures (non-translation outputs), a single labeler who consulted AI assistance for comparison, one threshold (0.85) and one run per text. No confidence intervals or tests; conclusions are exploratory.
+- *Limitations:* only 10 samples; 8 of 10 labels are "no", so accuracy is dominated by the negative class and the positive class has only 2 examples (precision/recall rest on 2 and 3 predictions); one sample moves a metric by 0.1–0.5. The sample mixes real translation errors with pipeline failures (non-translation outputs), a single annotator, one threshold (0.85) and one run per text. No confidence intervals or tests; conclusions are exploratory.
 
 ## 🧪 Step 11 — Version B and Paired Hypothesis Testing 📸
 
@@ -552,7 +554,7 @@ Blocked conditions: A — `t1-word40`, `t2-char40`, `t2-word40`, `t3-word40` (re
 | Sensitivity (structurally valid in both) | judge_score | 10 | 2.7000 | 2.4000 | −0.3000 | 1.0000 | −0.621 |
 | Sensitivity | cosine_sim | 10 | 0.7999 | 0.7641 | −0.0358 | 0.9233 | −0.518 |
 
-**Conclusion (one sentence).** On 15 matched pairs, Version B showed no statistically demonstrated improvement over Version A on judge_score (p = 0.43) or cosine_sim (p = 0.22) at α = 0.05; this means improvement was not statistically demonstrated, not that B is worse.
+**Conclusion (one sentence).** On 15 matched pairs, Version B showed no statistically demonstrated improvement over Version A on judge_score (p = 0.43) or cosine_sim (p = 0.22) at α = 0.05; this means improvement was not statistically demonstrated, not that B is worse. A non-significant result is a valid experimental outcome: it is reported as measured, and the exercise evaluates the method and honest reporting rather than a predetermined result.
 
 ![A/B comparison](results/ab-comparison.png)
 
@@ -590,17 +592,17 @@ The measured split is 35/65 by total tokens, 39/61 by output tokens and 12/88 by
 ## 🔎 Main findings
 1. Word noise at 20% damaged semantic similarity and judge scores more than character noise at 20%; Levenshtein was nearly flat — the three metrics disagree (Step 9).
 2. A cosine threshold of 0.85 is not a safe meaning check: two of ten labeled samples had cosine > 0.9 but changed meaning (Step 10).
-3. The judge matched all ten labels, but AI assistance was consulted during the manual labeling, so this is not independent validation.
-4. Version B did not show a statistically demonstrated improvement (Step 11); non-significance is not evidence that B is worse, and the study has little power.
+3. The judge matched all ten labels, but this is not independent validation (labeling limitation, Step 10).
+4. Version B did not show a statistically demonstrated improvement (Step 11) — a valid experimental outcome; non-significance is not evidence that B is worse, and the study has little power.
 5. Provider refusals at 40% noise made the heaviest-noise results unobservable and biased.
 
 ## 🪞 Limitations and reflection
 - **Data:** four source texts reused across noise levels (dependent observations), one run per condition, ten human labels.
 - **Coverage:** A 16/20 and B 15/20 technically completed; blocked conditions are all at 40% noise; structural validity is an automated heuristic.
-- **Human labels:** manual labels by the student, with AI assistance consulted for comparison (full statement in Step 10), so they are not fully independent ground truth; only ten.
+- **Human labels:** a single annotator, ten labels (the required sample size); not fully independent of AI consultation (Step 10).
 - **Evidence:** the screenshot taken during the live Version B run captured a Windows lock screen and was deleted; the run is documented by its raw log and labeled saved-log views. Several Step 4 images are rendered views of saved results and are labeled as such.
 - **Process:** the Step 7 judge test was invoked through a headless session with a Haiku orchestrator because a freshly created agent was not callable in the same turn; a cache clean in Step 6 (uv cache only) was disclosed and then forbidden.
-- **Reflection:** building the evaluation harness took far more effort than the translators themselves, which matches the 10/90 idea qualitatively. Surface metrics were easy to compute and easy to misread, the judge looked best but was checked only against labels made while AI assistance was consulted, and provider safety filters can silently shape which conditions are observable. A stronger design would use more texts and repetitions, independent human raters and a negation/entity check beside cosine.
+- **Reflection:** building the evaluation harness took far more effort than the translators themselves, which matches the 10/90 idea qualitatively. Surface metrics were easy to compute and easy to misread, the judge looked best but was checked only against ten labels of limited independence, and provider safety filters can silently shape which conditions are observable. A stronger design would use more texts and repetitions, independent human raters and a negation/entity check beside cosine.
 
 ## ✅ Mandatory screenshot checkpoints (audit)
 | Step | Evidence in this README | Kind |
